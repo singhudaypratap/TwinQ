@@ -873,7 +873,7 @@ errors to within 0.001 in RMSE in runs 1--3 (Table 3), so the Z-type
 effect is not ordered by pulse count. (iii) The summed calibrated
 single-qubit gate error over the 40 windows (mean RX error 7.5 $\times$
 10\textsuperscript{-4} per pulse on q\textsubscript{0}--q\textsubscript{3}
-in the Rep05 snapshot) is 0.12 for every four-pulse sequence, 0.18 for
+in the Rep05 snapshot; IBM notes that the error values reported for fractional gates are taken from the corresponding standard gates \cite{b18}, so they are indicative) is 0.12 for every four-pulse sequence, 0.18 for
 T6 and 0.24 for T\textsubscript{8}; incoherent gate error of this size
 would affect all four-pulse conditions equally and cannot produce the
 difference between T\textsubscript{4} at $\delta$ = 0 and XY4 or
@@ -2606,7 +2606,7 @@ RMSE than Bare (0.156 / 0.121).
 \begin{table*}[!t]
 \centering
 \addtocounter{table}{-1}\renewcommand{\thetable}{20f}
-\caption{Hardware, Rep11 / Rep12: rotation per pulse from the RX($\pi$)$^N$ trains (slope of the Bloch-vector angle in the Y--Z plane, $N \le$ 160) and from the twin trains, with the implied pulse-area error $\epsilon$ and the calibrated RX error (Rep11 snapshot).}
+\caption{Hardware, Rep11 / Rep12: rotation per pulse from the RX($\pi$)$^N$ trains (slope of the Bloch-vector angle in the Y--Z plane, $N \le$ 160) and from the twin trains, with the implied pulse-area error $\epsilon$ and the calibrated RX error (Rep11 snapshot; reported values for fractional gates are taken from the standard gates \cite{b18} and are indicative only).}
 \label{tab:20f}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.10}}
@@ -2865,7 +2865,7 @@ not monotonic in pulse count: Pokharel et al. found an optimal sequence
 length beyond which additional pulses reduce rather than improve
 fidelity on superconducting qubits \cite{b19}, Niu and Todri-Sanial found
 that DD benefit on IBM hardware is circuit- and pulse-count-dependent
-rather than uniform \cite{b20}, and Souza et al. attributed the limited
+rather than uniform \cite{b20}, and Souza attributed the limited
 benefit of decoupling on their device directly to pulse imperfection
 rather than to the sequence\textquotesingle s ideal cancellation order
 \cite{b21}. Every additional pulse in a T2n block is itself an imperfect
@@ -3130,7 +3130,7 @@ any agency in the public, commercial or not-for-profit sectors.
 \bibitem{b3} N. Yoshioka \emph{et al.}, ``Krylov diagonalization of large many-body Hamiltonians on a quantum processor,'' \emph{Nature Communications} {\bfseries 16}, 5014 (2025). doi:10.1038/s41467-025-59716-z.
 \bibitem{b4} A.-M. Visuri \emph{et al.}, ``Digitized counterdiabatic quantum critical dynamics,'' \emph{npj Quantum Information} {\bfseries 12}, 47 (2026). doi:10.1038/s41534-026-01208-z.
 \bibitem{b5} L. Viola, E. Knill and S. Lloyd, ``Dynamical decoupling of open quantum systems,'' \emph{Physical Review Letters} {\bfseries 82}, 2417--2421 (1999). doi:10.1103/PhysRevLett.82.2417.
-\bibitem{b6} D. A. Lidar, ``Review of decoherence-free subspaces, noiseless subsystems, and dynamical decoupling,'' \emph{Advances in Chemical Physics} {\bfseries 154}, 295--354 (2014). doi:10.1002/9781118742631.ch11.
+\bibitem{b6} D. A. Lidar, ``Review of decoherence-free subspaces, noiseless subsystems, and dynamical decoupling,'' \emph{Advances in Chemical Physics} {\bfseries 154}, 295--453 (2014). doi:10.1002/9781118742631.ch11.
 \bibitem{b7} A. M. Souza, G. A. \'{A}lvarez and D. Suter, ``Robust dynamical decoupling for quantum computing and quantum memory,'' \emph{Physical Review Letters} {\bfseries 106}, 240501 (2011). doi:10.1103/PhysRevLett.106.240501.
 \bibitem{b8} N. Ezzell, B. Pokharel, L. Tewala, G. Quiroz and D. A. Lidar, ``Dynamical decoupling for superconducting qubits: A performance survey,'' \emph{Physical Review Applied} {\bfseries 20}, 064027 (2023). doi:10.1103/PhysRevApplied.20.064027.
 \bibitem{b9} IBM Quantum, ``Error mitigation and suppression techniques,'' IBM Quantum Documentation (accessed September 2026). https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques
@@ -3140,12 +3140,12 @@ any agency in the public, commercial or not-for-profit sectors.
 \bibitem{b13} H. Jeong \emph{et al.}, ``Suppressing spectator-induced dephasing through optimized dynamical decoupling implementation,'' \emph{Scientific Reports} {\bfseries 15}, 18698 (2025). doi:10.1038/s41598-025-02370-8.
 \bibitem{b14} A. Vezvaee, C. Benito, M. Morford-Oberst, A. Bermudez and D. A. Lidar, ``Surface code scaling on heavy-hex superconducting quantum processors,'' \emph{Nature Communications} {\bfseries 17}, 9201 (2026). doi:10.1038/s41467-026-76090-6.
 \bibitem{b15} S. Shirgure and S. Niu, ``Error mitigation in dynamic circuits for Hamiltonian simulation,'' arXiv:2605.05256 (2026).
-\bibitem{b16} N. P. Nedev and N. V. Vitanov, ``Twinned dynamical decoupling,'' \emph{Physical Review Letters}, accepted 15 September 2026, doi:10.1103/m4dt-9rkf (preprint arXiv:2510.17692, first posted as ``Topological dynamical decoupling with complete pulse error cancellation'').
-\bibitem{b17} Tenev, N. P. Nedev and N. V. Vitanov, ``Improvement of performance of Grover's algorithm on three generations of Heron family IBM QPUs without and with topological dynamical decoupling,'' arXiv:2604.23228 (2026).
+\bibitem{b16} N. P. Nedev and N. V. Vitanov, ``Twinned dynamical decoupling,'' \emph{Physical Review Letters} {\bfseries 137}, 170803 (2026). doi:10.1103/m4dt-9rkf (preprint arXiv:2510.17692, first posted as ``Topological dynamical decoupling with complete pulse error cancellation'').
+\bibitem{b17} T. G. Tenev, N. P. Nedev and N. V. Vitanov, ``Improvement of performance of Grover's algorithm on three generations of Heron family IBM QPUs without and with topological dynamical decoupling,'' arXiv:2604.23228 (2026).
 \bibitem{b18} IBM Quantum, ``Fractional gates,'' IBM Quantum Documentation (accessed September 2026). https://quantum.cloud.ibm.com/docs/en/guides/fractional-gates
 \bibitem{b19} B. Pokharel, N. Anand, B. Fortman and D. A. Lidar, ``Demonstration of fidelity improvement using dynamical decoupling with superconducting qubits,'' Physical Review Letters 121, 220502 (2018). doi:10.1103/PhysRevLett.121.220502.
-\bibitem{b20} S. Niu and A. Todri-Sanial, ``Effects of dynamical decoupling and pulse-level optimizations on IBM quantum computers,'' IEEE Transactions on Quantum Engineering (2022). arXiv:2204.01471.
-\bibitem{b21} A. M. Souza et al., ``Process tomography of robust dynamical decoupling with superconducting qubits,'' Quantum Information Processing 20, 237 (2021). doi:10.1007/s11128-021-03176-z.
+\bibitem{b20} S. Niu and A. Todri-Sanial, ``Effects of dynamical decoupling and pulse-level optimizations on IBM quantum computers,'' \emph{IEEE Transactions on Quantum Engineering} (2022). doi:10.1109/TQE.2022.3203153 (arXiv:2204.01471).
+\bibitem{b21} A. M. Souza, ``Process tomography of robust dynamical decoupling with superconducting qubits,'' \emph{Quantum Information Processing} {\bfseries 20}, 237 (2021). doi:10.1007/s11128-021-03176-z.
 \bibitem{b22} H. Y. Carr and E. M. Purcell, ``Effects of diffusion on free precession in nuclear magnetic resonance experiments,'' \emph{Physical Review} {\bfseries 94}, 630--638 (1954). doi:10.1103/PhysRev.94.630.
 \bibitem{b23} S. Meiboom and D. Gill, ``Modified spin-echo method for measuring nuclear relaxation times,'' \emph{Review of Scientific Instruments} {\bfseries 29}, 688--691 (1958). doi:10.1063/1.1716296.
 \bibitem{b24} A. A. Maudsley, ``Modified Carr--Purcell--Meiboom--Gill sequence for NMR Fourier imaging applications,'' \emph{Journal of Magnetic Resonance} {\bfseries 69}, 488--491 (1986). doi:10.1016/0022-2364(86)90160-5.
