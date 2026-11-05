@@ -1,0 +1,149 @@
+=== Table 20a recomputed (% vs Bare) ===
+T4          E    -50.4  -41.5  -43.2  -29.7  -25.1   +1.6  -54.6  -63.0 | lower/higher 7/1 range [-63.0,+1.6]
+T4          Mz   +56.7  +35.9  +43.2  +35.6  +49.0  +30.5  +58.2  +55.5 | lower/higher 0/8 range [+30.5,+58.2]
+T4          Cij  +27.2  +22.0  +28.7  +27.7  +35.2  +23.3  +24.0  +18.2 | lower/higher 0/8 range [+18.2,+35.2]
+T8          E    -38.8  -41.5  -35.5  -28.2  +17.3  +88.9  -57.2  -55.0 | lower/higher 6/2 range [-57.2,+88.9]
+T8          Mz   +53.1  +40.6  +41.9  +36.5  +52.9  +28.1  +57.5  +48.2 | lower/higher 0/8 range [+28.1,+57.5]
+T8          Cij  +29.5  +21.5  +27.7  +35.2  +37.6  +23.3  +28.9  +18.6 | lower/higher 0/8 range [+18.6,+37.6]
+XY4         E     +5.6  +12.4  +12.1  -42.8  +31.4  +76.6  -19.3  -12.3 | lower/higher 3/5 range [-42.8,+76.6]
+XY4         Mz   -25.8  -28.8  -31.0  -33.9  -24.5  -24.4  -25.8  -20.7 | lower/higher 8/0 range [-33.9,-20.7]
+XY4         Cij   -7.5   -7.9   -4.2   -5.4   +2.5   -3.5   -4.3   -5.6 | lower/higher 7/1 range [-7.9,+2.5]
+T4(-0.2)    E    +22.4  +11.1  +22.2  -35.9  +63.2 +112.3  -14.1   +0.3 | lower/higher 2/6 range [-35.9,+112.3]
+T4(-0.2)    Mz   -26.1  -27.3  -23.3  -27.4  -22.5  -19.9  -20.6  -21.7 | lower/higher 8/0 range [-27.4,-19.9]
+T4(-0.2)    Cij  -11.1  -10.4  -10.1   -8.4   -2.9   -4.6   -5.2   -6.2 | lower/higher 8/0 range [-11.1,-2.9]
+T4(+0.2)    E    +12.6  +13.2  +21.9  -25.0  +53.7 +120.2  -18.6   -7.2 | lower/higher 3/5 range [-25.0,+120.2]
+T4(+0.2)    Mz   -23.5  -34.9  -32.5  -34.1  -30.0  -26.3  -23.3  -24.1 | lower/higher 8/0 range [-34.9,-23.3]
+T4(+0.2)    Cij   -8.5  -12.0  -10.8   -4.3   -2.7   -4.1   -4.8   -7.1 | lower/higher 8/0 range [-12.0,-2.7]
+T4(-0.001)  E      ---    ---    ---    ---  +60.3 +104.8  -14.9   -2.2 | lower/higher 2/2 range [-14.9,+104.8]
+T4(-0.001)  Mz     ---    ---    ---    ---  -12.3  -11.3  -16.5  -14.3 | lower/higher 4/0 range [-16.5,-11.3]
+T4(-0.001)  Cij    ---    ---    ---    ---   +4.9   +0.5   -2.6   -2.8 | lower/higher 2/2 range [-2.8,+4.9]
+T4(+0.001)  E      ---    ---    ---    ---  +75.9 +130.7  -14.1  -10.8 | lower/higher 2/2 range [-14.1,+130.7]
+T4(+0.001)  Mz     ---    ---    ---    ---  -22.3  -18.1  -19.7  -17.7 | lower/higher 4/0 range [-22.3,-17.7]
+T4(+0.001)  Cij    ---    ---    ---    ---   +5.4   -0.2   +3.0   -0.7 | lower/higher 2/2 range [-0.7,+5.4]
+T4(-0.1)    E    +28.8  +14.1  +20.4  -26.5    ---    ---    ---    --- | lower/higher 1/3 range [-26.5,+28.8]
+T4(-0.1)    Mz   -20.8  -21.4  -24.5  -23.5    ---    ---    ---    --- | lower/higher 4/0 range [-24.5,-20.8]
+T4(-0.1)    Cij  -11.5   -8.1   -5.5   -7.2    ---    ---    ---    --- | lower/higher 4/0 range [-11.5,-5.5]
+T4(+0.1)    E    +13.7  +12.3  +16.6  -23.1    ---    ---    ---    --- | lower/higher 1/3 range [-23.1,+16.6]
+T4(+0.1)    Mz   -28.0  -30.9  -26.2  -34.1    ---    ---    ---    --- | lower/higher 4/0 range [-34.1,-26.2]
+T4(+0.1)    Cij   -8.4   -9.2   -7.9   -4.0    ---    ---    ---    --- | lower/higher 4/0 range [-9.2,-4.0]
+T6          E      ---    ---    ---    ---    ---    ---   -2.0   -3.0 | lower/higher 2/0 range [-3.0,-2.0]
+T6          Mz     ---    ---    ---    ---    ---    ---   -9.4  -12.9 | lower/higher 2/0 range [-12.9,-9.4]
+T6          Cij    ---    ---    ---    ---    ---    ---   +6.6   -4.1 | lower/higher 1/1 range [-4.1,+6.6]
+
+=== Statement checks ===
+T4/T8 Mz range 28.1 58.2 Cij range 18.2 37.6 n 16
+group A Mz all lower: 40 / 40  A Cij range -12.0 5.4
+Run 1: Mz B>A True  Cij B>A True  E B<A True  Estep T4(0) 0.208 vs fracT4 [0.472,0.540]
+Run 2: Mz B>A True  Cij B>A True  E B<A True  Estep T4(0) 0.283 vs fracT4 [0.537,0.552]
+Run 3: Mz B>A True  Cij B>A True  E B<A True  Estep T4(0) 0.234 vs fracT4 [0.480,0.502]
+Run 4: Mz B>A True  Cij B>A True  E B<A False  Estep T4(0) 0.241 vs fracT4 [0.220,0.264]
+Rep05: Mz B>A True  Cij B>A True  E B<A True  Estep T4(0) 0.144 vs fracT4 [0.295,0.338]
+Rep06: Mz B>A True  Cij B>A True  E B<A False  Estep T4(0) 0.156 vs fracT4 [0.314,0.353]
+Rep09: Mz B>A True  Cij B>A True  E B<A True  Estep T4(0) 0.278 vs fracT4 [0.499,0.527]
+Rep10: Mz B>A True  Cij B>A True  E B<A True  Estep T4(0) 0.200 vs fracT4 [0.483,0.543]
+Bare energy RMSE by execution: {'Run 1': np.float64(0.419), 'Run 2': np.float64(0.483), 'Run 3': np.float64(0.411), 'Run 4': np.float64(0.343), 'Rep05': np.float64(0.192), 'Rep06': np.float64(0.153), 'Rep09': np.float64(0.613), 'Rep10': np.float64(0.542)}
+T4(0) E change all execs: [-63.0, -54.6, -50.4, -43.2, -41.5, -29.7, -25.1, 1.6]  T8: [-57.2, -55.0, -41.5, -38.8, -35.5, -28.2, 17.3, 88.9]
+
+=== Primary runs (Tables 3,5,11) ===
+Bare      E 0.4380±0.0394 Mz 0.2174±0.0101 Cij 0.2395±0.0083 | dE +0.00±0.00 dMz +0.00±0.00 dCij +0.00±0.00
+XY4       E 0.4824±0.0536 Mz 0.1553±0.0064 Cij 0.2238±0.0061 | dE +10.05±3.86 dMz -28.51±2.59 dCij -6.52±2.01
+T4        E 0.2415±0.0379 Mz 0.3150±0.0091 Cij 0.3016±0.0025 | dE -45.02±4.70 dMz +45.25±10.56 dCij +25.97±3.52
+T8        E 0.2682±0.0133 Mz 0.3152±0.0070 Cij 0.3021±0.0024 | dE -38.61±3.00 dMz +45.22±6.86 dCij +26.23±4.22
+T4(-0.2)  E 0.5175±0.0176 Mz 0.1618±0.0072 Cij 0.2144±0.0077 | dE +18.54±6.47 dMz -25.55±2.07 dCij -10.51±0.50
+T4(-0.1)  E 0.5290±0.0297 Mz 0.1690±0.0088 Cij 0.2195±0.0107 | dE +21.11±7.34 dMz -22.24±2.01 dCij -8.37±3.02
+T4(+0.1)  E 0.4997±0.0373 Mz 0.1556±0.0053 Cij 0.2192±0.0060 | dE +14.20±2.23 dMz -28.36±2.34 dCij -8.49±0.69
+T4(+0.2)  E 0.5068±0.0377 Mz 0.1511±0.0068 Cij 0.2144±0.0050 | dE +15.89±5.21 dMz -30.32±6.02 dCij -10.45±1.81
+Run 4: {'Bare': (np.float64(0.343), np.float64(0.238), np.float64(0.229), np.float64(0.0)), 'T4(-0.2)': (np.float64(0.22), np.float64(0.172), np.float64(0.21), np.float64(-35.9)), 'T4(-0.1)': (np.float64(0.252), np.float64(0.182), np.float64(0.213), np.float64(-26.5)), 'T4': (np.float64(0.241), np.float64(0.322), np.float64(0.293), np.float64(-29.7)), 'T4(+0.1)': (np.float64(0.264), np.float64(0.156), np.float64(0.22), np.float64(-23.1)), 'T4(+0.2)': (np.float64(0.257), np.float64(0.157), np.float64(0.219), np.float64(-25.0)), 'T8': (np.float64(0.246), np.float64(0.324), np.float64(0.31), np.float64(-28.2)), 'XY4': (np.float64(0.196), np.float64(0.157), np.float64(0.217), np.float64(-42.8))}
+hardware T4(0)-XY4 excess runs1-3 mean: Mz 0.16 Cij 0.078 E -0.241
+
+=== Table 20 (Rep09/Rep10, target reference) X Y Mz NN E ===
+Bare X 0.1290/0.1083 | Y 0.1964/0.2000 | Mz 0.2284/0.2348 | NN 0.2896/0.3178 | E 0.6133/0.5416
+T4   X 0.0700/0.0537 | Y 0.3414/0.3405 | Mz 0.3613/0.3649 | NN 0.3721/0.3819 | E 0.2784/0.2005
+T6   X 0.1134/0.0958 | Y 0.2010/0.1938 | Mz 0.2070/0.2046 | NN 0.3270/0.3149 | E 0.6011/0.5254
+T8   X 0.0469/0.0403 | Y 0.3575/0.3485 | Mz 0.3597/0.3479 | NN 0.3851/0.3809 | E 0.2623/0.2435
+XY4  X 0.0908/0.0800 | Y 0.1751/0.1862 | Mz 0.1695/0.1861 | NN 0.2883/0.3078 | E 0.4948/0.4750
+
+=== Table 20b / 5.14 sector decomposition ===
+Rep05 Bare       RMS EX 0.235 EZ 0.081 EZZ 0.154 E 0.192 cross -1.33 Y 0.156 Xmean 0.059 bias EX +0.188 EZ +0.058 EZZ -0.142
+Rep05 XY4        RMS EX 0.135 EZ 0.061 EZZ 0.165 E 0.252 cross +0.23 Y 0.154 Xmean 0.034 bias EX -0.048 EZ +0.020 EZZ -0.152
+Rep05 T4         RMS EX 0.274 EZ 0.121 EZZ 0.210 E 0.144 cross -5.47 Y 0.290 Xmean 0.068 bias EX +0.176 EZ +0.040 EZZ -0.199
+Rep05 T4(-0.001) RMS EX 0.187 EZ 0.071 EZZ 0.165 E 0.308 cross +0.29 Y 0.168 Xmean 0.047 bias EX -0.092 EZ +0.021 EZZ -0.156
+Rep05 T4(+0.001) RMS EX 0.200 EZ 0.063 EZZ 0.173 E 0.338 cross +0.35 Y 0.160 Xmean 0.050 bias EX -0.126 EZ +0.019 EZZ -0.159
+Rep05 T4(-0.2)   RMS EX 0.191 EZ 0.063 EZZ 0.158 E 0.313 cross +0.33 Y 0.145 Xmean 0.048 bias EX -0.108 EZ +0.014 EZZ -0.148
+Rep05 T4(+0.2)   RMS EX 0.196 EZ 0.057 EZZ 0.159 E 0.295 cross +0.23 Y 0.152 Xmean 0.049 bias EX -0.080 EZ +0.015 EZZ -0.148
+Rep05 T8         RMS EX 0.245 EZ 0.124 EZZ 0.217 E 0.225 cross -1.41 Y 0.299 Xmean 0.061 bias EX +0.165 EZ +0.022 EZZ -0.202
+Rep06 Bare       RMS EX 0.139 EZ 0.086 EZZ 0.180 E 0.153 cross -1.51 Y 0.175 Xmean 0.035 bias EX +0.096 EZ +0.058 EZZ -0.170
+Rep06 XY4        RMS EX 0.156 EZ 0.065 EZZ 0.176 E 0.270 cross +0.19 Y 0.161 Xmean 0.039 bias EX -0.048 EZ +0.018 EZZ -0.164
+Rep06 T4         RMS EX 0.246 EZ 0.112 EZZ 0.214 E 0.156 cross -3.90 Y 0.267 Xmean 0.061 bias EX +0.156 EZ +0.034 EZZ -0.204
+Rep06 T4(-0.001) RMS EX 0.179 EZ 0.076 EZZ 0.183 E 0.314 cross +0.28 Y 0.185 Xmean 0.045 bias EX -0.111 EZ +0.025 EZZ -0.173
+Rep06 T4(+0.001) RMS EX 0.207 EZ 0.070 EZZ 0.184 E 0.353 cross +0.35 Y 0.175 Xmean 0.052 bias EX -0.139 EZ +0.022 EZZ -0.173
+Rep06 T4(-0.2)   RMS EX 0.189 EZ 0.069 EZZ 0.176 E 0.325 cross +0.32 Y 0.163 Xmean 0.047 bias EX -0.126 EZ +0.016 EZZ -0.165
+Rep06 T4(+0.2)   RMS EX 0.192 EZ 0.063 EZZ 0.181 E 0.337 cross +0.35 Y 0.160 Xmean 0.048 bias EX -0.121 EZ +0.016 EZZ -0.170
+Rep06 T8         RMS EX 0.182 EZ 0.110 EZZ 0.225 E 0.289 cross -0.14 Y 0.269 Xmean 0.046 bias EX +0.022 EZ +0.018 EZZ -0.211
+Rep09 Bare       RMS EX 0.516 EZ 0.091 EZZ 0.174 E 0.613 cross +0.19 Y 0.196 Xmean 0.129 bias EX -0.490 EZ +0.053 EZZ -0.167
+Rep09 XY4        RMS EX 0.363 EZ 0.068 EZZ 0.173 E 0.495 cross +0.32 Y 0.175 Xmean 0.091 bias EX -0.336 EZ +0.012 EZZ -0.163
+Rep09 T4         RMS EX 0.280 EZ 0.145 EZZ 0.223 E 0.278 cross -0.93 Y 0.341 Xmean 0.070 bias EX -0.087 EZ +0.031 EZZ -0.192
+Rep09 T4(-0.001) RMS EX 0.380 EZ 0.076 EZZ 0.176 E 0.522 cross +0.33 Y 0.189 Xmean 0.095 bias EX -0.362 EZ +0.015 EZZ -0.165
+Rep09 T4(+0.001) RMS EX 0.380 EZ 0.073 EZZ 0.183 E 0.527 cross +0.34 Y 0.193 Xmean 0.095 bias EX -0.365 EZ +0.018 EZZ -0.174
+Rep09 T4(-0.2)   RMS EX 0.396 EZ 0.073 EZZ 0.171 E 0.527 cross +0.31 Y 0.171 Xmean 0.099 bias EX -0.373 EZ +0.013 EZZ -0.158
+Rep09 T4(+0.2)   RMS EX 0.366 EZ 0.070 EZZ 0.171 E 0.499 cross +0.33 Y 0.167 Xmean 0.091 bias EX -0.342 EZ +0.013 EZZ -0.160
+Rep09 T8         RMS EX 0.188 EZ 0.144 EZZ 0.231 E 0.262 cross -0.59 Y 0.358 Xmean 0.047 bias EX -0.014 EZ +0.020 EZZ -0.198
+Rep09 T6         RMS EX 0.454 EZ 0.083 EZZ 0.196 E 0.601 cross +0.31 Y 0.201 Xmean 0.113 bias EX -0.401 EZ +0.019 EZZ -0.186
+Rep10 Bare       RMS EX 0.433 EZ 0.094 EZZ 0.191 E 0.542 cross +0.21 Y 0.200 Xmean 0.108 bias EX -0.400 EZ +0.051 EZZ -0.182
+Rep10 XY4        RMS EX 0.320 EZ 0.074 EZZ 0.185 E 0.475 cross +0.37 Y 0.186 Xmean 0.080 bias EX -0.300 EZ +0.014 EZZ -0.174
+Rep10 T4         RMS EX 0.215 EZ 0.146 EZZ 0.229 E 0.200 cross -1.98 Y 0.340 Xmean 0.054 bias EX -0.000 EZ +0.033 EZZ -0.205
+Rep10 T4(-0.001) RMS EX 0.384 EZ 0.081 EZZ 0.189 E 0.530 cross +0.33 Y 0.192 Xmean 0.096 bias EX -0.355 EZ +0.017 EZZ -0.177
+Rep10 T4(+0.001) RMS EX 0.320 EZ 0.077 EZZ 0.195 E 0.483 cross +0.37 Y 0.194 Xmean 0.080 bias EX -0.296 EZ +0.016 EZZ -0.184
+Rep10 T4(-0.2)   RMS EX 0.400 EZ 0.073 EZZ 0.186 E 0.543 cross +0.32 Y 0.175 Xmean 0.100 bias EX -0.363 EZ +0.012 EZZ -0.174
+Rep10 T4(+0.2)   RMS EX 0.347 EZ 0.071 EZZ 0.185 E 0.503 cross +0.37 Y 0.181 Xmean 0.087 bias EX -0.325 EZ +0.012 EZZ -0.173
+Rep10 T8         RMS EX 0.161 EZ 0.139 EZZ 0.229 E 0.244 cross -0.65 Y 0.349 Xmean 0.040 bias EX +0.020 EZ +0.023 EZZ -0.202
+Rep10 T6         RMS EX 0.383 EZ 0.082 EZZ 0.189 E 0.525 cross +0.31 Y 0.194 Xmean 0.096 bias EX -0.345 EZ +0.021 EZZ -0.178
+
+=== Rep11/Rep12 ===
+Rep11 bare:compiled:+0.000   X 0.050 Y 0.218 Mz 0.267 Cij 0.234 E 0.156  dMz +0.0% dE +0.0%
+Rep11 t4:compiled:+0.000     X 0.088 Y 0.346 Mz 0.379 Cij 0.309 E 0.199  dMz +42.1% dE +27.5%
+Rep11 t4:compiled:+0.001     X 0.065 Y 0.173 Mz 0.166 Cij 0.232 E 0.400  dMz -37.8% dE +156.6%
+Rep11 t4:protected:+0.000    X 0.054 Y 0.181 Mz 0.185 Cij 0.232 E 0.350  dMz -30.5% dE +124.3%
+Rep11 t6:compiled:+0.000     X 0.052 Y 0.185 Mz 0.199 Cij 0.242 E 0.317  dMz -25.3% dE +103.1%
+Rep11 t6:protected:+0.000    X 0.062 Y 0.172 Mz 0.175 Cij 0.243 E 0.409  dMz -34.3% dE +162.2%
+Rep11 t8:compiled:+0.000     X 0.067 Y 0.350 Mz 0.358 Cij 0.319 E 0.334  dMz +34.1% dE +114.5%
+Rep11 t8:protected:+0.000    X 0.074 Y 0.196 Mz 0.187 Cij 0.263 E 0.457  dMz -30.0% dE +193.3%
+Rep11 xy4:compiled:+0.000    X 0.053 Y 0.166 Mz 0.163 Cij 0.230 E 0.350  dMz -39.0% dE +124.4%
+Rep11 xy4:designed:+0.000    X 0.041 Y 0.159 Mz 0.163 Cij 0.219 E 0.293  dMz -38.7% dE +87.9%
+Rep11 Mz band [0.133,0.196]
+Rep11 q0 eps_same: -0.0469 rad/pulse eps -1.49%
+Rep11 q0 eps_twin: +0.0003 rad/pulse eps +0.01%
+Rep11 q1 eps_same: +0.0285 rad/pulse eps +0.91%
+Rep11 q1 eps_twin: +0.0000 rad/pulse eps +0.00%
+Rep11 q2 eps_same: -0.0127 rad/pulse eps -0.40%
+Rep11 q2 eps_twin: -0.0000 rad/pulse eps -0.00%
+Rep11 q3 eps_same: +0.0005 rad/pulse eps +0.02%
+Rep11 q3 eps_twin: -0.0000 rad/pulse eps -0.00%
+Rep11 readout fidelity [0.98, 0.9799, 0.9966, 0.9576] max|A-prod| 0.0110
+Rep11 audit: job_id=dbm2mp674qds73drf6g0 backend=ibm_fez status=DONE pubs_returned=138  usage 219
+Rep12 bare:compiled:+0.000   X 0.036 Y 0.229 Mz 0.269 Cij 0.240 E 0.121  dMz +0.0% dE +0.0%
+Rep12 t4:compiled:+0.000     X 0.086 Y 0.335 Mz 0.356 Cij 0.303 E 0.197  dMz +32.4% dE +63.6%
+Rep12 t4:compiled:+0.001     X 0.057 Y 0.179 Mz 0.180 Cij 0.239 E 0.381  dMz -33.2% dE +216.3%
+Rep12 t4:protected:+0.000    X 0.059 Y 0.184 Mz 0.186 Cij 0.234 E 0.353  dMz -31.0% dE +193.1%
+Rep12 t6:compiled:+0.000     X 0.057 Y 0.181 Mz 0.193 Cij 0.232 E 0.343  dMz -28.4% dE +184.1%
+Rep12 t6:protected:+0.000    X 0.061 Y 0.172 Mz 0.178 Cij 0.244 E 0.396  dMz -34.0% dE +228.1%
+Rep12 t8:compiled:+0.000     X 0.055 Y 0.335 Mz 0.338 Cij 0.320 E 0.316  dMz +25.8% dE +162.2%
+Rep12 t8:protected:+0.000    X 0.070 Y 0.192 Mz 0.196 Cij 0.263 E 0.444  dMz -27.2% dE +268.7%
+Rep12 xy4:compiled:+0.000    X 0.051 Y 0.162 Mz 0.163 Cij 0.228 E 0.337  dMz -39.3% dE +179.2%
+Rep12 xy4:designed:+0.000    X 0.048 Y 0.156 Mz 0.163 Cij 0.217 E 0.306  dMz -39.4% dE +153.9%
+Rep12 Mz band [0.133,0.210]
+Rep12 q0 eps_same: -0.0433 rad/pulse eps -1.38%
+Rep12 q0 eps_twin: +0.0001 rad/pulse eps +0.00%
+Rep12 q1 eps_same: +0.0308 rad/pulse eps +0.98%
+Rep12 q1 eps_twin: -0.0000 rad/pulse eps -0.00%
+Rep12 q2 eps_same: -0.0097 rad/pulse eps -0.31%
+Rep12 q2 eps_twin: -0.0000 rad/pulse eps -0.00%
+Rep12 q3 eps_same: +0.0036 rad/pulse eps +0.12%
+Rep12 q3 eps_twin: -0.0001 rad/pulse eps -0.00%
+Rep12 readout fidelity [0.9807, 0.9788, 0.9962, 0.9587] max|A-prod| 0.0086
+Rep12 audit: job_id=dbm34e674qds73drg71g backend=ibm_fez status=DONE pubs_returned=138  usage 219
+Rep11 RX errors [0.0016796838764541455, 0.0004570967010285431, 0.0001845163792202313, 0.00014014138191296188]
+Rep05 RX errors [0.002007, 0.000394, 0.000208, 0.000376] mean 7.462e-04 exposure 160/240/320 pulses: [np.float64(0.119), np.float64(0.179), np.float64(0.239)]
+Rep05 T1 [52.6, 228.7, 283.8, 245.6]
+Rep09 T6 Mz excess/T4 excess over XY4: 0.20
+Rep10 T6 Mz excess/T4 excess over XY4: 0.10

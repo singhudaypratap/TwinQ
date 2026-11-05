@@ -5,6 +5,7 @@ t2n_protected_twin_analysis_v1.py
 Analysis of the protected-twin job(s) produced by hardware_t2n_protected_twin_v1.py.
 
   python t2n_protected_twin_analysis_v1.py --replicate 11 [--replicate 12]
+  python t2n_protected_twin_analysis_v1.py --design reduced --replicate 13 --backend ibm_marrakesh
 
 Outputs (per replicate, in <tag>_analysis/):
   condition_summary.csv     RMSE of X/Y/Z means, C_ij, NN-ZZ, energy vs ideal; % vs Bare
@@ -32,8 +33,9 @@ NN = [(0, 1), (1, 2), (2, 3)]
 BAND = 0.03
 
 
-def tag(rep, backend, shots):
-    return f"hardware_t2n_rep{rep}_{backend}_{shots}shots_protected_twin_v1"
+def tag(rep, backend, shots, design="full"):
+    suffix = "protected_twin_v1" if design == "full" else "protected_twin_v1_reduced"
+    return f"hardware_t2n_rep{rep}_{backend}_{shots}shots_{suffix}"
 
 
 def derived(df, suf):
@@ -67,13 +69,19 @@ def condition_summary(main):
     return s
 
 
-def predictions(s):
+def predictions(s, design="full"):
+    """Pre-registered tests. In the reduced design (no XY4-designed, T4(+0.001)
+    or T6 conditions) the band is XY4 compiled +/- BAND and P3/P5 are N/A."""
     g = lambda k, o: float(s.loc[k, f"{o}_RMSE"])
-    ref = ["xy4:compiled:+0.000", "xy4:designed:+0.000", "t4:compiled:+0.001"]
+    ref = (["xy4:compiled:+0.000", "xy4:designed:+0.000", "t4:compiled:+0.001"] if design == "full"
+           else ["xy4:compiled:+0.000"])
+    methods = ("t4", "t8", "t6") if design == "full" else ("t4", "t8")
     rows = []
+    na = lambda test, lab, stmt: dict(test=test, observable=lab, statement=stmt, compiled=np.nan,
+                                      protected=np.nan, band="", result="N/A (not in reduced design)")
     for o, lab in (("Z_mean", "Mz"), ("Cij_mean", "Cij")):
         lo, hi = min(g(k, o) for k in ref) - BAND, max(g(k, o) for k in ref) + BAND
-        for i, m in enumerate(("t4", "t8", "t6"), start=1):
+        for i, m in enumerate(methods, start=1):
             comp, prot = g(f"{m}:compiled:+0.000", o), g(f"{m}:protected:+0.000", o)
             if lab == "Mz":
                 ok = prot < comp and lo <= prot <= hi
@@ -82,6 +90,10 @@ def predictions(s):
             else:
                 rows.append(dict(test="P4", observable=lab, statement=f"{m.upper()} protected below compiled",
                                  compiled=comp, protected=prot, band="", result="PASS" if prot < comp else "FAIL"))
+        if design != "full":
+            rows.append(na("P3" if lab == "Mz" else "P4", lab, "T6 protected (not run)"))
+            rows.append(na("P5", lab, "XY4 designed ~ XY4 compiled"))
+            continue
         d = abs(g("xy4:designed:+0.000", o) - g("xy4:compiled:+0.000", o))
         rows.append(dict(test="P5", observable=lab, statement="XY4 designed ~ XY4 compiled",
                          compiled=g("xy4:compiled:+0.000", o), protected=g("xy4:designed:+0.000", o),
@@ -135,13 +147,14 @@ def main():
     ap.add_argument("--replicate", action="append", required=True)
     ap.add_argument("--backend", default="ibm_fez")
     ap.add_argument("--shots", type=int, default=2048)
+    ap.add_argument("--design", default="full", choices=["full", "reduced"])
     a = ap.parse_args()
     for rep in a.replicate:
-        t = tag(rep, a.backend, a.shots)
+        t = tag(rep, a.backend, a.shots, a.design)
         out = Path(f"{t}_analysis"); out.mkdir(exist_ok=True)
         main_df = pd.read_csv(f"{t}_results_main.csv")
         s = condition_summary(main_df); s.to_csv(out/"condition_summary.csv")
-        p = predictions(s); p.to_csv(out/"prediction_tests.csv", index=False)
+        p = predictions(s, a.design); p.to_csv(out/"prediction_tests.csv", index=False)
         e = eps_fit(pd.read_csv(f"{t}_results_eps.csv")); e.to_csv(out/"eps_fit.csv", index=False)
         A, marg, corr = readout(pd.read_csv(f"{t}_results_readout.csv"))
         pd.DataFrame(A, index=[f"meas_{x:04b}" for x in range(16)],

@@ -74,6 +74,8 @@ DEFAULT_SEED = 20261105
 NQ = 4
 EPS_TRAIN_N = list(range(0, 161, 16))          # 0, 16, ..., 160 pulses
 PROTOCOL = "protected_twin_v1"
+STEPS = None          # None -> pipeline SAMPLE_STEPS (4, 8, ..., 40); set by --design
+DESIGN = "full"
 
 CONDITIONS = [
     {"method": "bare", "variant": "compiled", "delta": 0.0,
@@ -97,6 +99,28 @@ CONDITIONS = [
     {"method": "t6", "variant": "protected", "delta": 0.0,
      "role": "designed T6 phases -> predicted drop to XY4 level"},
 ]
+
+# Reduced design for a second backend (~58 circuits, ~90-100 s QPU at 2048 shots).
+REDUCED_KEYS = [("bare", "compiled"), ("xy4", "compiled"), ("t4", "compiled"),
+                ("t4", "protected"), ("t8", "compiled"), ("t8", "protected")]
+REDUCED_STEPS = [8, 16, 24, 32, 40]
+REDUCED_EPS_TRAIN_N = [0, 32, 64, 96, 128, 160]
+
+
+def apply_design(design):
+    """Switch module-level design parameters. 'full' leaves everything unchanged."""
+    global CONDITIONS, EPS_TRAIN_N, PROTOCOL, STEPS, DESIGN
+    DESIGN = design
+    if design == "full":
+        return
+    if design != "reduced":
+        raise SystemExit(f"unknown --design {design}")
+    CONDITIONS = [c for c in CONDITIONS if (c["method"], c["variant"]) in REDUCED_KEYS
+                  and abs(float(c["delta"])) < 1e-12]
+    assert len(CONDITIONS) == 6, CONDITIONS
+    EPS_TRAIN_N = list(REDUCED_EPS_TRAIN_N)
+    STEPS = list(REDUCED_STEPS)
+    PROTOCOL = "protected_twin_v1_reduced"
 
 
 # ---------------------------------------------------------------------------
@@ -209,8 +233,8 @@ def get_backend(args, module):
         from qiskit.circuit import Parameter
         from qiskit.circuit.library import RXGate, RZZGate
         from qiskit.transpiler import InstructionProperties
-        from qiskit_ibm_runtime.fake_provider import FakeFez
-        b = FakeFez()
+        import qiskit_ibm_runtime.fake_provider as fp
+        b = getattr(fp, args.fake_name)()
         t = b.target
         th = Parameter("theta")
         t.add_instruction(RXGate(th), {(q,): InstructionProperties(duration=24e-9, error=3e-4)
@@ -219,7 +243,7 @@ def get_backend(args, module):
         t.add_instruction(RZZGate(th), {e: InstructionProperties(duration=68e-9, error=3e-3)
                                         for e in edges} | {e[::-1]: InstructionProperties(duration=68e-9, error=3e-3)
                                                            for e in edges})
-        print("*** FAKE BACKEND (offline dry run). Files are for testing only, never submit them. ***")
+        print(f"*** FAKE BACKEND {args.fake_name} (offline dry run). Files are for testing only, never submit them. ***")
         return b, None
     token, instance = load_credentials(args, module)
     from qiskit_ibm_runtime import QiskitRuntimeService
@@ -227,6 +251,21 @@ def get_backend(args, module):
     backend = service.backend(args.backend, use_fractional_gates=True)
     return backend, service
 
+
+
+def choose_chain(args, module, backend):
+    """--chain override (validated as a connected path) or the driver's DFS choice."""
+    if not args.chain:
+        return module.find_linear_chain(backend, NQ)
+    chain = [int(x) for x in args.chain.split(",")]
+    if len(chain) != NQ or len(set(chain)) != NQ:
+        raise SystemExit(f"--chain needs {NQ} distinct qubits, got {chain}")
+    edges = {tuple(sorted(e)) for e in module.get_coupling_edges(backend)}
+    for a, b in zip(chain, chain[1:]):
+        if tuple(sorted((a, b))) not in edges:
+            raise SystemExit(f"--chain {chain}: qubits {a} and {b} are not coupled on {backend.name}")
+    print(f"Using user-specified chain {chain}")
+    return chain
 
 # ---------------------------------------------------------------------------
 # window substitution, re-scheduling, audit
@@ -477,9 +516,12 @@ def prepare(args):
     backend, _ = get_backend(args, module)
     if not args.fake_backend and not backend.status().operational:
         raise RuntimeError(f"{args.backend} is not operational")
-    chain = module.find_linear_chain(backend, NQ)
+    chain = choose_chain(args, module, backend)
     rx_s, rx_dt = module.get_rx_duration(backend, chain)
-    blocks = interleave(args.seed, P.SAMPLE_STEPS)
+    steps = STEPS if STEPS is not None else list(P.SAMPLE_STEPS)
+    if not set(steps) <= set(P.SAMPLE_STEPS):
+        raise RuntimeError("design steps must be a subset of the reference SAMPLE_STEPS")
+    blocks = interleave(args.seed, steps)
     main, sched, audit = build_main(module, P, backend, chain, rx_dt, blocks)
     eps = build_eps_trains(backend, chain)
     ro = build_readout(backend, chain)
@@ -503,6 +545,7 @@ def prepare(args):
         "experiment": "T2n protected-twin test of the compiled-window hypothesis",
         "protocol_version": PROTOCOL, "backend": backend.name, "fake_backend": bool(args.fake_backend),
         "physical_chain": [int(x) for x in chain], "rx_duration_dt": int(rx_dt),
+        "design": DESIGN, "trajectory_steps": steps,
         "conditions": CONDITIONS, "eps_train_N": EPS_TRAIN_N,
         "n_main": len(main), "n_eps": len(eps), "n_readout": len(ro), "n_total": len(circuits),
         "interleave_seed": int(args.seed),
@@ -671,14 +714,20 @@ def main():
     ap.add_argument("--seed", type=int, default=None, help="interleave seed (default: 20261105 + replicate)")
     ap.add_argument("--driver", default="hardware_rq1_rq2_fractional_v2.py")
     ap.add_argument("--pipeline", default="hardware_t2n_mechanism_diag_v3.py")
-    ap.add_argument("--fake-backend", action="store_true", help="offline dry run on FakeFez (prepare only)")
+    ap.add_argument("--fake-backend", action="store_true", help="offline dry run on a fake backend (prepare only)")
+    ap.add_argument("--fake-name", default="FakeFez", help="FakeFez, FakeMarrakesh, FakeKingston, FakeTorino")
+    ap.add_argument("--design", default="full", choices=["full", "reduced"],
+                    help="full: 138-circuit Rep11/Rep12 design; reduced: 58-circuit second-backend design")
+    ap.add_argument("--chain", default=None, help="optional physical chain, e.g. 0,1,2,3 (must be a connected path)")
     ap.add_argument("--env-file", default="~/.twinq_ibm.env",
                     help="private credential file (outside the repo) with IBM_QUANTUM_TOKEN= and IBM_QUANTUM_INSTANCE=")
     args = ap.parse_args()
+    apply_design(args.design)
     if args.seed is None:
         args.seed = DEFAULT_SEED + int(args.replicate)
     if args.fake_backend:
-        args.backend = "fake_fez"
+        import qiskit_ibm_runtime.fake_provider as fp
+        args.backend = getattr(fp, args.fake_name)().name
         if not args.prepare:
             raise SystemExit("--fake-backend is only allowed with --prepare")
     if args.prepare:
