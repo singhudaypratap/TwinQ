@@ -1,0 +1,29 @@
+== 1. Phase rule ==
+n=2: phases(deg)=[0, 0, 180, 180]  base palindromic=True  twin=base+pi=True
+n=3: phases(deg)=[0, 60, 0, 180, 240, 180]  base palindromic=True  twin=base+pi=True
+n=4: phases(deg)=[0, 90, 90, 0, 180, 270, 270, 180]  base palindromic=True  twin=base+pi=True
+
+== 2/3. Deviation from identity under common pulse-area error eps (pulse angle x (1+eps)) ==
+XY4                          dev(eps=0)=5.6e-16 dev(0.01)=6.978e-04 dev(0.05)=1.741e-02 dev(0.2)=2.701e-01  residual axis@eps=0.05=[0.078 0.078 0.994] angle=0.0246 rad
+T4                           dev(eps=0)=0.0e+00 dev(0.01)=3.141e-16 dev(0.05)=9.558e-16 dev(0.2)=1.152e-16  residual axis@eps=0.05=[-0.  0. -0.] angle=0.0000 rad
+T6                           dev(eps=0)=1.3e-15 dev(0.01)=1.436e-15 dev(0.05)=2.142e-15 dev(0.2)=1.145e-15  residual axis@eps=0.05=[-0. -0. -0.] angle=0.0000 rad
+T8                           dev(eps=0)=0.0e+00 dev(0.01)=4.968e-16 dev(0.05)=2.122e-15 dev(0.2)=5.920e-16  residual axis@eps=0.05=[ 0.  0. -0.] angle=0.0000 rad
+XY4 (compiled)               dev(eps=0)=1.7e-16 dev(0.01)=4.767e-16 dev(0.05)=8.843e-16 dev(0.2)=1.732e-16  residual axis@eps=0.05=[-0. -0.  0.] angle=0.0000 rad
+T4 d=0 (compiled XXXX)       dev(eps=0)=0.0e+00 dev(0.01)=8.884e-02 dev(0.05)=4.425e-01 dev(0.2)=1.663e+00  residual axis@eps=0.05=[ 1. -0. -0.] angle=0.6283 rad
+T8 (compiled)                dev(eps=0)=0.0e+00 dev(0.01)=8.884e-02 dev(0.05)=4.425e-01 dev(0.2)=1.663e+00  residual axis@eps=0.05=[ 1. -0. -0.] angle=0.6283 rad
+T4 d=-0.1 (compiled)         dev(eps=0)=1.2e-16 dev(0.01)=3.746e-17 dev(0.05)=6.985e-18 dev(0.2)=6.490e-16  residual axis@eps=0.05=[ 0. -0. -0.] angle=0.0000 rad
+T4 d=+0.1 (compiled)         dev(eps=0)=1.2e-16 dev(0.01)=3.746e-17 dev(0.05)=6.985e-18 dev(0.2)=6.490e-16  residual axis@eps=0.05=[-0. -0. -0.] angle=0.0000 rad
+T4 d=-0.2 (compiled)         dev(eps=0)=2.7e-16 dev(0.01)=3.197e-16 dev(0.05)=3.155e-16 dev(0.2)=2.067e-17  residual axis@eps=0.05=[ 0. -0. -0.] angle=0.0000 rad
+T4 d=+0.2 (compiled)         dev(eps=0)=2.7e-16 dev(0.01)=3.197e-16 dev(0.05)=3.155e-16 dev(0.2)=2.067e-17  residual axis@eps=0.05=[-0. -0. -0.] angle=0.0000 rad
+T4 d=+-0.001 (compiled)      dev(eps=0)=1.6e-16 dev(0.01)=1.062e-18 dev(0.05)=9.421e-16 dev(0.2)=4.979e-16  residual axis@eps=0.05=[ 0. -0. -0.] angle=0.0000 rad
+
+== 4. First-order toggling-frame weight of static Z detuning (Bare = 1) ==
+Bare  gaps=[200]  first-order Z-detuning weight=1.000  (ideal-pulse estimate |sum(+-gaps)|/200=1.000)
+XY4   gaps=[36, 35, 35, 35, 35]  first-order Z-detuning weight=0.180  (ideal-pulse estimate |sum(+-gaps)|/200=0.180)
+T4    gaps=[36, 35, 35, 35, 35]  first-order Z-detuning weight=0.180  (ideal-pulse estimate |sum(+-gaps)|/200=0.180)
+T6    gaps=[24, 24, 24, 23, 23, 23, 23]  first-order Z-detuning weight=0.120  (ideal-pulse estimate |sum(+-gaps)|/200=0.120)
+T8    gaps=[17, 17, 17, 17, 17, 17, 17, 17, 16]  first-order Z-detuning weight=0.080  (ideal-pulse estimate |sum(+-gaps)|/200=0.080)
+T4 compiled |delta|=0.0: first-order Z-detuning weight=0.180
+T4 compiled |delta|=0.001: first-order Z-detuning weight=0.180
+T4 compiled |delta|=0.1: first-order Z-detuning weight=0.152
+T4 compiled |delta|=0.2: first-order Z-detuning weight=0.117

@@ -1,0 +1,5 @@
+qiskit==2.5.0
+numpy
+scipy
+pandas
+python-docx

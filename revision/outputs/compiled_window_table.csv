@@ -1,0 +1,41 @@
+dataset,circuit_key,pulses_q0,gaps_dt,identical_on_all_4_qubits,n_pulse_ops
+Runs1-3 (main),bare_d+0.00,,200,True,0
+Runs1-3 (main),xy4_d+0.00,rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi),"36,35,35,35,35",True,6
+Runs1-3 (main),t4_d+0.00,rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi),"36,35,35,35,35",True,4
+Runs1-3 (main),t8_d+0.00,rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi),"17,17,17,17,17,17,17,17,16",True,12
+Runs1-3 (main),t4_d-0.20,rx(+0.8000pi) rx(+0.8000pi) rx(-0.8000pi) rx(-0.8000pi),"36,35,35,35,35",True,4
+Runs1-3 (main),t4_d-0.10,rx(+0.9000pi) rx(+0.9000pi) rx(-0.9000pi) rx(-0.9000pi),"36,35,35,35,35",True,4
+Runs1-3 (main),t4_d+0.10,rx(-0.9000pi) rx(-0.9000pi) rx(+0.9000pi) rx(+0.9000pi),"36,35,35,35,35",True,4
+Runs1-3 (main),t4_d+0.20,rx(-0.8000pi) rx(-0.8000pi) rx(+0.8000pi) rx(+0.8000pi),"36,35,35,35,35",True,4
+rep01_2048shots file,bare_d+0.00,,200,True,0
+rep01_2048shots file,xy4_d+0.00,rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi),"36,35,35,35,35",True,6
+rep01_2048shots file,t4_d+0.00,rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi),"36,35,35,35,35",True,4
+rep01_2048shots file,t8_d+0.00,rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi),"17,17,17,17,17,17,17,17,16",True,12
+rep01_2048shots file,t4_d-0.20,rx(+0.8000pi) rx(+0.8000pi) rx(-0.8000pi) rx(-0.8000pi),"36,35,35,35,35",True,4
+rep01_2048shots file,t4_d-0.10,rx(+0.9000pi) rx(+0.9000pi) rx(-0.9000pi) rx(-0.9000pi),"36,35,35,35,35",True,4
+rep01_2048shots file,t4_d+0.10,rx(-0.9000pi) rx(-0.9000pi) rx(+0.9000pi) rx(+0.9000pi),"36,35,35,35,35",True,4
+rep01_2048shots file,t4_d+0.20,rx(-0.8000pi) rx(-0.8000pi) rx(+0.8000pi) rx(+0.8000pi),"36,35,35,35,35",True,4
+Run 4,bare_d+0.00,,200,True,0
+Run 4,xy4_d+0.00,rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi),"36,35,35,35,35",True,6
+Run 4,t4_d+0.00,rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi),"36,35,35,35,35",True,4
+Run 4,t8_d+0.00,rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi),"17,17,17,17,17,17,17,17,16",True,12
+Run 4,t4_d-0.20,rx(+0.8000pi) rx(+0.8000pi) rx(-0.8000pi) rx(-0.8000pi),"36,35,35,35,35",True,4
+Run 4,t4_d-0.10,rx(+0.9000pi) rx(+0.9000pi) rx(-0.9000pi) rx(-0.9000pi),"36,35,35,35,35",True,4
+Run 4,t4_d+0.10,rx(-0.9000pi) rx(-0.9000pi) rx(+0.9000pi) rx(+0.9000pi),"36,35,35,35,35",True,4
+Run 4,t4_d+0.20,rx(-0.8000pi) rx(-0.8000pi) rx(+0.8000pi) rx(+0.8000pi),"36,35,35,35,35",True,4
+Rep05,mech_t4_d+0.200,rx(-0.8000pi) rx(-0.8000pi) rx(+0.8000pi) rx(+0.8000pi),"36,35,35,35,35",True,4
+Rep05,mech_t8_d+0.000,rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi),"17,17,17,17,17,17,17,17,16",True,12
+Rep05,mech_t4_d-0.200,rx(+0.8000pi) rx(+0.8000pi) rx(-0.8000pi) rx(-0.8000pi),"36,35,35,35,35",True,4
+Rep05,mech_t4_d-0.001,rx(+0.9990pi) rx(+0.9990pi) rx(-0.9990pi) rx(-0.9990pi),"36,35,35,35,35",True,4
+Rep05,mech_bare_d+0.000,,200,True,0
+Rep05,mech_t4_d+0.000,rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi),"36,35,35,35,35",True,4
+Rep05,mech_xy4_d+0.000,rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi),"36,35,35,35,35",True,6
+Rep05,mech_t4_d+0.001,rx(-0.9990pi) rx(-0.9990pi) rx(+0.9990pi) rx(+0.9990pi),"36,35,35,35,35",True,4
+Rep06,mech_t4_d-0.001,rx(+0.9990pi) rx(+0.9990pi) rx(-0.9990pi) rx(-0.9990pi),"36,35,35,35,35",True,4
+Rep06,mech_t4_d+0.001,rx(-0.9990pi) rx(-0.9990pi) rx(+0.9990pi) rx(+0.9990pi),"36,35,35,35,35",True,4
+Rep06,mech_t4_d-0.200,rx(+0.8000pi) rx(+0.8000pi) rx(-0.8000pi) rx(-0.8000pi),"36,35,35,35,35",True,4
+Rep06,mech_t8_d+0.000,rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi),"17,17,17,17,17,17,17,17,16",True,12
+Rep06,mech_t4_d+0.000,rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi),"36,35,35,35,35",True,4
+Rep06,mech_t4_d+0.200,rx(-0.8000pi) rx(-0.8000pi) rx(+0.8000pi) rx(+0.8000pi),"36,35,35,35,35",True,4
+Rep06,mech_bare_d+0.000,,200,True,0
+Rep06,mech_xy4_d+0.000,rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi),"36,35,35,35,35",True,6

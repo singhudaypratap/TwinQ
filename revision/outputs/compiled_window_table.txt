@@ -1,0 +1,40 @@
+Runs1-3 (main)     bare_d+0.00                  gaps=200                            all4=True
+Runs1-3 (main)     xy4_d+0.00                   gaps=36,35,35,35,35               rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi)  all4=True
+Runs1-3 (main)     t4_d+0.00                    gaps=36,35,35,35,35               rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi)  all4=True
+Runs1-3 (main)     t8_d+0.00                    gaps=17,17,17,17,17,17,17,17,16   rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi)  all4=True
+Runs1-3 (main)     t4_d-0.20                    gaps=36,35,35,35,35               rx(+0.8000pi) rx(+0.8000pi) rx(-0.8000pi) rx(-0.8000pi)  all4=True
+Runs1-3 (main)     t4_d-0.10                    gaps=36,35,35,35,35               rx(+0.9000pi) rx(+0.9000pi) rx(-0.9000pi) rx(-0.9000pi)  all4=True
+Runs1-3 (main)     t4_d+0.10                    gaps=36,35,35,35,35               rx(-0.9000pi) rx(-0.9000pi) rx(+0.9000pi) rx(+0.9000pi)  all4=True
+Runs1-3 (main)     t4_d+0.20                    gaps=36,35,35,35,35               rx(-0.8000pi) rx(-0.8000pi) rx(+0.8000pi) rx(+0.8000pi)  all4=True
+rep01_2048shots file bare_d+0.00                  gaps=200                            all4=True
+rep01_2048shots file xy4_d+0.00                   gaps=36,35,35,35,35               rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi)  all4=True
+rep01_2048shots file t4_d+0.00                    gaps=36,35,35,35,35               rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi)  all4=True
+rep01_2048shots file t8_d+0.00                    gaps=17,17,17,17,17,17,17,17,16   rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi)  all4=True
+rep01_2048shots file t4_d-0.20                    gaps=36,35,35,35,35               rx(+0.8000pi) rx(+0.8000pi) rx(-0.8000pi) rx(-0.8000pi)  all4=True
+rep01_2048shots file t4_d-0.10                    gaps=36,35,35,35,35               rx(+0.9000pi) rx(+0.9000pi) rx(-0.9000pi) rx(-0.9000pi)  all4=True
+rep01_2048shots file t4_d+0.10                    gaps=36,35,35,35,35               rx(-0.9000pi) rx(-0.9000pi) rx(+0.9000pi) rx(+0.9000pi)  all4=True
+rep01_2048shots file t4_d+0.20                    gaps=36,35,35,35,35               rx(-0.8000pi) rx(-0.8000pi) rx(+0.8000pi) rx(+0.8000pi)  all4=True
+Run 4              bare_d+0.00                  gaps=200                            all4=True
+Run 4              xy4_d+0.00                   gaps=36,35,35,35,35               rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi)  all4=True
+Run 4              t4_d+0.00                    gaps=36,35,35,35,35               rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi)  all4=True
+Run 4              t8_d+0.00                    gaps=17,17,17,17,17,17,17,17,16   rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi)  all4=True
+Run 4              t4_d-0.20                    gaps=36,35,35,35,35               rx(+0.8000pi) rx(+0.8000pi) rx(-0.8000pi) rx(-0.8000pi)  all4=True
+Run 4              t4_d-0.10                    gaps=36,35,35,35,35               rx(+0.9000pi) rx(+0.9000pi) rx(-0.9000pi) rx(-0.9000pi)  all4=True
+Run 4              t4_d+0.10                    gaps=36,35,35,35,35               rx(-0.9000pi) rx(-0.9000pi) rx(+0.9000pi) rx(+0.9000pi)  all4=True
+Run 4              t4_d+0.20                    gaps=36,35,35,35,35               rx(-0.8000pi) rx(-0.8000pi) rx(+0.8000pi) rx(+0.8000pi)  all4=True
+Rep05              mech_t4_d+0.200              gaps=36,35,35,35,35               rx(-0.8000pi) rx(-0.8000pi) rx(+0.8000pi) rx(+0.8000pi)  all4=True
+Rep05              mech_t8_d+0.000              gaps=17,17,17,17,17,17,17,17,16   rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi)  all4=True
+Rep05              mech_t4_d-0.200              gaps=36,35,35,35,35               rx(+0.8000pi) rx(+0.8000pi) rx(-0.8000pi) rx(-0.8000pi)  all4=True
+Rep05              mech_t4_d-0.001              gaps=36,35,35,35,35               rx(+0.9990pi) rx(+0.9990pi) rx(-0.9990pi) rx(-0.9990pi)  all4=True
+Rep05              mech_bare_d+0.000            gaps=200                            all4=True
+Rep05              mech_t4_d+0.000              gaps=36,35,35,35,35               rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi)  all4=True
+Rep05              mech_xy4_d+0.000             gaps=36,35,35,35,35               rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi)  all4=True
+Rep05              mech_t4_d+0.001              gaps=36,35,35,35,35               rx(-0.9990pi) rx(-0.9990pi) rx(+0.9990pi) rx(+0.9990pi)  all4=True
+Rep06              mech_t4_d-0.001              gaps=36,35,35,35,35               rx(+0.9990pi) rx(+0.9990pi) rx(-0.9990pi) rx(-0.9990pi)  all4=True
+Rep06              mech_t4_d+0.001              gaps=36,35,35,35,35               rx(-0.9990pi) rx(-0.9990pi) rx(+0.9990pi) rx(+0.9990pi)  all4=True
+Rep06              mech_t4_d-0.200              gaps=36,35,35,35,35               rx(+0.8000pi) rx(+0.8000pi) rx(-0.8000pi) rx(-0.8000pi)  all4=True
+Rep06              mech_t8_d+0.000              gaps=17,17,17,17,17,17,17,17,16   rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi)  all4=True
+Rep06              mech_t4_d+0.000              gaps=36,35,35,35,35               rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi)  all4=True
+Rep06              mech_t4_d+0.200              gaps=36,35,35,35,35               rx(-0.8000pi) rx(-0.8000pi) rx(+0.8000pi) rx(+0.8000pi)  all4=True
+Rep06              mech_bare_d+0.000            gaps=200                            all4=True
+Rep06              mech_xy4_d+0.000             gaps=36,35,35,35,35               rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi)  all4=True

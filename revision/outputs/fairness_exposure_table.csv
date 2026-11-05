@@ -1,0 +1,7 @@
+window,pulses,pulse_time_ns,free_time_ns,mean_gap_ns,first_order_Zdetuning_weight,compiled_self_inverting_under_pulse_area_error,pulses_per_qubit_k40,summed_calibrated_1q_error_k40
+Bare,0,0,800,800.0,1.0,n/a,0,0.0
+XY4,4,96,704,140.8,0.18,yes,160,0.11938530001924236
+"T4 (d=0, XXXX)",4,96,704,140.8,0.18,no,160,0.11938530001924236
+T4 (d!=0),4,96,704,140.8,,yes,160,0.11938530001924236
+T6,6,144,656,93.71428571428571,0.12,not checked (no QPY),240,0.17907795002886354
+T8,8,192,608,67.55555555555556,0.08,no,320,0.23877060003848471
