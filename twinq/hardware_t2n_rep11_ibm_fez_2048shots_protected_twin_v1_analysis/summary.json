@@ -1,0 +1,78 @@
+{
+  "replicate": "11",
+  "predictions": [
+    {
+      "test": "P1",
+      "observable": "Mz",
+      "statement": "T4 protected drops into self-inverting band",
+      "compiled": 0.37883870325458474,
+      "protected": 0.18524623634270831,
+      "band": "[0.133, 0.196]",
+      "result": "PASS"
+    },
+    {
+      "test": "P2",
+      "observable": "Mz",
+      "statement": "T8 protected drops into self-inverting band",
+      "compiled": 0.35760025105288396,
+      "protected": 0.1866767766437453,
+      "band": "[0.133, 0.196]",
+      "result": "PASS"
+    },
+    {
+      "test": "P3",
+      "observable": "Mz",
+      "statement": "T6 protected drops into self-inverting band",
+      "compiled": 0.1991897036904229,
+      "protected": 0.17519445856905003,
+      "band": "[0.133, 0.196]",
+      "result": "PASS"
+    },
+    {
+      "test": "P5",
+      "observable": "Mz",
+      "statement": "XY4 designed ~ XY4 compiled",
+      "compiled": 0.1626058429902601,
+      "protected": 0.16332102501463389,
+      "band": "|diff|=0.001 <= 0.03",
+      "result": "PASS"
+    },
+    {
+      "test": "P4",
+      "observable": "Cij",
+      "statement": "T4 protected below compiled",
+      "compiled": 0.3088924923043014,
+      "protected": 0.23157726748758747,
+      "band": "",
+      "result": "PASS"
+    },
+    {
+      "test": "P4",
+      "observable": "Cij",
+      "statement": "T8 protected below compiled",
+      "compiled": 0.3193800959119111,
+      "protected": 0.2630411669717958,
+      "band": "",
+      "result": "PASS"
+    },
+    {
+      "test": "P4",
+      "observable": "Cij",
+      "statement": "T6 protected below compiled",
+      "compiled": 0.24150169518392078,
+      "protected": 0.24298992030357955,
+      "band": "",
+      "result": "FAIL"
+    },
+    {
+      "test": "P5",
+      "observable": "Cij",
+      "statement": "XY4 designed ~ XY4 compiled",
+      "compiled": 0.2297533983186481,
+      "protected": 0.21869766641548039,
+      "band": "|diff|=0.011 <= 0.03",
+      "result": "PASS"
+    }
+  ],
+  "readout_max_correlated_deviation": 0.011013876432174441
+}

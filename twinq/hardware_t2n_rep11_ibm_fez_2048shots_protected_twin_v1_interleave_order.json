@@ -1,0 +1,652 @@
+[
+  {
+    "step": 4,
+    "conditions": [
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "t6",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled T6 (partly protected) -> predicted intermediate"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.001,
+        "role": "link control to Rep05-Rep10 (signed fractional twin)"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "xy4",
+        "variant": "designed",
+        "delta": 0.0,
+        "role": "frame-change control: designed X,Y,X,Y (residual only 2nd order in eps) -> predicted same as compiled XY4"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t6",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T6 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      }
+    ]
+  },
+  {
+    "step": 8,
+    "conditions": [
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t6",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T6 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "xy4",
+        "variant": "designed",
+        "delta": 0.0,
+        "role": "frame-change control: designed X,Y,X,Y (residual only 2nd order in eps) -> predicted same as compiled XY4"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.001,
+        "role": "link control to Rep05-Rep10 (signed fractional twin)"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t6",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled T6 (partly protected) -> predicted intermediate"
+      }
+    ]
+  },
+  {
+    "step": 12,
+    "conditions": [
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.001,
+        "role": "link control to Rep05-Rep10 (signed fractional twin)"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "xy4",
+        "variant": "designed",
+        "delta": 0.0,
+        "role": "frame-change control: designed X,Y,X,Y (residual only 2nd order in eps) -> predicted same as compiled XY4"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t6",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled T6 (partly protected) -> predicted intermediate"
+      },
+      {
+        "method": "t6",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T6 phases -> predicted drop to XY4 level"
+      }
+    ]
+  },
+  {
+    "step": 16,
+    "conditions": [
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "xy4",
+        "variant": "designed",
+        "delta": 0.0,
+        "role": "frame-change control: designed X,Y,X,Y (residual only 2nd order in eps) -> predicted same as compiled XY4"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.001,
+        "role": "link control to Rep05-Rep10 (signed fractional twin)"
+      },
+      {
+        "method": "t6",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T6 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t6",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled T6 (partly protected) -> predicted intermediate"
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      }
+    ]
+  },
+  {
+    "step": 20,
+    "conditions": [
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "xy4",
+        "variant": "designed",
+        "delta": 0.0,
+        "role": "frame-change control: designed X,Y,X,Y (residual only 2nd order in eps) -> predicted same as compiled XY4"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.001,
+        "role": "link control to Rep05-Rep10 (signed fractional twin)"
+      },
+      {
+        "method": "t6",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T6 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "t6",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled T6 (partly protected) -> predicted intermediate"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      }
+    ]
+  },
+  {
+    "step": 24,
+    "conditions": [
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.001,
+        "role": "link control to Rep05-Rep10 (signed fractional twin)"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "xy4",
+        "variant": "designed",
+        "delta": 0.0,
+        "role": "frame-change control: designed X,Y,X,Y (residual only 2nd order in eps) -> predicted same as compiled XY4"
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t6",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T6 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t6",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled T6 (partly protected) -> predicted intermediate"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      }
+    ]
+  },
+  {
+    "step": 28,
+    "conditions": [
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "xy4",
+        "variant": "designed",
+        "delta": 0.0,
+        "role": "frame-change control: designed X,Y,X,Y (residual only 2nd order in eps) -> predicted same as compiled XY4"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.001,
+        "role": "link control to Rep05-Rep10 (signed fractional twin)"
+      },
+      {
+        "method": "t6",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled T6 (partly protected) -> predicted intermediate"
+      },
+      {
+        "method": "t6",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T6 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      }
+    ]
+  },
+  {
+    "step": 32,
+    "conditions": [
+      {
+        "method": "xy4",
+        "variant": "designed",
+        "delta": 0.0,
+        "role": "frame-change control: designed X,Y,X,Y (residual only 2nd order in eps) -> predicted same as compiled XY4"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t6",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled T6 (partly protected) -> predicted intermediate"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.001,
+        "role": "link control to Rep05-Rep10 (signed fractional twin)"
+      },
+      {
+        "method": "t6",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T6 phases -> predicted drop to XY4 level"
+      }
+    ]
+  },
+  {
+    "step": 36,
+    "conditions": [
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t6",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T6 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.001,
+        "role": "link control to Rep05-Rep10 (signed fractional twin)"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "xy4",
+        "variant": "designed",
+        "delta": 0.0,
+        "role": "frame-change control: designed X,Y,X,Y (residual only 2nd order in eps) -> predicted same as compiled XY4"
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "t6",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled T6 (partly protected) -> predicted intermediate"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      }
+    ]
+  },
+  {
+    "step": 40,
+    "conditions": [
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "xy4",
+        "variant": "designed",
+        "delta": 0.0,
+        "role": "frame-change control: designed X,Y,X,Y (residual only 2nd order in eps) -> predicted same as compiled XY4"
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t6",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled T6 (partly protected) -> predicted intermediate"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.001,
+        "role": "link control to Rep05-Rep10 (signed fractional twin)"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "t6",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T6 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      }
+    ]
+  }
+]

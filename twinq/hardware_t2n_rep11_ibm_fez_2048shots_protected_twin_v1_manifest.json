@@ -1,0 +1,114 @@
+{
+  "experiment": "T2n protected-twin test of the compiled-window hypothesis",
+  "protocol_version": "protected_twin_v1",
+  "backend": "ibm_fez",
+  "fake_backend": false,
+  "physical_chain": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "rx_duration_dt": 6,
+  "conditions": [
+    {
+      "method": "bare",
+      "variant": "compiled",
+      "delta": 0.0,
+      "role": "idle baseline"
+    },
+    {
+      "method": "xy4",
+      "variant": "compiled",
+      "delta": 0.0,
+      "role": "as in all previous executions (self-inverting as compiled)"
+    },
+    {
+      "method": "xy4",
+      "variant": "designed",
+      "delta": 0.0,
+      "role": "frame-change control: designed X,Y,X,Y (residual only 2nd order in eps) -> predicted same as compiled XY4"
+    },
+    {
+      "method": "t4",
+      "variant": "compiled",
+      "delta": 0.0,
+      "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+    },
+    {
+      "method": "t4",
+      "variant": "protected",
+      "delta": 0.0,
+      "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+    },
+    {
+      "method": "t4",
+      "variant": "compiled",
+      "delta": 0.001,
+      "role": "link control to Rep05-Rep10 (signed fractional twin)"
+    },
+    {
+      "method": "t8",
+      "variant": "compiled",
+      "delta": 0.0,
+      "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+    },
+    {
+      "method": "t8",
+      "variant": "protected",
+      "delta": 0.0,
+      "role": "designed T8 phases -> predicted drop to XY4 level"
+    },
+    {
+      "method": "t6",
+      "variant": "compiled",
+      "delta": 0.0,
+      "role": "compiled T6 (partly protected) -> predicted intermediate"
+    },
+    {
+      "method": "t6",
+      "variant": "protected",
+      "delta": 0.0,
+      "role": "designed T6 phases -> predicted drop to XY4 level"
+    }
+  ],
+  "eps_train_N": [
+    0,
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128,
+    144,
+    160
+  ],
+  "n_main": 100,
+  "n_eps": 22,
+  "n_readout": 16,
+  "n_total": 138,
+  "interleave_seed": 20261116,
+  "runtime": {
+    "shots": 2048,
+    "resilience_level": 0,
+    "runtime_dd": false,
+    "twirling_gates": false,
+    "twirling_measurement": false
+  },
+  "validation": {
+    "windows_checked": 2200,
+    "max_window_error_ns": 1.1368683772161603e-13,
+    "window_audit_rows": 100
+  },
+  "provenance": {
+    "prepared_utc": "2026-11-05T07:06:24.767868+00:00",
+    "driver": "/Users/druday/TwinQ/twinq/hardware_rq1_rq2_fractional_v2.py",
+    "driver_sha256": "0e2355a59713479b64bd34c158f4dfffce339137b8737b571b85bb54aae82e43",
+    "pipeline_sha256": "9eb599fc5b4251671790fb56572fe34603df81a8c40d58879741c17781631b22",
+    "script_sha256": "82aebe6e3e3faa2c7b01339271065efae3eac346d47166dcdbf4f8973a1695ce",
+    "qpy_sha256": "3ba0411fe6a3e4000cfd0a9e452072b9df280dcc3bb6699f65df1dd4bb300e3a"
+  },
+  "qpu_submission": false
+}
