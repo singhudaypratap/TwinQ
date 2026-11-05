@@ -1,0 +1,5 @@
+job_id=dbm34e674qds73drg71g
+backend=ibm_fez
+status=DONE
+pubs_returned=138
+provider_usage={'usage': 219, 'metrics': {'caller': 'qiskit_ibm_runtime~estimator.py', 'qiskit_version': 'qiskit_ibm_runtime-0.49.0,qiskit-2.5.0*', 'timestamps': {'created': '2026-11-05T07:37:28.909775Z', 'finished': '2026-11-05T07:42:08.538595Z', 'running': '2026-11-05T07:37:30.181335Z'}, 'usage': {'qpu_charge_time_seconds': 219, 'value': 3.648636, 'unit': 'resource_units', 'status': 'complete', 'details': [{'value': 3.648636, 'unit': 'resource_units', 'metric': {'id': 'caffe3ca-729c-5750-8777-df63bbf8bfd9', 'value': 219}}]}, 'circuits_execution_time_ns': 216449752576}}

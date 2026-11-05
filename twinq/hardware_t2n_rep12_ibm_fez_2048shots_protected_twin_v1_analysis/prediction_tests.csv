@@ -1,0 +1,9 @@
+test,observable,statement,compiled,protected,band,result
+P1,Mz,T4 protected drops into self-inverting band,0.3560557294041245,0.18573275455593105,"[0.133, 0.210]",PASS
+P2,Mz,T8 protected drops into self-inverting band,0.3384033067003207,0.1957427705269926,"[0.133, 0.210]",PASS
+P3,Mz,T6 protected drops into self-inverting band,0.19262681642404372,0.17756751141231467,"[0.133, 0.210]",PASS
+P5,Mz,XY4 designed ~ XY4 compiled,0.1632391081198122,0.16292639992996638,|diff|=0.000 <= 0.03,PASS
+P4,Cij,T4 protected below compiled,0.3029365581270725,0.23374196427135482,,PASS
+P4,Cij,T8 protected below compiled,0.31970919635385153,0.26316024663643073,,PASS
+P4,Cij,T6 protected below compiled,0.23226685065463035,0.24434712005941436,,FAIL
+P5,Cij,XY4 designed ~ XY4 compiled,0.2279447370396456,0.21706582689302173,|diff|=0.011 <= 0.03,PASS
