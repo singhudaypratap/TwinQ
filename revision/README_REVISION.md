@@ -58,21 +58,16 @@ simulation with a pulse-area error of about 0.25% reproduces the split. It does
 3. **Compile with the official IEEE Access template** and check the table placement.
 4. **Proof-read the scientific claims.** In particular, check the withdrawn T8 statement and the new interpretation of the δ-sweep.
 
-## Recommended (optional) hardware experiment
+## Protected-twin hardware test (Rep11), done
 
-The manuscript as revised does **not** depend on new data, because every claim is
-labelled as measured, supported or hypothesis (Table 20d). The resubmission is
-final, though, so one confirmatory run would greatly strengthen it:
+Job `dbm2mp674qds73drf6g0`, run on 2026-11-05 and billed 219 s, with pre-registered predictions. 7 of 8 passed.
 
-**Protected-twin test.** Re-run Bare, XY4, T4(δ=0), T8 and T4(±0.001) in one
-interleaved batch with 18 observables (same protocol as Rep05/Rep06). Add two
-extra conditions in which the twin signs of T4(0) and T8 are kept, for example by
-preventing the RX(−π)→RX(π) and Y→X+RZ rewrites with a lower optimization level or
-explicit pulse phases. Check in the QPY that they survive.
-*Prediction:* the protected T4(0) and T8 join the self-inverting group and their Z-type excess disappears.
-*Cost:* about 100 circuits, comparable to Rep05 (~3 min QPU).
+* Restoring the twin structure lowered the Mz RMSE of T4(0) from 0.379 to 0.185 and of T8 from 0.358 to 0.187. XY4 is 0.163.
+* Pulse trains measured pulse-area errors of −1.5%, +0.9% and −0.4% on q0–q2. The twin trains stayed flat on every qubit.
+* The energy advantage of compiled T4 disappears when the twin is protected.
+* The readout calibration shows correlated readout error of at most 1.1%.
+* The one failed test: the Cij of protected T6 did not drop below that of compiled T6.
 
-Optional additions:
+The results are in the manuscript as Section 5.16 (Tables 20e, 20f). The scripts are `twinq/hardware_t2n_protected_twin_v1.py`, `twinq/t2n_protected_twin_analysis_v1.py` and `revision/analysis/a6_rep11_measured_eps_sim.py`.
 
-* A full 2⁴ readout assignment-matrix calibration in the same job (answers R3.5 on correlated readout).
-* Interleaved Ramsey/echo circuits on qubits 0–3 (tests the phase hypothesis for the energy).
+**Optional second replicate (Rep12):** about 219 s. This fits in the remaining allocation of about 380 s. Run the same commands with `--replicate 12`.
