@@ -1,0 +1,20 @@
+nohup: ignoring input
+============================================================================================
+T2n PULSE DESIGN v4 (rev 2) — SELF TEST
+============================================================================================
+
+-- Guard 1: single-axis collapse (per-condition) --
+t4                     -> REFUSED (expected): REFUSED: method='t4' at delta=0 uses only one physical pulse-axis class (phases/pi = [0.0, 0.0, 1.0, 1.0]). Collapses to X^n = I — an exact no-op. Do not submit this to hardware as-is.
+t4_axis_RETRACTED      -> OK (axis classes/pi = [0.0, 0.5])
+t8                     -> OK (axis classes/pi = [0.0, 0.5])
+xy4                    -> OK (axis classes/pi = [0.0, 0.5])
+
+-- Guard 2: duplicate-of-existing-condition check --
+REFUSED (expected): REFUSED: conditions 't4_axis_RETRACTED' and 'xy4' are physically the same pulse sequence (up to global phase, at every step) at delta=0.0. They cannot be treated as independent conditions in the experimental design.
+
+-- Guard 2 on the sequences that are actually fine together --
+OK: t8 and xy4 are both non-degenerate and mutually distinct.
+
+PASS: both known failure modes (single-axis collapse, duplicate-condition) are caught;
+      t8/xy4 correctly pass both checks. No validated replacement T4 exists yet —
+      see 'WHAT STILL NEEDS TO HAPPEN' in the module docstring.

@@ -1,0 +1,210 @@
+====================================================================================================
+T2n QPY FIRST-WINDOW COMPILED SEQUENCE CHECK
+====================================================================================================
+QPY: hardware_t2n_rept6test_ibm_fez_2048shots_mechdiag_v3_circuits.qpy
+Circuits: 90
+
+
+----------------------------------------------------------------------------------------------------
+CONDITION: method=bare  delta=+0.000000  circuit=mech_bare_d+0.000_k4
+step=4  time=1.0  block=None
+All ops: {'delay': 184, 'rx': 16, 'rz': 16, 'rzz': 12, 'barrier': 8}
+Qubit-0 operations in FIRST complete preservation window:
+  data[0016]  delay params=['200'] qubits=[0]
+SUMMARY q0:
+  RX angles: []
+  X count  : 0
+  RZ angles: []
+
+----------------------------------------------------------------------------------------------------
+CONDITION: method=t4  delta=-0.200000  circuit=mech_t4_d-0.200_k4
+step=4  time=1.0  block=None
+All ops: {'delay': 248, 'rx': 80, 'rz': 16, 'rzz': 12, 'barrier': 8}
+Qubit-0 operations in FIRST complete preservation window:
+  data[0016]  delay params=['36'] qubits=[0]
+  data[0017]     rx params=['2.51327412287'] qubits=[0]
+  data[0018]  delay params=['35'] qubits=[0]
+  data[0019]     rx params=['2.51327412287'] qubits=[0]
+  data[0020]  delay params=['35'] qubits=[0]
+  data[0021]     rx params=['-2.51327412287'] qubits=[0]
+  data[0022]  delay params=['35'] qubits=[0]
+  data[0023]     rx params=['-2.51327412287'] qubits=[0]
+  data[0024]  delay params=['35'] qubits=[0]
+SUMMARY q0:
+  RX angles: ['2.51327412287', '2.51327412287', '-2.51327412287', '-2.51327412287']
+  X count  : 0
+  RZ angles: []
+  >>> Nonzero-delta T4 retains native RX structure.
+
+----------------------------------------------------------------------------------------------------
+CONDITION: method=t4  delta=-0.001000  circuit=mech_t4_d-0.001_k4
+step=4  time=1.0  block=None
+All ops: {'delay': 248, 'rx': 80, 'rz': 16, 'rzz': 12, 'barrier': 8}
+Qubit-0 operations in FIRST complete preservation window:
+  data[0016]  delay params=['36'] qubits=[0]
+  data[0017]     rx params=['3.13845106094'] qubits=[0]
+  data[0018]  delay params=['35'] qubits=[0]
+  data[0019]     rx params=['3.13845106094'] qubits=[0]
+  data[0020]  delay params=['35'] qubits=[0]
+  data[0021]     rx params=['-3.13845106094'] qubits=[0]
+  data[0022]  delay params=['35'] qubits=[0]
+  data[0023]     rx params=['-3.13845106094'] qubits=[0]
+  data[0024]  delay params=['35'] qubits=[0]
+SUMMARY q0:
+  RX angles: ['3.13845106094', '3.13845106094', '-3.13845106094', '-3.13845106094']
+  X count  : 0
+  RZ angles: []
+  >>> Nonzero-delta T4 retains native RX structure.
+
+----------------------------------------------------------------------------------------------------
+CONDITION: method=t4  delta=+0.000000  circuit=mech_t4_d+0.000_k4
+step=4  time=1.0  block=None
+All ops: {'delay': 248, 'rx': 80, 'rz': 16, 'rzz': 12, 'barrier': 8}
+Qubit-0 operations in FIRST complete preservation window:
+  data[0016]  delay params=['36'] qubits=[0]
+  data[0017]     rx params=['1π'] qubits=[0]
+  data[0018]  delay params=['35'] qubits=[0]
+  data[0019]     rx params=['1π'] qubits=[0]
+  data[0020]  delay params=['35'] qubits=[0]
+  data[0021]     rx params=['1π'] qubits=[0]
+  data[0022]  delay params=['35'] qubits=[0]
+  data[0023]     rx params=['1π'] qubits=[0]
+  data[0024]  delay params=['35'] qubits=[0]
+SUMMARY q0:
+  RX angles: ['1π', '1π', '1π', '1π']
+  X count  : 0
+  RZ angles: []
+  >>> T4(delta=0) retains non-X structure.
+
+----------------------------------------------------------------------------------------------------
+CONDITION: method=t4  delta=+0.001000  circuit=mech_t4_d+0.001_k4
+step=4  time=1.0  block=None
+All ops: {'delay': 248, 'rx': 80, 'rz': 16, 'rzz': 12, 'barrier': 8}
+Qubit-0 operations in FIRST complete preservation window:
+  data[0016]  delay params=['36'] qubits=[0]
+  data[0017]     rx params=['-3.13845106094'] qubits=[0]
+  data[0018]  delay params=['35'] qubits=[0]
+  data[0019]     rx params=['-3.13845106094'] qubits=[0]
+  data[0020]  delay params=['35'] qubits=[0]
+  data[0021]     rx params=['3.13845106094'] qubits=[0]
+  data[0022]  delay params=['35'] qubits=[0]
+  data[0023]     rx params=['3.13845106094'] qubits=[0]
+  data[0024]  delay params=['35'] qubits=[0]
+SUMMARY q0:
+  RX angles: ['-3.13845106094', '-3.13845106094', '3.13845106094', '3.13845106094']
+  X count  : 0
+  RZ angles: []
+  >>> Nonzero-delta T4 retains native RX structure.
+
+----------------------------------------------------------------------------------------------------
+CONDITION: method=t4  delta=+0.200000  circuit=mech_t4_d+0.200_k4
+step=4  time=1.0  block=None
+All ops: {'delay': 248, 'rx': 80, 'rz': 16, 'rzz': 12, 'barrier': 8}
+Qubit-0 operations in FIRST complete preservation window:
+  data[0016]  delay params=['36'] qubits=[0]
+  data[0017]     rx params=['-2.51327412287'] qubits=[0]
+  data[0018]  delay params=['35'] qubits=[0]
+  data[0019]     rx params=['-2.51327412287'] qubits=[0]
+  data[0020]  delay params=['35'] qubits=[0]
+  data[0021]     rx params=['2.51327412287'] qubits=[0]
+  data[0022]  delay params=['35'] qubits=[0]
+  data[0023]     rx params=['2.51327412287'] qubits=[0]
+  data[0024]  delay params=['35'] qubits=[0]
+SUMMARY q0:
+  RX angles: ['-2.51327412287', '-2.51327412287', '2.51327412287', '2.51327412287']
+  X count  : 0
+  RZ angles: []
+  >>> Nonzero-delta T4 retains native RX structure.
+
+----------------------------------------------------------------------------------------------------
+CONDITION: method=t6  delta=+0.000000  circuit=mech_t6_d+0.000_k4
+step=4  time=1.0  block=None
+All ops: {'delay': 280, 'rx': 112, 'rz': 48, 'rzz': 12, 'barrier': 8}
+Qubit-0 operations in FIRST complete preservation window:
+  data[0016]  delay params=['24'] qubits=[0]
+  data[0017]     rx params=['1π'] qubits=[0]
+  data[0018]  delay params=['24'] qubits=[0]
+  data[0019]     rz params=['2.09439510239'] qubits=[0]
+  data[0020]     rx params=['1π'] qubits=[0]
+  data[0021]  delay params=['24'] qubits=[0]
+  data[0022]     rx params=['1π'] qubits=[0]
+  data[0023]  delay params=['23'] qubits=[0]
+  data[0024]     rx params=['1π'] qubits=[0]
+  data[0025]  delay params=['23'] qubits=[0]
+  data[0026]     rz params=['2.09439510239'] qubits=[0]
+  data[0027]     rx params=['1π'] qubits=[0]
+  data[0028]  delay params=['23'] qubits=[0]
+  data[0029]     rx params=['1π'] qubits=[0]
+  data[0030]  delay params=['23'] qubits=[0]
+SUMMARY q0:
+  RX angles: ['1π', '1π', '1π', '1π', '1π', '1π']
+  X count  : 0
+  RZ angles: ['2.09439510239', '2.09439510239']
+
+----------------------------------------------------------------------------------------------------
+CONDITION: method=t8  delta=+0.000000  circuit=mech_t8_d+0.000_k4
+step=4  time=1.0  block=None
+All ops: {'delay': 312, 'rx': 144, 'rz': 80, 'rzz': 12, 'barrier': 8}
+Qubit-0 operations in FIRST complete preservation window:
+  data[0016]  delay params=['17'] qubits=[0]
+  data[0017]     rx params=['1π'] qubits=[0]
+  data[0018]  delay params=['17'] qubits=[0]
+  data[0019]     rx params=['-1π'] qubits=[0]
+  data[0020]     rz params=['-1π'] qubits=[0]
+  data[0021]  delay params=['17'] qubits=[0]
+  data[0022]     rx params=['-1π'] qubits=[0]
+  data[0023]     rz params=['-1π'] qubits=[0]
+  data[0024]  delay params=['17'] qubits=[0]
+  data[0025]     rx params=['1π'] qubits=[0]
+  data[0026]  delay params=['17'] qubits=[0]
+  data[0027]     rx params=['1π'] qubits=[0]
+  data[0028]  delay params=['17'] qubits=[0]
+  data[0029]     rx params=['-1π'] qubits=[0]
+  data[0030]     rz params=['-1π'] qubits=[0]
+  data[0031]  delay params=['17'] qubits=[0]
+  data[0032]     rx params=['-1π'] qubits=[0]
+  data[0033]     rz params=['-1π'] qubits=[0]
+  data[0034]  delay params=['17'] qubits=[0]
+  data[0035]     rx params=['1π'] qubits=[0]
+  data[0036]  delay params=['16'] qubits=[0]
+SUMMARY q0:
+  RX angles: ['1π', '-1π', '-1π', '1π', '1π', '-1π', '-1π', '1π']
+  X count  : 0
+  RZ angles: ['-1π', '-1π', '-1π', '-1π']
+  >>> T8 retains explicit axis/frame structure.
+
+----------------------------------------------------------------------------------------------------
+CONDITION: method=xy4  delta=+0.000000  circuit=mech_xy4_d+0.000_k4
+step=4  time=1.0  block=None
+All ops: {'delay': 248, 'rx': 80, 'rz': 48, 'rzz': 12, 'barrier': 8}
+Qubit-0 operations in FIRST complete preservation window:
+  data[0016]  delay params=['36'] qubits=[0]
+  data[0017]     rx params=['1π'] qubits=[0]
+  data[0018]  delay params=['35'] qubits=[0]
+  data[0019]     rx params=['-1π'] qubits=[0]
+  data[0020]     rz params=['-1π'] qubits=[0]
+  data[0021]  delay params=['35'] qubits=[0]
+  data[0022]     rx params=['1π'] qubits=[0]
+  data[0023]  delay params=['35'] qubits=[0]
+  data[0024]     rx params=['-1π'] qubits=[0]
+  data[0025]     rz params=['-1π'] qubits=[0]
+  data[0026]  delay params=['35'] qubits=[0]
+SUMMARY q0:
+  RX angles: ['1π', '-1π', '1π', '-1π']
+  X count  : 0
+  RZ angles: ['-1π', '-1π']
+
+====================================================================================================
+INTERPRETATION GUIDE
+====================================================================================================
+Desired exact-pi T4 twin signature:
+  the q0 window must retain distinguishable sign/axis information
+  between the first two and last two π rotations.
+
+If T4(delta=0) shows four X operations / no signed RX structure,
+the current QPY does NOT isolate the intended twin from XXXX.
+
+If that occurs, add a tiny non-Clifford T4 condition, e.g. delta=+/-0.001,
+or use another construction that demonstrably survives transpilation.
+Do not label XXXX-compiled T4 as the ideal twin sequence.
+====================================================================================================

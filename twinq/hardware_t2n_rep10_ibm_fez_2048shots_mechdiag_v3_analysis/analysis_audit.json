@@ -1,0 +1,28 @@
+{
+  "job_id": "datq3hjg95ks73ehb7v0",
+  "backend": "ibm_fez",
+  "shots": 2048,
+  "circuits": 90,
+  "observables_per_circuit": 18,
+  "expected_expectation_values": 1620,
+  "conditions": [
+    "bare:delta=+0.000000",
+    "t4:delta=+0.000000",
+    "t4:delta=+0.001000",
+    "t4:delta=+0.200000",
+    "t4:delta=-0.001000",
+    "t4:delta=-0.200000",
+    "t6:delta=+0.000000",
+    "t8:delta=+0.000000",
+    "xy4:delta=+0.000000"
+  ],
+  "checks": {
+    "hardware_pubs_90": true,
+    "conditions_9x10": true
+  },
+  "notes": [
+    "t6 (n=3) is the new non-degenerate T2n family member added this replicate; verified pre-hardware to be physically distinct from t4/t8/xy4 at delta=0 (see t2n_family_check_t6.py).",
+    "t4(delta=0) remains the exact-pi XXXX-equivalent control, consistent with rep05/rep06.",
+    "Metrics here are computed against conditioned_ideal (matches rep05/rep06 tables); condition_summary_native.csv additionally carries the pipeline's own rmse_target and control_action_rmse columns not present in the rep05/rep06 script's output."
+  ]
+}

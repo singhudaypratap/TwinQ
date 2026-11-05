@@ -1,0 +1,47 @@
+nohup: ignoring input
+qiskit_runtime_service._discover_account:WARNING:2026-09-29 15:56:47,222: Loading account with the given token. A saved account will not be used.
+========================================================================
+ACCOUNT 2 CREDENTIAL CHECK
+========================================================================
+Credential file: /home/poornima/uday/twin/.env
+Token source:    IBM_QUANTUM_TOKEN
+Token status:    loaded
+Instance source: default
+Instance:        open-instance
+Token value is NOT printed.
+
+========================================================================
+T2n SAME-SESSION MECHANISM DIAGNOSTIC SUBMISSION
+========================================================================
+Backend : ibm_fez
+PUBs    : 90
+Shots   : 2048
+Runtime DD          : OFF
+Gate twirling      : OFF
+Measurement twirl  : OFF
+Resilience level   : 0
+
+Submitting exact prepared QPY circuits...
+JOB ID : datp4sahcrkc73duim40
+STATUS : QUEUED
+Waiting for result...
+Result received.
+
+========================================================================
+MECHANISM DIAGNOSTIC COMPLETE
+========================================================================
+Job ID : datp4sahcrkc73duim40
+CSV    : hardware_t2n_rep09_ibm_fez_2048shots_mechdiag_v3_results.csv
+JSON   : hardware_t2n_rep09_ibm_fez_2048shots_mechdiag_v3_results.json
+Audit  : hardware_t2n_rep09_ibm_fez_2048shots_mechdiag_v3_audit.txt
+
+CONDITION SUMMARY
+ xy4 delta=+0.000 X=0.090794/0.090794 Y=0.175108/0.175108 Z=0.169511/0.169511 Cij=0.235602/0.235602 NNZZ=0.288265/0.288265 E=0.494757/0.494757
+  t6 delta=+0.000 X=0.113409/0.113409 Y=0.201019/0.201019 Z=0.206954/0.206954 Cij=0.262526/0.262526 NNZZ=0.326961/0.326961 E=0.601128/0.601128
+  t8 delta=+0.000 X=0.046943/0.046943 Y=0.357522/0.357522 Z=0.359656/0.359656 Cij=0.317475/0.317475 NNZZ=0.385146/0.385146 E=0.262294/0.262294
+  t4 delta=-0.001 X=0.095107/0.095107 Y=0.188792/0.188792 Z=0.190763/0.190763 Cij=0.239786/0.239786 NNZZ=0.293599/0.293599 E=0.521985/0.521985
+bare delta=+0.000 X=0.128961/0.128961 Y=0.196435/0.196435 Z=0.228369/0.228369 Cij=0.246246/0.246246 NNZZ=0.289582/0.289582 E=0.613276/0.613276
+  t4 delta=+0.000 X=0.070040/0.070040 Y=0.341374/0.341374 Z=0.361266/0.361266 Cij=0.305354/0.305354 NNZZ=0.372094/0.372094 E=0.278396/0.278396
+  t4 delta=+0.200 X=0.091426/0.091426 Y=0.166893/0.166893 Z=0.175153/0.175153 Cij=0.234344/0.234344 NNZZ=0.285652/0.285652 E=0.499332/0.499332
+  t4 delta=-0.200 X=0.098981/0.098981 Y=0.171140/0.171140 Z=0.181310/0.181310 Cij=0.233333/0.233333 NNZZ=0.284444/0.284444 E=0.526658/0.526658
+  t4 delta=+0.001 X=0.094909/0.094909 Y=0.192971/0.192971 Z=0.183305/0.183305 Cij=0.253571/0.253571 NNZZ=0.305570/0.305570 E=0.526569/0.526569

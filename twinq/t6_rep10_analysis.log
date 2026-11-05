@@ -1,0 +1,28 @@
+nohup: ignoring input
+==============================================================================
+T2n MECHANISM ANALYSIS v1 -- REP09 (9 conditions incl. t6)
+==============================================================================
+JOB       : datq3hjg95ks73ehb7v0
+CIRCUITS  : 90
+CONDITIONS: 9
+
+         condition |         Xmean_RMSE |         Ymean_RMSE |         Zmean_RMSE |         ZZ_NN_RMSE |      ZZ_nonNN_RMSE |        Energy_RMSE |     max_abs_term_z
+bare:delta=+0.000000 |           0.108309 |           0.200015 |           0.234765 |           0.317771 |           0.238571 |           0.541599 |          48.225803
+t4:delta=+0.000000 |           0.053685 |           0.340460 |           0.364944 |           0.381933 |           0.263164 |           0.200475 |          40.918873
+t4:delta=+0.001000 |           0.079981 |           0.194255 |           0.193303 |           0.324794 |           0.215622 |           0.483137 |          29.603695
+t4:delta=+0.200000 |           0.086769 |           0.180537 |           0.178110 |           0.307605 |           0.197886 |           0.502705 |          28.390288
+t4:delta=-0.001000 |           0.095912 |           0.191769 |           0.201290 |           0.314757 |           0.215942 |           0.529735 |          29.396786
+t4:delta=-0.200000 |           0.099909 |           0.175112 |           0.183704 |           0.309735 |           0.202779 |           0.543205 |          29.530968
+t6:delta=+0.000000 |           0.095825 |           0.193774 |           0.204574 |           0.314872 |           0.212409 |           0.525372 |          29.820879
+t8:delta=+0.000000 |           0.040291 |           0.348511 |           0.347905 |           0.380917 |           0.262479 |           0.243514 |          39.059684
+xy4:delta=+0.000000 |           0.079998 |           0.186170 |           0.186082 |           0.307843 |           0.209604 |           0.474972 |          30.269305
+
+OUTPUT DIRECTORY: hardware_t2n_rep10_ibm_fez_2048shots_mechdiag_v3_analysis
+  condition_summary_native.csv
+  condition_sector_summary.csv
+  term_level_summary.csv
+  time_resolved_sector_data.csv
+  t4_symmetry_response.csv
+  analysis_audit.json
+
+ANALYSIS: PASS
