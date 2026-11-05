@@ -1,0 +1,34 @@
+TRANSPILER-ONLY AUDIT (fake backends + fractional RX/RZZ added; no hardware). Hardware behaviour on other devices is NOT tested.
+Entry = self-inverting under a common pulse-area error (Y/N); '*' = ops differ between qubits;
+'!' = not ideal identity.
+
+backend                     N chain                  opt  xy4(+0.000)  t4(+0.000)  t4(+0.001)  t8(+0.000)  t6(+0.000)
+fake_fez                    4 0 1 2 3                  1           Y           N           Y           N           N
+fake_marrakesh              4 0 1 2 3                  1           Y           N           Y           N           N
+fake_kingston               4 0 1 2 3                  1           Y           N           Y           N           N
+fake_aachen                 4 0 1 2 3                  1           Y           N           Y           N           N
+fake_torino                 4 0 1 2 3                  1           Y           N           Y           N           N
+fake_boston                 4 0 1 2 3                  1           Y           N           Y           N           N
+fake_pittsburgh             4 0 1 2 3                  1           Y           N           Y           N           N
+fake_sherbrooke             4 0 1 2 3                  1           Y           N           Y           N           N
+fake_fez (other chain)      4 40 41 36 21              1           Y           N           Y           N           N
+fake_fez (other chain)      4 100 101 102 103          1           Y           N           Y           N           N
+fake_fez (N=6)              6 0 1 2 3 4 5              1           Y           N           Y           N           N
+fake_fez (N=8)              8 0 1 2 3 4 5 6 7          1           Y           N           Y           N           N
+fake_fez (opt 0)            4 0 1 2 3                  0           N           Y           Y           Y           Y
+fake_fez (opt 1)            4 0 1 2 3                  1           Y           N           Y           N           N
+fake_fez (opt 2)            4 0 1 2 3                  2           Y           N           N           N           N
+fake_fez (opt 3)            4 0 1 2 3                  3           Y           N           N           N           N
+
+Executed first-window ops on the first chain qubit, one line per distinct pattern:
+  xy4(d=+0.000)  [fake_fez, opt 1] rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi)
+  t4(d=+0.000)   [fake_fez, opt 1] rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi)
+  t4(d=+0.001)   [fake_fez, opt 1] rx(-0.9990pi) rx(-0.9990pi) rx(+0.9990pi) rx(+0.9990pi)
+  t8(d=+0.000)   [fake_fez, opt 1] rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(-1.0000pi) rz(-1.0000pi) rx(+1.0000pi)
+  t6(d=+0.000)   [fake_fez, opt 1] rx(+1.0000pi) rz(+0.6667pi) rx(+1.0000pi) rx(+1.0000pi) rx(+1.0000pi) rz(+0.6667pi) rx(+1.0000pi) rx(+1.0000pi)
+  xy4(d=+0.000)  [fake_fez (opt 0), opt 0] rz(+0.0000pi) rx(+1.0000pi) rz(-0.0000pi) rz(+0.5000pi) rx(+1.0000pi) rz(-0.5000pi) rz(+0.0000pi) rx(+1.0000pi) rz(-0.0000pi) rz(+0.5000pi) rx(+1.0000pi) rz(-0.5000pi)
+  t4(d=+0.000)   [fake_fez (opt 0), opt 0] rz(+0.0000pi) rx(+1.0000pi) rz(-0.0000pi) rz(+0.0000pi) rx(+1.0000pi) rz(-0.0000pi) rz(+1.0000pi) rx(+1.0000pi) rz(-1.0000pi) rz(+1.0000pi) rx(+1.0000pi) rz(-1.0000pi)
+  t4(d=+0.001)   [fake_fez (opt 0), opt 0] rz(+0.0000pi) rx(+1.0010pi) rz(-0.0000pi) rz(+0.0000pi) rx(+1.0010pi) rz(-0.0000pi) rz(+1.0000pi) rx(+1.0010pi) rz(-1.0000pi) rz(+1.0000pi) rx(+1.0010pi) rz(-1.0000pi)
+  t8(d=+0.000)   [fake_fez (opt 0), opt 0] rz(+0.0000pi) rx(+1.0000pi) rz(-0.0000pi) rz(+0.5000pi) rx(+1.0000pi) rz(-0.5000pi) rz(+0.5000pi) rx(+1.0000pi) rz(-0.5000pi) rz(+0.0000pi) rx(+1.0000pi) rz(-0.0000pi) rz(+1.0000pi) rx(+1.0000pi) rz(-1.0000pi) rz(+1.5000pi) rx(+1.0000pi) rz(-1.5000pi) rz(+1.5000pi) rx(+1.0000pi) rz(-1.5000pi) rz(+1.0000pi) rx(+1.0000pi) rz(-1.0000pi)
+  t6(d=+0.000)   [fake_fez (opt 0), opt 0] rz(+0.0000pi) rx(+1.0000pi) rz(-0.0000pi) rz(+0.3333pi) rx(+1.0000pi) rz(-0.3333pi) rz(+0.0000pi) rx(+1.0000pi) rz(-0.0000pi) rz(+1.0000pi) rx(+1.0000pi) rz(-1.0000pi) rz(+1.3333pi) rx(+1.0000pi) rz(-1.3333pi) rz(+1.0000pi) rx(+1.0000pi) rz(-1.0000pi)
+  t4(d=+0.001)   [fake_fez (opt 2), opt 2] rx(+1.0010pi) rx(+1.0010pi) rx(+0.9990pi) rx(+0.9990pi)

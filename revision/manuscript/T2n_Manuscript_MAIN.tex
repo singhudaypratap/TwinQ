@@ -801,6 +801,51 @@ is a rotation by $3\pi\epsilon$ (instead of $4\pi\epsilon$) about an
 equatorial axis at 60$^\circ$ from X (script
 \texttt{a5\_t6\_rep09\_rep10.py}).
 
+Because the rewrite is made by the transpiler and not by the device,
+it was also checked offline for other targets (script
+\texttt{a7\_cross\_backend\_transpile\_audit.py}; fake backends of
+seven Heron devices and one Eagle device with fractional RX and RZZ added
+to their targets, two further chains on ibm\_fez, 6- and 8-qubit
+chains, and optimization levels 0--3). Table 2c summarizes the result.
+At the optimization level used in this study (level 1) the executed
+window lists were identical to Table 2a on every device, chain and
+register size tested. At level 0 the designed sequences were kept:
+T\textsubscript{4}, T6 and T\textsubscript{8} remained
+self-inverting and XY4 kept its Y pulses (and is then not
+self-inverting); fractional angles above $\pi$ were then left unwrapped,
+whose handling by the hardware was not tested. At levels 2 and 3 the
+$\delta$ = +0.001 control also lost its signs (RX(1.001$\pi$)$^2$
+RX(0.999$\pi$)$^2$). The compilation effect is therefore a property of the
+transpiler setting, not of ibm\_fez, of the chain or of the register
+size; this is a statement about the compiled circuits only, and the size
+of the resulting error on other devices was not measured.
+
+\begin{table*}[!t]
+\centering
+\addtocounter{table}{-1}\renewcommand{\thetable}{2c}
+\caption{Transpiler-only audit (no hardware): is the executed window self-inverting under a common pulse-area error? Y = yes, N = no. Fake backends with fractional RX/RZZ added; in every case the window was the identity for ideal pulses and identical on all qubits.}
+\label{tab:2c}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.36}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.11}}@{}}
+\toprule
+{\bfseries Target, chain, register} & {\bfseries Opt.\ level} & {\bfseries XY4} & {\bfseries T4 ($\delta$ = 0)} & {\bfseries T4 (+0.001)} & {\bfseries T8} & {\bfseries T6} \\
+\midrule
+Fez, Marrakesh, Kingston, Aachen, Torino, Boston, Pittsburgh (Heron); chain 0--3; $N$ = 4 & 1 & Y & N & Y & N & N \\
+Sherbrooke (Eagle); chain 0--3; $N$ = 4 & 1 & Y & N & Y & N & N \\
+Fez; chains 40-41-36-21 and 100--103; $N$ = 4 & 1 & Y & N & Y & N & N \\
+Fez; chains 0--5 and 0--7; $N$ = 6, 8 & 1 & Y & N & Y & N & N \\
+Fez; chain 0--3; $N$ = 4 & 0 & N & Y & Y & Y & Y \\
+Fez; chain 0--3; $N$ = 4 & 2, 3 & Y & N & N & N & N \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 The interpretation of T4 at $\delta$ = 0 is accordingly that of the
 compiled XXXX train, not of the twin construction, and T8 at $\delta$ =
 0 does not retain the twin pulse-area robustness either. The
@@ -2739,12 +2784,13 @@ designed robustness of T\textsubscript{2n} can be removed silently by
 exact-$\pi$ simplification. Reading the transpiled circuit and computing
 the window operator under a common pulse-area error, as in Table 2a, is
 cheap and should precede any hardware comparison of DD sequences.
-Where the twin structure must survive, it can be protected by using
-programmed angles that the transpiler will not simplify (our $\delta$ =
-$\pm$0.001 conditions are an example), by applying the sign through
-explicit pulse phases at a lower optimization level, or by defining the
-window as an opaque instruction; the effect of these options on
-other passes was not tested here. (2) Choose the sequence for the
+Where the twin structure must survive, it can be protected by
+replacing the window operations after transpilation, as in Section 5.16
+(tested on hardware), by transpiling at optimization level 0, which kept
+every designed sequence in the transpiler audit (Table 2c; not tested on
+hardware, and it disables the other optimizations of the circuit), or by
+programmed angles that the level-1 transpiler does not simplify (our
+$\delta$ = $\pm$0.001 conditions, which levels 2 and 3 do simplify). (2) Choose the sequence for the
 observable. For Z-basis observables ($M_z$, $C_{ij}$) the
 self-inverting windows (XY4 as executed, signed fractional T4) reduced
 the error against Bare in every execution, and the non-self-inverting
@@ -2853,6 +2899,7 @@ Coherent pulse-area errors exist and the twin cancels them & Measured (Rep11, Re
 Lower energy RMSE of compiled T4(0)/T8 comes from the same coherent error & Measured (Rep11, Rep12) & Other days \\
 Low energy RMSE of T4($\delta$ = 0) arises partly from sector cancellation & Measured in Rep05/Rep06; unknown for runs 1--3 & Term-resolved repeat of runs 1--3 protocol \\
 Execution-dependent energy from a phase (detuning, frame or ZZ) offset & Hypothesis & Interleaved Ramsey/echo on the chain in the same job \\
+The compiler rewrite is not specific to ibm\_fez, the chain or the register size & Supported (transpiler audit, Table 2c: 8 device targets, 3 chains, $N$ = 4, 6, 8) & Hardware test on another device \\
 Correlated readout error contributes to the partition & Excluded as a cause (Rep11, Rep12: $\le$1.1\% deviation from independent readout) \cite{b33} & --- \\
 Time-dependent crosstalk contributes & Hypothesis, not excluded & Repeated interleaved batches \\
 \bottomrule
@@ -2882,9 +2929,12 @@ physical mechanism, and is used here only in that sense.
 
 The benchmark has four qubits on one connected chain of one Heron
 backend, so it is a circuit-level validation and not a scaling study;
-no statement here is claimed to transfer to other chains, other
+no measured effect size is claimed to transfer to other chains, other
 backends, larger registers, other window lengths, or mitigated
-execution. The eight executions of the eight-condition batch were taken
+execution. The transpiler audit of Table 2c shows that the compiled
+windows, and hence the mechanism, are the same on other Heron and Eagle
+targets, chains and register sizes, but the size of the pulse-area errors
+and of their effect on other devices was not measured. The eight executions of the eight-condition batch were taken
 between 20 and 29 September 2026 on one device; they show which effects reproduce within
 this dataset, but they are not a sample from which the distribution of
 device states can be estimated. The compilation hypothesis of Sections
@@ -3026,7 +3076,8 @@ synthetic-noise simulations; \emph{revision analyses} (folder
 \texttt{revision}): the scripts \texttt{a1\_compiled\_window\_table.py},
 \texttt{a2\_sequence\_algebra.py}, \texttt{a3\_window\_error\_model\_sim.py},
 \texttt{a3b\_eps\_scan.py}, \texttt{a4\_cross\_execution\_stats.py},
-\texttt{a5\_t6\_rep09\_rep10.py} and \texttt{a6\_rep11\_measured\_eps\_sim.py} that produce Tables 2a, 2b, 20a--20c and 31--33 from the archived files
+\texttt{a5\_t6\_rep09\_rep10.py}, \texttt{a6\_rep11\_measured\_eps\_sim.py} and
+\texttt{a7\_cross\_backend\_transpile\_audit.py} that produce Tables 2a--2c, 20a--20c and 31--34 from the archived files
 without hardware access, with their outputs. The software environment
 is Python 3.12.3, Qiskit 2.5.0, qiskit-ibm-runtime 0.49.0, mthree 3.0.0
 and qiskit-aer-gpu 0.17.2 for the original work, and Qiskit 2.5.0,
