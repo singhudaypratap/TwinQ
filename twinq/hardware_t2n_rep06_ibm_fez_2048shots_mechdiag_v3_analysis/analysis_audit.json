@@ -1,0 +1,30 @@
+{
+  "job_id": "dar1q9db46qs73a1vvdg",
+  "backend": "ibm_fez",
+  "shots": 2048,
+  "circuits": 80,
+  "observables_per_circuit": 18,
+  "expected_expectation_values": 1440,
+  "conditions": [
+    "bare:delta=+0.000000",
+    "t4:delta=+0.000000",
+    "t4:delta=+0.001000",
+    "t4:delta=+0.200000",
+    "t4:delta=-0.001000",
+    "t4:delta=-0.200000",
+    "t8:delta=+0.000000",
+    "xy4:delta=+0.000000"
+  ],
+  "checks": {
+    "hardware_pubs_80": true,
+    "all_pubs_18_observables": true,
+    "conditions_8x10": true,
+    "conditioned_reference_8x10x18": true
+  },
+  "notes": [
+    "T4(delta=0) is treated as the exact-pi XXXX-equivalent control; it is not interpreted as a physically distinct +pi,+pi,-pi,-pi sequence.",
+    "T4(delta=+/-0.001) are the experimentally distinguishable signed fractional-T4 discriminator conditions.",
+    "Group standard errors are not combined here because observables are estimated from shared shots and may be correlated; term-level reported SEs and max term z are retained instead.",
+    "Energy is reconstructed exactly from the four X terms, four Z terms, and the three nearest-neighbour ZZ terms using J=0.2, HX=1.0, HZ=0.1."
+  ]
+}

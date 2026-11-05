@@ -1,0 +1,5 @@
+method,rmse_mz_vs_reference,rmse_energy_vs_reference,rmse_cij_vs_reference,max_difference_mz_vs_bare,max_difference_energy_vs_bare,max_difference_cij_vs_bare,max_norm_error
+Bare,0.0,0.0,0.0,0.0,0.0,0.0,5.995204332975845e-15
+XY4,0.0,0.0,0.0,0.0,0.0,0.0,5.995204332975845e-15
+T4,0.0,0.0,0.0,0.0,0.0,0.0,5.995204332975845e-15
+T8,0.0,0.0,0.0,0.0,0.0,0.0,5.995204332975845e-15

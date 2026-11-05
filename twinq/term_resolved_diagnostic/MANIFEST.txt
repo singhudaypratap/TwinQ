@@ -1,0 +1,42 @@
+============================================================
+T2n TERM-RESOLVED DIAGNOSTIC REPRODUCIBILITY MANIFEST
+============================================================
+
+Date:
+2026-09-24T22:38:43+05:30
+
+EXPERIMENT
+Job ID: daqlb42kqcdc73aatlh0
+Backend: ibm_fez
+Physical chain: [0, 1, 2, 3]
+NQ: 4
+J: 0.2
+HX: 1.0
+HZ: 0.1
+DT: 0.25
+Window: 800 ns
+Shots: 1024
+Delta: 0
+Methods: bare, xy4, t4, t8
+Sample steps: 4, 20, 40
+
+SOFTWARE
+Python 3.12.3
+Qiskit: 2.5.0
+Qiskit IBM Runtime: 0.49.0
+
+FILES
+total 116K
+-rw-rw-r-- 1 poornima poornima  30K Sep 24 22:38 hardware_term_resolved_diagnostic_FINAL.py
+-rw-rw-r-- 1 poornima poornima  493 Sep 24 22:38 MANIFEST.txt
+-rw-rw-r-- 1 poornima poornima 1.4K Sep 24 22:38 term_resolved_diagnostic_ideal_reference.json
+-rw-rw-r-- 1 poornima poornima  19K Sep 24 22:38 term_resolved_diagnostic_results.csv
+-rw-rw-r-- 1 poornima poornima  38K Sep 24 22:38 term_resolved_diagnostic_results.json
+-rw-rw-r-- 1 poornima poornima  16K Sep 24 22:38 term_resolved_diagnostic_schedule_check.csv
+
+SHA256
+c031dce8c80a04b2ff5596c586f1429985325e940cd57c18ce228516f1ce8d49  hardware_term_resolved_diagnostic_FINAL.py
+9f5eb7065042f845fdabf9dfcee8110f9feb0b6378388b1ba3988b407d9f48ee  term_resolved_diagnostic_results.csv
+8cbbebaf1b66cbda897b528fed8b09fb157bc1b174aafded28e60c7fd76f39a5  term_resolved_diagnostic_schedule_check.csv
+355c5e4ce03e0d5cb40dc8f8a759948f5b3642092436406062e360468ff31081  term_resolved_diagnostic_ideal_reference.json
+e65dae4f8cc726f26afede67c5de08393ee0a500db130db8ab2e5683fe6f2a26  term_resolved_diagnostic_results.json

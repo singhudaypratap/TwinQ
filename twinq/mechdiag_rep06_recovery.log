@@ -1,0 +1,35 @@
+================================================================================
+REP06 COMPLETED-JOB RECOVERY
+================================================================================
+Job ID : dar1q9db46qs73a1vvdg
+Backend: ibm_fez
+QPY   : hardware_t2n_rep06_ibm_fez_2048shots_mechdiag_v3_circuits.qpy
+Output: hardware_t2n_rep06_ibm_fez_2048shots_mechdiag_v3_job_dar1q9db46qs73a1vvdg_raw_recovered.json
+========================================================================
+ACCOUNT 2 CREDENTIAL CHECK
+========================================================================
+Credential file: /home/poornima/uday/twin/.env
+Token source:    IBM_QUANTUM_TOKEN
+Token status:    loaded
+Instance source: default
+Instance:        open-instance
+Token value is NOT printed.
+Remote status : DONE
+Remote backend: ibm_fez
+Remote error  : None
+QPY circuits: 80
+Returned PUBs: 80
+
+RECOVERY CHECKS
+  Job DONE                 : PASS
+  QPY circuits = 80        : PASS
+  Returned PUBs = 80       : PASS
+  18 evs per PUB           : PASS
+  18 stds per PUB          : PASS
+  Condition coverage       : PASS
+  10 points/condition      : PASS
+
+RAW RECOVERY COMPLETE
+Saved: hardware_t2n_rep06_ibm_fez_2048shots_mechdiag_v3_job_dar1q9db46qs73a1vvdg_raw_recovered.json
+No QPU submission performed.
+================================================================================

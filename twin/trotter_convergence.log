@@ -1,0 +1,84 @@
+nohup: ignoring input
+
+========================================================================
+GPU TROTTER-STEP CONVERGENCE TEST
+========================================================================
+Python              : 3.12.3
+Qiskit              : 2.5.0
+Qiskit Aer          : 0.17.2
+Platform            : Linux-7.0.0-30-generic-x86_64-with-glibc2.39
+
+NQ                  : 4
+J                   : 0.2
+HX                  : 1.0
+HZ                  : 0.1
+Final physical time : 10.0
+dt values           : [0.5, 0.25, 0.125]
+
+Aer method          : statevector
+Aer device          : GPU
+GPU devices         : ['GPU']
+
+QPU charge          : 0 seconds
+
+------------------------------------------------------------------------
+dt=0.500000 | steps=20 | final time=10.000000
+Trotter step depth  : 5
+Trotter step size   : 11
+Full circuit depth  : 100
+Full circuit size   : 220
+Exact-H runtime     : 0.008301 s
+GPU runtime         : 0.196146 s
+Max norm error      : 1.865e-14
+RMSE M_z            : 0.0158977407
+RMSE Energy         : 0.2114676865
+RMSE C_ij (all)     : 0.0159494868
+
+------------------------------------------------------------------------
+dt=0.250000 | steps=40 | final time=10.000000
+Trotter step depth  : 5
+Trotter step size   : 11
+Full circuit depth  : 200
+Full circuit size   : 440
+Exact-H runtime     : 0.015860 s
+GPU runtime         : 0.028459 s
+Max norm error      : 5.995e-15
+RMSE M_z            : 0.0037352080
+RMSE Energy         : 0.0785340038
+RMSE C_ij (all)     : 0.0038355947
+
+------------------------------------------------------------------------
+dt=0.125000 | steps=80 | final time=10.000000
+Trotter step depth  : 5
+Trotter step size   : 11
+Full circuit depth  : 400
+Full circuit size   : 880
+Exact-H runtime     : 0.031157 s
+GPU runtime         : 0.048255 s
+Max norm error      : 2.243e-14
+RMSE M_z            : 0.0009172311
+RMSE Energy         : 0.0354714255
+RMSE C_ij (all)     : 0.0009449809
+
+
+========================================================================
+CONVERGENCE SUMMARY
+========================================================================
+      dt    steps        RMSE Mz         RMSE E       RMSE Cij
+------------------------------------------------------------------------
+  0.5000       20     0.01589774     0.21146769     0.01594949
+  0.2500       40     0.00373521     0.07853400     0.00383559
+  0.1250       80     0.00091723     0.03547143     0.00094498
+
+Observed order for each dt halving:
+dt=0.5000 -> dt=0.2500: p(Mz)=2.0896, p(E)=1.4290, p(Cij)=2.0560
+dt=0.2500 -> dt=0.1250: p(Mz)=2.0258, p(E)=1.1467, p(Cij)=2.0211
+
+========================================================================
+TROTTER CONVERGENCE TEST COMPLETE
+========================================================================
+Saved:
+  trotter_convergence_results.json
+  trotter_convergence_summary.csv
+QPU charge: 0 seconds
+========================================================================

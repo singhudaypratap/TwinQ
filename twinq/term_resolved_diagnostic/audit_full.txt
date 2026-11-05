@@ -1,0 +1,117 @@
+==============================================================================
+T2n MAIN FRACTIONAL RUN vs TERM-RESOLVED DIAGNOSTIC AUDIT
+==============================================================================
+CLASSICAL ONLY — NO IBM CONNECTION — NO QPU SUBMISSION
+
+A. FIXED EXPERIMENTAL PARAMETERS
+------------------------------------------------------------------------------
+NQ                  : PASS    main=4 diagnostic=4
+J                   : PASS    main=0.2 diagnostic=0.2
+HX                  : PASS    main=1.0 diagnostic=1.0
+HZ                  : PASS    main=0.1 diagnostic=0.1
+DT                  : PASS    main=0.25 diagnostic=0.25
+window_ns           : PASS    main=800.0 diagnostic=800.0
+backend             : PASS    main='ibm_fez' diagnostic='ibm_fez'
+chain               : PASS    main=[0, 1, 2, 3] diagnostic=[0, 1, 2, 3]
+methods             : PASS    main=['bare', 'xy4', 't4', 't8'] diagnostic=['bare', 'xy4', 't4', 't8']
+sample_steps        : PASS    main=[4, 20, 40] diagnostic=[4, 20, 40]
+
+Diagnostic source chain: [0, 1, 2, 3]
+Diagnostic backend     : ibm_fez
+
+B. DD PHASE DEFINITIONS
+------------------------------------------------------------------------------
+XY4 : 0π, 0.5π, 0π, 0.5π
+T4  : 0π, 0π, 1π, 1π
+T8  : 0π, 0.5π, 0.5π, 0π, 1π, 1.5π, 1.5π, 1π
+
+XY4  vs main manifest: PASS
+T4   vs main manifest: PASS
+T8   vs main manifest: PASS
+
+C. MAIN SAVED QPY STRUCTURE
+------------------------------------------------------------------------------
+Main QPY circuit count: 80
+
+BARE
+  k=04: depth=  24 size= 228 ops={'barrier': 8, 'delay': 184, 'rx': 16, 'rz': 16, 'rzz': 12}
+  k=20: depth= 120 size= 532 ops={'barrier': 40, 'delay': 312, 'rx': 80, 'rz': 80, 'rzz': 60}
+  k=40: depth= 240 size= 912 ops={'barrier': 80, 'delay': 472, 'rx': 160, 'rz': 160, 'rzz': 120}
+
+XY4
+  k=04: depth=  64 size= 388 ops={'barrier': 8, 'delay': 248, 'rx': 80, 'rz': 48, 'rzz': 12}
+  k=20: depth= 320 size=1332 ops={'barrier': 40, 'delay': 632, 'rx': 400, 'rz': 240, 'rzz': 60}
+  k=40: depth= 640 size=2512 ops={'barrier': 80, 'delay': 1112, 'rx': 800, 'rz': 480, 'rzz': 120}
+
+T4
+  k=04: depth=  56 size= 356 ops={'barrier': 8, 'delay': 248, 'rx': 80, 'rz': 16, 'rzz': 12}
+  k=20: depth= 280 size=1172 ops={'barrier': 40, 'delay': 632, 'rx': 400, 'rz': 80, 'rzz': 60}
+  k=40: depth= 560 size=2192 ops={'barrier': 80, 'delay': 1112, 'rx': 800, 'rz': 160, 'rzz': 120}
+
+T8
+  k=04: depth= 104 size= 548 ops={'barrier': 8, 'delay': 312, 'rx': 144, 'rz': 80, 'rzz': 12}
+  k=20: depth= 520 size=2132 ops={'barrier': 40, 'delay': 952, 'rx': 720, 'rz': 400, 'rzz': 60}
+  k=40: depth=1040 size=4112 ops={'barrier': 80, 'delay': 1752, 'rx': 1440, 'rz': 800, 'rzz': 120}
+
+D. IDEAL REFERENCE COMPARISON
+------------------------------------------------------------------------------
+k=04: ΔE=0.000e+00, ΔMz=0.000e+00, ΔCij=0.000e+00
+k=20: ΔE=0.000e+00, ΔMz=0.000e+00, ΔCij=0.000e+00
+k=40: ΔE=0.000e+00, ΔMz=0.000e+00, ΔCij=0.000e+00
+
+E. SCHEDULE CONSISTENCY
+------------------------------------------------------------------------------
+Main schedule      : {'rows': 1760, 'max_abs_error_ns': 1.1368683772161603e-13, 'min_duration_ns': 800.0000000000001, 'max_duration_ns': 800.0000000000001}
+Diagnostic schedule: {'rows': 256, 'max_abs_error_ns': 1.1368683772161603e-13, 'min_duration_ns': 800.0000000000001, 'max_duration_ns': 800.0000000000001}
+
+Expected diagnostic schedule rows: 256
+Actual diagnostic schedule rows  : 256
+
+F. DIAGNOSTIC JOB PROVENANCE
+------------------------------------------------------------------------------
+Job ID      : daqlb42kqcdc73aatlh0
+Backend     : ibm_fez
+Result rows : 12
+Provider usage: {
+  "job_usage": 9,
+  "job_metrics": {
+    "caller": "qiskit_ibm_runtime~estimator.py",
+    "qiskit_version": "qiskit_ibm_runtime-0.49.0,qiskit-2.5.0*,mthree-3.0.0",
+    "timestamps": {
+      "created": "2026-09-24T16:53:36.531161Z",
+      "finished": "2026-09-24T16:54:03.42123Z",
+      "running": "2026-09-24T16:53:47.769039Z"
+    },
+    "usage": {
+      "qpu_charge_time_seconds": 9,
+      "value": 0.144,
+      "unit": "resource_units",
+      "status": "complete",
+      "details": [
+        {
+          "value": 0.144,
+          "unit": "resource_units",
+          "metric": {
+            "id": "caffe3ca-729c-5750-8777-df63bbf8bfd9",
+            "value": 9
+          }
+        }
+      ]
+    },
+    "circuits_execution_time_ns": 6893923584
+  }
+}
+
+Diagnostic physical chain from result/source:
+[0, 1, 2, 3]
+
+G. SCIENTIFIC CONCLUSION
+------------------------------------------------------------------------------
+1. Source-level equivalence can be checked for Hamiltonian, dt, window, backend, chain, DD phase rules, methods and sample steps.
+2. The saved main QPY provides the actual transpiled structure of the main experiment.
+3. The already-executed diagnostic job has no saved QPY copy in the available artifacts; therefore exact gate-by-gate equivalence to that executed job cannot be proven retrospectively.
+4. If all source/reference/schedule checks pass but the measured diagnostic observables differ strongly from the main runs, the difference must remain classified as hardware-time variation and/or an unrecorded circuit-level difference until further provenance is available.
+
+==============================================================================
+AUDIT COMPLETE
+==============================================================================

@@ -1,0 +1,129 @@
+{
+  "experiment": "IBM Heron T2n fractional RX RQ1 RQ2",
+  "backend": "ibm_fez",
+  "backend_num_qubits": 156,
+  "physical_chain": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "fractional_gates": true,
+  "fractional_rx": true,
+  "fractional_rzz": true,
+  "hamiltonian": {
+    "J": 0.2,
+    "HX": 1.0,
+    "HZ": 0.1
+  },
+  "trotter": {
+    "formula": "first-order Lie-Trotter",
+    "dt": 0.25,
+    "steps": 40,
+    "total_time": 10.0
+  },
+  "sampling": {
+    "steps": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40
+    ],
+    "times": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0
+    ]
+  },
+  "dd": {
+    "window_ns": 800.0,
+    "rx_duration_ns": 24.0,
+    "rx_duration_dt": 6,
+    "xy4_phases": [
+      0.0,
+      1.5707963267948966,
+      0.0,
+      1.5707963267948966
+    ],
+    "t4_phases": [
+      0.0,
+      0.0,
+      3.141592653589793,
+      3.141592653589793
+    ],
+    "t8_phases": [
+      0.0,
+      1.5707963267948966,
+      1.5707963267948966,
+      0.0,
+      3.141592653589793,
+      4.71238898038469,
+      4.71238898038469,
+      3.141592653589793
+    ]
+  },
+  "RQ1": {
+    "methods": [
+      "bare",
+      "xy4",
+      "t4",
+      "t8"
+    ],
+    "delta": 0.0
+  },
+  "RQ2": {
+    "method": "t4",
+    "delta_values": [
+      -0.2,
+      -0.1,
+      0.0,
+      0.1,
+      0.2
+    ],
+    "formula": "RX((1+delta)*pi)",
+    "interpretation": "fractional single-qubit rotation-angle perturbation"
+  },
+  "scheduling": {
+    "method": "alap",
+    "target_window_ns": 800.0,
+    "windows_verified": true,
+    "total_windows_checked": 1760,
+    "max_window_error_ns": 1.1368683772161603e-13
+  },
+  "runtime": {
+    "shots": 1024,
+    "resilience_level": 0,
+    "runtime_dd": false,
+    "twirling_gates": false,
+    "twirling_measurement": false
+  },
+  "circuits": {
+    "conditions": 8,
+    "time_points": 10,
+    "total": 80
+  },
+  "qpu_submission": false,
+  "account": {
+    "credential_file": "/home/poornima/uday/twin/.env",
+    "instance": "open-instance",
+    "save_account_called": false
+  },
+  "software": {
+    "python": "3.12.3",
+    "qiskit": "2.5.0"
+  },
+  "scientific_note": "delta is implemented using directly retained fractional RX rotation angle. It does not represent a direct user-controlled microwave pulse-amplitude perturbation."
+}

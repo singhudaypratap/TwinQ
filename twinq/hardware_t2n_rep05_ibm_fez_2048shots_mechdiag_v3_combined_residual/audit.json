@@ -1,0 +1,53 @@
+{
+  "job_id": "daqok4qkqcdc73ab2080",
+  "circuits": 80,
+  "observables_per_circuit": 18,
+  "total_expectations": 1440,
+  "model": {
+    "readout": "independent single-qubit assignment model",
+    "readout_crosstalk": "not modeled",
+    "t1": "lumped amplitude-damping exposure model",
+    "t1_not": "not a pulse-by-pulse master-equation simulation",
+    "t2": "not included in this T1-focused residual calculation"
+  },
+  "calibration": {
+    "backend": "ibm_fez",
+    "captured_utc": "2026-09-24T20:06:25.560591+00:00",
+    "properties_last_update_date": "2026-09-25 01:04:47+05:30",
+    "T1_us": {
+      "0": 52.57997565479925,
+      "1": 228.68478491968568,
+      "2": 283.8220270930096,
+      "3": 245.56050593694872
+    },
+    "readout": {
+      "0": {
+        "p01": 0.03125,
+        "p10": 0.015869140625,
+        "c": 0.952880859375,
+        "b": -0.015380859375
+      },
+      "1": {
+        "p01": 0.018310546875,
+        "p10": 0.017822265625,
+        "c": 0.9638671875,
+        "b": -0.00048828125
+      },
+      "2": {
+        "p01": 0.005126953125,
+        "p10": 0.001953125,
+        "c": 0.992919921875,
+        "b": -0.003173828125
+      },
+      "3": {
+        "p01": 0.021240234375,
+        "p10": 0.018310546875,
+        "c": 0.96044921875,
+        "b": -0.0029296875
+      }
+    }
+  },
+  "condition_count": 8,
+  "row_count": 1440,
+  "qpu_submission": "NONE"
+}

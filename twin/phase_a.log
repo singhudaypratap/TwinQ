@@ -1,0 +1,63 @@
+nohup: ignoring input
+
+====================================================================
+GPU PHASE A: LOCAL IDEAL REFERENCE GENERATION
+====================================================================
+Python              : 3.12.3
+Qiskit              : 2.5.0
+Qiskit Aer          : 0.17.2
+Platform             : Linux-7.0.0-30-generic-x86_64-with-glibc2.39
+
+NQ                   : 4
+J                    : 0.2
+HX                   : 1.0
+HZ                   : 0.1
+DT                   : 0.5
+Number of steps      : 20
+Final physical time  : 10.0
+
+Aer method           : statevector
+Aer device           : GPU
+Available devices    : ['GPU']
+
+====================================================================
+LAYER 1a: EXACT HAMILTONIAN REFERENCE
+====================================================================
+Exact-H trajectory generated: 20 points
+Exact-H runtime: 0.008606 s
+
+====================================================================
+LAYER 1b: IDEAL SEQUENTIAL TROTTER REFERENCE
+====================================================================
+Single Trotter-step depth : 5
+Single Trotter-step size  : 11
+
+Complete Trotter circuit depth : 100
+Complete Trotter circuit size  : 220
+
+====================================================================
+EXECUTING IDEAL TROTTER TRAJECTORY ON GPU
+====================================================================
+GPU execution completed in 0.296983 s
+
+====================================================================
+REFERENCE-LEVEL VALIDATION
+====================================================================
+M_z Trotter RMSE              : 0.0158977407
+Energy Trotter RMSE           : 0.2114676865
+C_ij Trotter RMSE (all pairs) : 0.0159494868
+Maximum norm error            : 1.865e-14
+
+====================================================================
+PHASE A COMPLETE
+====================================================================
+Exact-H trajectory points       : 20
+Ideal-Trotter trajectory points : 20
+M_z RMSE                        : 0.0158977407
+Energy RMSE                     : 0.2114676865
+C_ij RMSE (all pairs)           : 0.0159494868
+Maximum norm error              : 1.865e-14
+Exact-H runtime (CPU)           : 0.008606 s
+Ideal-Trotter runtime (GPU)     : 0.296983 s
+Output file                     : phase_a_ideal_references.json
+====================================================================

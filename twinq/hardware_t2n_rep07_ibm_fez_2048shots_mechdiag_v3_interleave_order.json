@@ -1,0 +1,462 @@
+[
+  {
+    "step": 4,
+    "time": 1.0,
+    "condition_order": [
+      {
+        "method": "t4",
+        "delta": 0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "xy4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.2,
+        "rq": "MECH_OFFSET_POS"
+      },
+      {
+        "method": "t4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "bare",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": -0.2,
+        "rq": "MECH_OFFSET_NEG"
+      },
+      {
+        "method": "t8",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": -0.001,
+        "rq": "MECH_NEAR_ZERO"
+      }
+    ]
+  },
+  {
+    "step": 8,
+    "time": 2.0,
+    "condition_order": [
+      {
+        "method": "xy4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": -0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t8",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "bare",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t4",
+        "delta": -0.2,
+        "rq": "MECH_OFFSET_NEG"
+      },
+      {
+        "method": "t4",
+        "delta": 0.2,
+        "rq": "MECH_OFFSET_POS"
+      }
+    ]
+  },
+  {
+    "step": 12,
+    "time": 3.0,
+    "condition_order": [
+      {
+        "method": "t4",
+        "delta": 0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": -0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "xy4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "bare",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.2,
+        "rq": "MECH_OFFSET_POS"
+      },
+      {
+        "method": "t4",
+        "delta": -0.2,
+        "rq": "MECH_OFFSET_NEG"
+      },
+      {
+        "method": "t8",
+        "delta": 0.0,
+        "rq": "MECH"
+      }
+    ]
+  },
+  {
+    "step": 16,
+    "time": 4.0,
+    "condition_order": [
+      {
+        "method": "t4",
+        "delta": -0.2,
+        "rq": "MECH_OFFSET_NEG"
+      },
+      {
+        "method": "t4",
+        "delta": -0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t4",
+        "delta": 0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t8",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.2,
+        "rq": "MECH_OFFSET_POS"
+      },
+      {
+        "method": "xy4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "bare",
+        "delta": 0.0,
+        "rq": "MECH"
+      }
+    ]
+  },
+  {
+    "step": 20,
+    "time": 5.0,
+    "condition_order": [
+      {
+        "method": "xy4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t4",
+        "delta": -0.2,
+        "rq": "MECH_OFFSET_NEG"
+      },
+      {
+        "method": "t4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t8",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": -0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "bare",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.2,
+        "rq": "MECH_OFFSET_POS"
+      }
+    ]
+  },
+  {
+    "step": 24,
+    "time": 6.0,
+    "condition_order": [
+      {
+        "method": "t4",
+        "delta": 0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t4",
+        "delta": -0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t8",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": -0.2,
+        "rq": "MECH_OFFSET_NEG"
+      },
+      {
+        "method": "xy4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "bare",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.2,
+        "rq": "MECH_OFFSET_POS"
+      }
+    ]
+  },
+  {
+    "step": 28,
+    "time": 7.0,
+    "condition_order": [
+      {
+        "method": "t4",
+        "delta": -0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t4",
+        "delta": -0.2,
+        "rq": "MECH_OFFSET_NEG"
+      },
+      {
+        "method": "bare",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t4",
+        "delta": 0.2,
+        "rq": "MECH_OFFSET_POS"
+      },
+      {
+        "method": "t4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "xy4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t8",
+        "delta": 0.0,
+        "rq": "MECH"
+      }
+    ]
+  },
+  {
+    "step": 32,
+    "time": 8.0,
+    "condition_order": [
+      {
+        "method": "t4",
+        "delta": -0.2,
+        "rq": "MECH_OFFSET_NEG"
+      },
+      {
+        "method": "t4",
+        "delta": 0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t4",
+        "delta": -0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t4",
+        "delta": 0.2,
+        "rq": "MECH_OFFSET_POS"
+      },
+      {
+        "method": "t4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "xy4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t8",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "bare",
+        "delta": 0.0,
+        "rq": "MECH"
+      }
+    ]
+  },
+  {
+    "step": 36,
+    "time": 9.0,
+    "condition_order": [
+      {
+        "method": "t8",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.2,
+        "rq": "MECH_OFFSET_POS"
+      },
+      {
+        "method": "t4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": -0.2,
+        "rq": "MECH_OFFSET_NEG"
+      },
+      {
+        "method": "bare",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t4",
+        "delta": -0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "xy4",
+        "delta": 0.0,
+        "rq": "MECH"
+      }
+    ]
+  },
+  {
+    "step": 40,
+    "time": 10.0,
+    "condition_order": [
+      {
+        "method": "xy4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": -0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "t4",
+        "delta": -0.2,
+        "rq": "MECH_OFFSET_NEG"
+      },
+      {
+        "method": "t4",
+        "delta": 0.001,
+        "rq": "MECH_NEAR_ZERO"
+      },
+      {
+        "method": "bare",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t4",
+        "delta": 0.2,
+        "rq": "MECH_OFFSET_POS"
+      },
+      {
+        "method": "t4",
+        "delta": 0.0,
+        "rq": "MECH"
+      },
+      {
+        "method": "t8",
+        "delta": 0.0,
+        "rq": "MECH"
+      }
+    ]
+  }
+]

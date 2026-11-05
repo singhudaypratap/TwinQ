@@ -1,0 +1,26 @@
+========================================================================
+ACCOUNT 2 CREDENTIAL CHECK
+========================================================================
+Credential file: /home/poornima/uday/twin/.env
+Token source:    IBM_QUANTUM_TOKEN
+Token status:    loaded
+Instance source: default
+Instance:        open-instance
+Token value is NOT printed.
+
+========================================================================
+T2n SAME-SESSION MECHANISM DIAGNOSTIC SUBMISSION
+========================================================================
+Backend : ibm_fez
+PUBs    : 80
+Shots   : 2048
+Runtime DD          : OFF
+Gate twirling      : OFF
+Measurement twirl  : OFF
+Resilience level   : 0
+
+Submitting exact prepared QPY circuits...
+JOB ID : dar1q9db46qs73a1vvdg
+STATUS : QUEUED
+Waiting for result...
+Result received.

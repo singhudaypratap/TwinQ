@@ -1,0 +1,52 @@
+nohup: ignoring input
+
+========================================================================
+PHASE B ZERO-NOISE END-TO-END EQUIVALENCE TEST
+========================================================================
+Python              : 3.12.3
+Qiskit              : 2.5.0
+Qiskit Aer          : 0.17.2
+Platform            : Linux-7.0.0-30-generic-x86_64-with-glibc2.39
+
+NQ                  : 4
+DT                  : 0.25
+Steps               : 40
+Final time          : 10.0
+delta               : 0.0
+Idle window         : 800 ns
+Noise               : DISABLED
+GPU devices         : ['GPU']
+QPU charge          : 0 seconds
+
+Bare   depth= 240 size= 600
+XY4    depth= 560 size=1880
+T4     depth= 560 size=1880
+T8     depth= 880 size=3160
+
+GPU execution time: 0.918913 s
+
+========================================================================
+ZERO-NOISE RESULTS
+========================================================================
+Method          RMSE Mz         RMSE E       RMSE Cij
+------------------------------------------------------------------------
+Bare       0.0000000000   0.0000000000   0.0000000000
+XY4        0.0000000000   0.0000000000   0.0000000000
+T4         0.0000000000   0.0000000000   0.0000000000
+T8         0.0000000000   0.0000000000   0.0000000000
+
+Maximum trajectory difference from Bare:
+  Bare   M_z=0.000e+00  E=0.000e+00  Cij=0.000e+00
+  XY4    M_z=0.000e+00  E=0.000e+00  Cij=0.000e+00
+  T4     M_z=0.000e+00  E=0.000e+00  Cij=0.000e+00
+  T8     M_z=0.000e+00  E=0.000e+00  Cij=0.000e+00
+
+ZERO-NOISE DD EQUIVALENCE: PASS
+
+========================================================================
+ZERO-NOISE TEST COMPLETE
+========================================================================
+CSV  : zero_noise_equivalence_summary.csv
+JSON : zero_noise_equivalence_results.json
+QPU charge: 0 seconds
+========================================================================

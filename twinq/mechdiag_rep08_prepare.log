@@ -1,0 +1,42 @@
+========================================================================
+ACCOUNT 2 CREDENTIAL CHECK
+========================================================================
+Credential file: /home/poornima/uday/twin/.env
+Token source:    IBM_QUANTUM_TOKEN
+Token status:    loaded
+Instance source: default
+Instance:        open-instance
+Token value is NOT printed.
+
+========================================================================
+T2n SAME-SESSION MECHANISM DIAGNOSTIC PREPARATION
+========================================================================
+Backend          : ibm_fez
+Chain            : [0, 1, 2, 3]
+Shots            : 2048
+Conditions       : 8
+Trajectory points: 10
+Circuits         : 80
+Interleave seed  : 20260928
+Offset delta     : +/-0.20
+Windows checked  : 1760
+Expected windows : 1760
+Max window error : 1.13687e-13 ns
+
+FILES
+Manifest       : hardware_t2n_rep08_ibm_fez_2048shots_mechdiag_v3_manifest.json
+QPY            : hardware_t2n_rep08_ibm_fez_2048shots_mechdiag_v3_circuits.qpy
+Target ref     : hardware_t2n_rep08_ibm_fez_2048shots_mechdiag_v3_target_ideal_reference.json
+Conditioned ref: hardware_t2n_rep08_ibm_fez_2048shots_mechdiag_v3_conditioned_ideal_reference.json
+Schedule       : hardware_t2n_rep08_ibm_fez_2048shots_mechdiag_v3_schedule_check.csv
+Interleave     : hardware_t2n_rep08_ibm_fez_2048shots_mechdiag_v3_interleave_order.json
+Calibration    : hardware_t2n_rep08_ibm_fez_2048shots_mechdiag_v3_calibration_snapshot.json
+
+CHECKS
+  Fractional RZZ retained ........ PASS
+  Nonzero-delta fractional RX .... PASS
+  800-ns schedule verification ... PASS
+  80-circuit count ............. PASS
+
+NO QPU JOB SUBMITTED.
+========================================================================

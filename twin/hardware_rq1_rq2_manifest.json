@@ -1,0 +1,125 @@
+{
+  "experiment": "IBM Heron T2n active-multiqubit workload RQ1 RQ2",
+  "backend": "ibm_fez",
+  "backend_num_qubits": 156,
+  "physical_processor": "Heron",
+  "physical_chain": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "hamiltonian": {
+    "J": 0.2,
+    "HX": 1.0,
+    "HZ": 0.1,
+    "form": "J sum_i ZiZi+1 + HX sum_i Xi + HZ sum_i Zi"
+  },
+  "trotter": {
+    "formula": "first-order Lie-Trotter",
+    "dt": 0.25,
+    "steps": 40,
+    "total_time": 10.0
+  },
+  "sampling": {
+    "steps": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40
+    ],
+    "times": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0
+    ]
+  },
+  "observables": [
+    "Energy",
+    "Mz",
+    "Cij"
+  ],
+  "dd": {
+    "target_window_ns": 800,
+    "selected_chain_x_duration_ns": 24.0,
+    "xy4_phases": [
+      0.0,
+      1.5707963267948966,
+      0.0,
+      1.5707963267948966
+    ],
+    "t4_phases": [
+      0.0,
+      0.0,
+      3.141592653589793,
+      3.141592653589793
+    ],
+    "t8_phases": [
+      0.0,
+      1.5707963267948966,
+      1.5707963267948966,
+      0.0,
+      3.141592653589793,
+      4.71238898038469,
+      4.71238898038469,
+      3.141592653589793
+    ]
+  },
+  "RQ1": {
+    "methods": [
+      "bare",
+      "xy4",
+      "t4",
+      "t8"
+    ],
+    "delta": 0.0
+  },
+  "RQ2": {
+    "method": "t4",
+    "delta_values": [
+      -0.2,
+      -0.1,
+      0.0,
+      0.1,
+      0.2
+    ],
+    "delta_definition": "logical RX gate-angle overrotation: theta=(1+delta)*pi"
+  },
+  "runtime": {
+    "shots": 1024,
+    "resilience_level": 0,
+    "runtime_dd": false,
+    "twirling_gates": false,
+    "twirling_measurement": false
+  },
+  "number_of_circuits": 80,
+  "estimated_total_circuit_time_at_shots": 2.7394047999999755,
+  "qpu_budget_target_seconds": 180,
+  "account_configuration": {
+    "credential_file": "/home/poornima/uday/twin/.env",
+    "instance": "open-instance",
+    "save_account_called": false
+  },
+  "software": {
+    "python": "3.12.3",
+    "qiskit": "2.5.0"
+  },
+  "files": {
+    "reference": "hardware_rq1_rq2_ideal_reference.json",
+    "circuits": "hardware_rq1_rq2_circuits.qpy"
+  },
+  "methodological_note": "Hardware observables are compared against the ideal fixed-dt Lie-Trotter reference, not directly against the exact-H trajectory. Exact-H is reserved for quantifying Trotterization error."
+}

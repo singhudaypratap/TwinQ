@@ -1,0 +1,14 @@
+T2n COMPLETED-JOB RECOVERY AUDIT
+job_id=daqmjvqkqcdc73aavdf0
+backend=ibm_fez
+status=DONE
+error=None
+prepared_circuits=80
+returned_pubs=80
+reference_points=10
+expected_pubs=80
+all_pubs_have_3_observables=True
+all_pubs_have_3_standard_errors=True
+condition_count=8
+all_conditions_have_10_points=True
+result_recovery=PASS
