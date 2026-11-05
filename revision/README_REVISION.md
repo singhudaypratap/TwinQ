@@ -58,7 +58,7 @@ simulation with a pulse-area error of about 0.25% reproduces the split. It does
 3. **Compile with the official IEEE Access template** and check the table placement.
 4. **Proof-read the scientific claims.** In particular, check the withdrawn T8 statement and the new interpretation of the δ-sweep.
 
-## Protected-twin hardware test (Rep11), done
+## Protected-twin hardware test (Rep11 + Rep12), done
 
 Job `dbm2mp674qds73drf6g0`, run on 2026-11-05 and billed 219 s, with pre-registered predictions. 7 of 8 passed.
 
@@ -70,4 +70,4 @@ Job `dbm2mp674qds73drf6g0`, run on 2026-11-05 and billed 219 s, with pre-registe
 
 The results are in the manuscript as Section 5.16 (Tables 20e, 20f). The scripts are `twinq/hardware_t2n_protected_twin_v1.py`, `twinq/t2n_protected_twin_analysis_v1.py` and `revision/analysis/a6_rep11_measured_eps_sim.py`.
 
-**Optional second replicate (Rep12):** about 219 s. This fits in the remaining allocation of about 380 s. Run the same commands with `--replicate 12`.
+**Rep12** (job `dbm34e674qds73drg71g`, 219 s) reproduced every outcome of Rep11, including the one failed test. Total QPU time for the two runs is 438 s.

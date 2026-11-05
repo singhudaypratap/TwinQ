@@ -6,7 +6,7 @@
       "observable": "Mz",
       "statement": "T4 protected drops into self-inverting band",
       "compiled": 0.3560557294041245,
-      "protected": 0.18573275455593105,
+      "protected": 0.185732754555931,
       "band": "[0.133, 0.210]",
       "result": "PASS"
     },
@@ -23,8 +23,8 @@
       "test": "P3",
       "observable": "Mz",
       "statement": "T6 protected drops into self-inverting band",
-      "compiled": 0.19262681642404372,
-      "protected": 0.17756751141231467,
+      "compiled": 0.1926268164240437,
+      "protected": 0.17756751141231464,
       "band": "[0.133, 0.210]",
       "result": "PASS"
     },
@@ -42,7 +42,7 @@
       "observable": "Cij",
       "statement": "T4 protected below compiled",
       "compiled": 0.3029365581270725,
-      "protected": 0.23374196427135482,
+      "protected": 0.2337419642713548,
       "band": "",
       "result": "PASS"
     },
@@ -69,7 +69,7 @@
       "observable": "Cij",
       "statement": "XY4 designed ~ XY4 compiled",
       "compiled": 0.2279447370396456,
-      "protected": 0.21706582689302173,
+      "protected": 0.2170658268930217,
       "band": "|diff|=0.011 <= 0.03",
       "result": "PASS"
     }

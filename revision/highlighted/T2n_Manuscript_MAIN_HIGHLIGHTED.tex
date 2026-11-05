@@ -1,7 +1,7 @@
 \documentclass{ieeeaccess}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL highlighted/_old.tex   Thu Nov  5 07:30:45 2026
-%DIF ADD highlighted/_new.tex   Thu Nov  5 07:30:45 2026
+%DIF DEL highlighted/_old.tex   Thu Nov  5 07:45:47 2026
+%DIF ADD highlighted/_new.tex   Thu Nov  5 07:45:47 2026
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
@@ -176,25 +176,25 @@ including $\delta$ }\DIFaddend = \DIFdelbegin %DIFDELCMD < \ensuremath{\pm}%%%
 \DIFdel{0.1,
 }%DIFDELCMD < \ensuremath{\pm}%%%
 \DIFdel{0.2.
-A fourth run reproduced the Z-type effects but not the energy effects, and two later 80-circuit term-resolved diagnostics (Rep05/Rep06)
+A fourth run reproduced the Z-type effects but not the energy effects, and two later 80-circuit term-resolved diagnostics (Rep05}\DIFdelend \DIFaddbegin \DIFadd{$\pm$0.001, lowered magnetization RMSE (40}\DIFaddend /\DIFdelbegin \DIFdel{Rep06)
 reproduced an 18-observable residual fingerprint (RMSE-vector
-correlation 0.959--0.990)that calibration-based readout, T1 and
+correlation 0.959}\DIFdelend \DIFaddbegin \DIFadd{40
+cases). A pre-registered hardware test, run twice, confirmed the mechanism:
+restoring the designed twin lowered the magnetization RMSE of T4 from
+0.36}\DIFaddend --0\DIFdelbegin \DIFdel{.990)that calibration-based readout, T1 and
 gate-error models could not fully explain. A follow-up two-replicate
-study (Rep09}\DIFdelend \DIFaddbegin \DIFadd{$\pm$0.001, lowered magnetization RMSE (40}\DIFaddend /\DIFdelbegin \DIFdel{Rep10) tested T6 (n = 3), the next non-degenerate T2n
+study (Rep09/Rep10) tested T6 (n = 3}\DIFdelend \DIFaddbegin \DIFadd{.38 to 0.19 and of T8 from 0.34--0.36 to 0.19--0.20 (XY4 0.163}\DIFaddend ), \DIFdelbegin \DIFdel{the next non-degenerate T2n
 family member:
 despite being axis-diverse and verified physically
-distinct from }\DIFdelend \DIFaddbegin \DIFadd{40
-cases). A pre-registered hardware test confirmed the mechanism:
-restoring the designed twin lowered the magnetization RMSE of }\DIFaddend T4 \DIFdelbegin \DIFdel{, T8 and XY4, its energy RMSE (0.601, 0.525) stayed
-close to Bare (0.613, 0.542) and worse than }\DIFdelend \DIFaddbegin \DIFadd{from
-0.379 to 0.185 and of T8 from 0.358 to 0.187 (}\DIFaddend XY4 \DIFdelbegin \DIFdel{, T4 and T8 in both
+distinct from }\DIFdelend \DIFaddbegin \DIFadd{and pulse
+trains measured per-qubit pulse-area errors of up to 1.5\% that twin
+trains cancel. Energy effects were execution-dependent (}\DIFaddend T4\DIFdelbegin \DIFdel{, T8 and XY4, its energy RMSE (0.601, 0.525) stayed
+close to Bare (0.613, 0.542) and worse than XY4, T4 and T8 in both
 replicates --- axis diversity alone does not guarantee T2n-family error
 suppression, and performance does not scale monotonically with sequence
 order. The reproducible result is therefore an observable- and sequence-dependent residual structure rather than a universal ranking of
 DD sequences; replicate-level data, job identifiers and uncertainty
-intervals are reported in full}\DIFdelend \DIFaddbegin \DIFadd{0.163), and pulse
-trains measured per-qubit pulse-area errors of up to 1.5\% that twin
-trains cancel. Energy effects were execution-dependent (T4: $-$45.0
+intervals are reported in full}\DIFdelend \DIFaddbegin \DIFadd{: $-$45.0
 $\pm$ 4.7\% in three primary runs, $-$63\% to +2\% later), and the
 energy advantage of T4 vanished when its twin was restored. T6 gave
 intermediate Z-type errors and no energy benefit. Conclusions are
@@ -1813,8 +1813,8 @@ charges, and are therefore not added to the 206-s subtotal. A
 five-circuit pilot is recorded only as an approximately 3-s
 provider-recorded event without an archived job record. The exact
 overall QPU total therefore cannot be reconstructed from the retained
-charge records. \DIFaddbegin \DIFadd{The protected-twin test of Section 5.16 (138
-circuits, 2,048 shots) was billed 219 s. }\DIFaddend RQ3 is answered for the primary replicated
+charge records. \DIFaddbegin \DIFadd{The two protected-twin executions of Section 5.16 (138
+circuits, 2,048 shots each) were billed 219 s each, 438 s in total. }\DIFaddend RQ3 is answered for the primary replicated
 characterization: three independent replicates of the full
 eight-condition, ten-time comparison cost 147 billable seconds.
 
@@ -1873,6 +1873,8 @@ datq3hjg95ks73ehb7v0 & 2026-09-29 & Completed & 2,048 & not retained /
 --- \\
 \DIFaddbeginFL \DIFaddFL{Protected-twin test (Rep11, Section 5.16) }&
 \DIFaddFL{dbm2mp674qds73drf6g0 }& \DIFaddFL{2026-11-05 07:08:21 }& \DIFaddFL{Completed }& \DIFaddFL{2,048 }& \DIFaddFL{219 / --- }\\
+\DIFaddFL{Protected-twin test (Rep12, Section 5.16) }&
+\DIFaddFL{dbm34e674qds73drg71g }& \DIFaddFL{2026-11-05 07:37:28 }& \DIFaddFL{Completed }& \DIFaddFL{2,048 }& \DIFaddFL{219 / --- }\\
 \DIFaddendFL Primary replicated dataset (RQ1, RQ2) & 3 fractional runs & --- & --- &
 1,024/run & 147 billed \\
 Additional jobs with archived provider-reported charge (discrete-basis
@@ -2628,10 +2630,11 @@ unexplained.
 \DIFadd{Sections 4.6 and 5.15 made a falsifiable prediction: if the designed
 signs and phases of \dsubaab{}($\delta$ = 0), \dsubaac{}
 and T6 are restored in the executed circuit, their Z-type excess should
-disappear. This was tested in one further execution on ibm\_fez (Rep11,
-job dbm2mp674qds73drf6g0, 5 November 2026, 2,048 shots, 219 s billed),
-with the predictions fixed in the analysis script before the job was
-submitted. The job contains three parts (script
+disappear. This was tested in two further executions on ibm\_fez (Rep11,
+job dbm2mp674qds73drf6g0, and Rep12, job dbm34e674qds73drg71g, both on 5
+November 2026 about 30 minutes apart, 2,048 shots, 219 s billed each), with
+the predictions fixed in the analysis script before the first job was
+submitted; Rep12 used a different interleaving seed. The job contains three parts (script
 }\texttt{\DIFadd{hardware\_t2n\_protected\_twin\_v1.py}}\DIFadd{). (a) Ten conditions at
 the ten trajectory points, interleaved with a recorded seed and measured
 on the same 18 observables as Rep05--Rep10: Bare; XY4 as compiled; XY4 with
@@ -2655,70 +2658,74 @@ circuits that give the full $2^4 \times 2^4$ assignment matrix.
 \begin{table*}[!t]
 \centering
 \addtocounter{table}{-1}\renewcommand{\thetable}{20e}
-\caption{\DIFaddFL{Hardware, Rep11 (single execution): trajectory RMSE of compiled and protected windows, and change against Bare (\%). Pre-registered band for the self-inverting group: }[\DIFaddFL{0.133, 0.196}] \DIFaddFL{for $M_z$ (range of XY4 compiled, XY4 designed and T4(+0.001), $\pm$0.03).}}
+\caption{\DIFaddFL{Hardware, Rep11 / Rep12 (two executions, one value each): trajectory RMSE of compiled and protected windows, and $M_z$ change against same-execution Bare. Pre-registered band for the self-inverting group: range of XY4 compiled, XY4 designed and T4(+0.001) $\pm$0.03, i.e. }[\DIFaddFL{0.133, 0.196}] \DIFaddFL{in Rep11 and }[\DIFaddFL{0.133, 0.210}] \DIFaddFL{in Rep12.}}
 \label{tab:20e}
 \begin{tabular}{@{}
-  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.22}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.14}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.14}}@{}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.22}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.18}}@{}}
 \toprule
-{\bfseries \DIFaddFL{Condition}} & {\bfseries \DIFaddFL{X}} & {\bfseries \DIFaddFL{Y}} & {\bfseries \DIFaddFL{$M_z$}} & {\bfseries \DIFaddFL{$C_{ij}$}} & {\bfseries \DIFaddFL{Energy}} & {\bfseries \DIFaddFL{$M_z$ vs Bare}} & {\bfseries \DIFaddFL{Energy vs Bare}} \\
+{\bfseries \DIFaddFL{Condition}} & {\bfseries \DIFaddFL{X}} & {\bfseries \DIFaddFL{Y}} & {\bfseries \DIFaddFL{$M_z$}} & {\bfseries \DIFaddFL{$C_{ij}$}} & {\bfseries \DIFaddFL{Energy}} & {\bfseries \DIFaddFL{$M_z$ vs Bare}} \\
 \midrule
-\DIFaddFL{Bare }& \DIFaddFL{0.050 }& \DIFaddFL{0.218 }& \DIFaddFL{0.267 }& \DIFaddFL{0.234 }& \DIFaddFL{0.156 }& \DIFaddFL{--- }& \DIFaddFL{--- }\\
-\DIFaddFL{XY4, compiled }& \DIFaddFL{0.053 }& \DIFaddFL{0.166 }& \DIFaddFL{0.163 }& \DIFaddFL{0.230 }& \DIFaddFL{0.350 }& \DIFaddFL{$-$39.0\% }& \DIFaddFL{+124\% }\\
-\DIFaddFL{XY4, designed }& \DIFaddFL{0.041 }& \DIFaddFL{0.159 }& \DIFaddFL{0.163 }& \DIFaddFL{0.219 }& \DIFaddFL{0.293 }& \DIFaddFL{$-$38.7\% }& \DIFaddFL{+88\% }\\
-\DIFaddFL{\dsubaab{}($\delta$ = +0.001), compiled }& \DIFaddFL{0.065 }& \DIFaddFL{0.173 }& \DIFaddFL{0.166 }& \DIFaddFL{0.232 }& \DIFaddFL{0.400 }& \DIFaddFL{$-$37.8\% }& \DIFaddFL{+157\% }\\
-\DIFaddFL{\dsubaab{}($\delta$ = 0), compiled }& \DIFaddFL{0.088 }& \DIFaddFL{0.346 }& \DIFaddFL{0.379 }& \DIFaddFL{0.309 }& \DIFaddFL{0.199 }& \DIFaddFL{+42.1\% }& \DIFaddFL{+28\% }\\
-\DIFaddFL{\dsubaab{}($\delta$ = 0), }\textbf{\DIFaddFL{protected}} & \DIFaddFL{0.054 }& \DIFaddFL{0.181 }& \DIFaddFL{0.185 }& \DIFaddFL{0.232 }& \DIFaddFL{0.350 }& \DIFaddFL{$-$30.5\% }& \DIFaddFL{+124\% }\\
-\DIFaddFL{\dsubaac{}, compiled }& \DIFaddFL{0.067 }& \DIFaddFL{0.350 }& \DIFaddFL{0.358 }& \DIFaddFL{0.319 }& \DIFaddFL{0.334 }& \DIFaddFL{+34.1\% }& \DIFaddFL{+115\% }\\
-\DIFaddFL{\dsubaac{}, }\textbf{\DIFaddFL{protected}} & \DIFaddFL{0.074 }& \DIFaddFL{0.196 }& \DIFaddFL{0.187 }& \DIFaddFL{0.263 }& \DIFaddFL{0.457 }& \DIFaddFL{$-$30.0\% }& \DIFaddFL{+193\% }\\
-\DIFaddFL{T6, compiled }& \DIFaddFL{0.052 }& \DIFaddFL{0.185 }& \DIFaddFL{0.199 }& \DIFaddFL{0.242 }& \DIFaddFL{0.317 }& \DIFaddFL{$-$25.3\% }& \DIFaddFL{+103\% }\\
-\DIFaddFL{T6, }\textbf{\DIFaddFL{protected}} & \DIFaddFL{0.062 }& \DIFaddFL{0.172 }& \DIFaddFL{0.175 }& \DIFaddFL{0.243 }& \DIFaddFL{0.409 }& \DIFaddFL{$-$34.3\% }& \DIFaddFL{+162\% }\\
+\DIFaddFL{Bare }& \DIFaddFL{0.050 / 0.036 }& \DIFaddFL{0.218 / 0.229 }& \DIFaddFL{0.267 / 0.269 }& \DIFaddFL{0.234 / 0.240 }& \DIFaddFL{0.156 / 0.121 }& \DIFaddFL{--- }\\
+\DIFaddFL{XY4, compiled }& \DIFaddFL{0.053 / 0.051 }& \DIFaddFL{0.166 / 0.162 }& \DIFaddFL{0.163 / 0.163 }& \DIFaddFL{0.230 / 0.228 }& \DIFaddFL{0.350 / 0.337 }& \DIFaddFL{$-$39\% / $-$39\% }\\
+\DIFaddFL{XY4, designed }& \DIFaddFL{0.041 / 0.048 }& \DIFaddFL{0.159 / 0.156 }& \DIFaddFL{0.163 / 0.163 }& \DIFaddFL{0.219 / 0.217 }& \DIFaddFL{0.293 / 0.306 }& \DIFaddFL{$-$39\% / $-$39\% }\\
+\DIFaddFL{\dsubaab{}($\delta$ = +0.001), compiled }& \DIFaddFL{0.065 / 0.057 }& \DIFaddFL{0.173 / 0.179 }& \DIFaddFL{0.166 / 0.180 }& \DIFaddFL{0.232 / 0.239 }& \DIFaddFL{0.400 / 0.381 }& \DIFaddFL{$-$38\% / $-$33\% }\\
+\DIFaddFL{\dsubaab{}($\delta$ = 0), compiled }& \DIFaddFL{0.088 / 0.086 }& \DIFaddFL{0.346 / 0.335 }& \DIFaddFL{0.379 / 0.356 }& \DIFaddFL{0.309 / 0.303 }& \DIFaddFL{0.199 / 0.197 }& \DIFaddFL{+42\% / +32\% }\\
+\DIFaddFL{\dsubaab{}($\delta$ = 0), }\textbf{\DIFaddFL{protected}} & \DIFaddFL{0.054 / 0.059 }& \DIFaddFL{0.181 / 0.184 }& \DIFaddFL{0.185 / 0.186 }& \DIFaddFL{0.232 / 0.234 }& \DIFaddFL{0.350 / 0.353 }& \DIFaddFL{$-$31\% / $-$31\% }\\
+\DIFaddFL{\dsubaac{}, compiled }& \DIFaddFL{0.067 / 0.055 }& \DIFaddFL{0.350 / 0.335 }& \DIFaddFL{0.358 / 0.338 }& \DIFaddFL{0.319 / 0.320 }& \DIFaddFL{0.334 / 0.316 }& \DIFaddFL{+34\% / +26\% }\\
+\DIFaddFL{\dsubaac{}, }\textbf{\DIFaddFL{protected}} & \DIFaddFL{0.074 / 0.070 }& \DIFaddFL{0.196 / 0.192 }& \DIFaddFL{0.187 / 0.196 }& \DIFaddFL{0.263 / 0.263 }& \DIFaddFL{0.457 / 0.444 }& \DIFaddFL{$-$30\% / $-$27\% }\\
+\DIFaddFL{T6, compiled }& \DIFaddFL{0.052 / 0.057 }& \DIFaddFL{0.185 / 0.181 }& \DIFaddFL{0.199 / 0.193 }& \DIFaddFL{0.242 / 0.232 }& \DIFaddFL{0.317 / 0.343 }& \DIFaddFL{$-$25\% / $-$28\% }\\
+\DIFaddFL{T6, }\textbf{\DIFaddFL{protected}} & \DIFaddFL{0.062 / 0.061 }& \DIFaddFL{0.172 / 0.172 }& \DIFaddFL{0.175 / 0.178 }& \DIFaddFL{0.243 / 0.244 }& \DIFaddFL{0.409 / 0.396 }& \DIFaddFL{$-$34\% / $-$34\% }\\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\DIFadd{The Z-type result is as predicted (Table 20e). Restoring the twin
-structure lowered the $M_z$ RMSE of \dsubaab{}($\delta$ = 0) from
-0.379 to 0.185 and that of \dsubaac{} from 0.358 to 0.187, into
-the pre-registered band of the self-inverting group (XY4 0.163), and
-lowered the Y-sector error from 0.346 and 0.350 to 0.181 and 0.196,
-while the X-sector errors stayed small (0.05--0.09). $C_{ij}$ fell from
-0.309 to 0.232 (\dsubaab{}) and from 0.319 to 0.263
-(\dsubaac{}). The partly protected compiled T6 was already close
-to the group (0.199) and moved into it when protected (0.175); its $C_{ij}$
-did not change (0.242 and 0.243), so one of the eight pre-registered
-tests, ``protected T6 $C_{ij}$ below compiled T6'', failed. The designed
-XY4 agreed with the compiled XY4 to within 0.011, so the virtual frame
+\DIFadd{The Z-type result is as predicted and is the same in both executions
+(Table 20e; values Rep11 / Rep12). Restoring the twin structure lowered
+the $M_z$ RMSE of \dsubaab{}($\delta$ = 0) from 0.379 / 0.356 to
+0.185 / 0.186 and that of \dsubaac{} from 0.358 / 0.338 to 0.187 /
+0.196, into the pre-registered band of the self-inverting group (XY4
+0.163 in both), and lowered the Y-sector error from 0.33--0.35 to
+0.18--0.20, while the X-sector errors stayed small (0.04--0.09).
+$C_{ij}$ fell from 0.309 / 0.303 to 0.232 / 0.234 (\dsubaab{})
+and from 0.319 / 0.320 to 0.263 / 0.263 (\dsubaac{}). The partly
+protected compiled T6 was already close to the group (0.199 / 0.193) and
+moved into it when protected (0.175 / 0.178); its $C_{ij}$ did not
+decrease (0.242 to 0.243; 0.232 to 0.244), so the same one of the eight
+pre-registered tests, ``protected T6 $C_{ij}$ below compiled T6'',
+failed in both executions. The designed XY4 agreed with the compiled XY4
+to within 0.011 in both, so the virtual frame
 changes used for protection do not themselves add error. The compiled
 conditions reproduce the earlier executions ($M_z$ change against Bare
-+42\% and +34\% for compiled \dsubaab{} and \dsubaac{},
-$-$39\% for XY4, $-$38\% for \dsubaab{}($\delta$ = +0.001)), so
-Rep11 is also a ninth execution consistent with statements (1)--(3) of
++42\% / +32\% and +34\% / +26\% for compiled \dsubaab{} and
+\dsubaac{}, $-$39\% for XY4, $-$38\% / $-$33\% for
+\dsubaab{}($\delta$ = +0.001)), so Rep11 and Rep12 are also a
+ninth and tenth execution consistent with statements (1)--(3) of
 Section 5.13.
 }
 
 \DIFadd{The energy result was not pre-registered and is the more informative
 one for the energy question of Section 5.13. When the twin structure
 was restored, the low energy RMSE of compiled \dsubaab{}($\delta$
-= 0) (0.199) rose to the level of XY4 (0.350); for \dsubaac{} it
-rose from 0.334 to 0.457. The lower energy RMSE of the exact-$\pi$
+= 0) (0.199 / 0.197) rose to the level of XY4 (0.350 / 0.353 against
+0.350 / 0.337); for \dsubaac{} it rose from 0.334 / 0.316 to
+0.457 / 0.444. The lower energy RMSE of the exact-$\pi$
 conditions relative to the self-inverting group is therefore produced by
 the same compiled coherent error that degrades the Z-type observables,
 consistent with the cancellation between Hamiltonian sectors found in
-Section 5.14. In Rep11 every DD condition had a higher energy RMSE than
-Bare (0.156).
+Section 5.14. In both executions every DD condition had a higher energy
+RMSE than Bare (0.156 / 0.121).
 }
 
 \begin{table*}[!t]
 \centering
 \addtocounter{table}{-1}\renewcommand{\thetable}{20f}
-\caption{\DIFaddFL{Hardware, Rep11: rotation per pulse from the RX($\pi$)$^N$ trains (slope of the Bloch-vector angle in the Y--Z plane, $N \le$ 160) and from the twin trains, with the implied pulse-area error $\epsilon$ and the calibrated RX error of the same snapshot.}}
+\caption{\DIFaddFL{Hardware, Rep11 / Rep12: rotation per pulse from the RX($\pi$)$^N$ trains (slope of the Bloch-vector angle in the Y--Z plane, $N \le$ 160) and from the twin trains, with the implied pulse-area error $\epsilon$ and the calibrated RX error (Rep11 snapshot).}}
 \label{tab:20f}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.10}}
@@ -2730,10 +2737,10 @@ Bare (0.156).
 \toprule
 {\bfseries \DIFaddFL{Qubit}} & {\bfseries \DIFaddFL{RX($\pi$)$^N$ (rad/pulse)}} & {\bfseries \DIFaddFL{$\epsilon$}} & {\bfseries \DIFaddFL{Twin train (rad/pulse)}} & {\bfseries \DIFaddFL{Calibrated RX error}} & {\bfseries \DIFaddFL{Note}} \\
 \midrule
-\DIFaddFL{\dsubaay{} }& \DIFaddFL{$-$0.0469 }& \DIFaddFL{$-$1.49\% }& \DIFaddFL{+0.0003 }& \DIFaddFL{1.7 $\times$ 10\textsuperscript{-3} }& \DIFaddFL{full rotation by $N$ = 160 }\\
-\DIFaddFL{\dsubaaA{} }& \DIFaddFL{+0.0285 }& \DIFaddFL{+0.91\% }& \DIFaddFL{+0.0000 }& \DIFaddFL{4.6 $\times$ 10\textsuperscript{-4} }& \\
-\DIFaddFL{\dsubaaB{} }& \DIFaddFL{$-$0.0127 }& \DIFaddFL{$-$0.40\% }& \DIFaddFL{$-$0.0000 }& \DIFaddFL{1.8 $\times$ 10\textsuperscript{-4} }& \\
-\DIFaddFL{\dsubaaz{} }& \DIFaddFL{+0.0005 }& \DIFaddFL{+0.02\% }& \DIFaddFL{$-$0.0000 }& \DIFaddFL{1.4 $\times$ 10\textsuperscript{-4} }& \DIFaddFL{small cone; not an amplitude error }\\
+\DIFaddFL{\dsubaay{} }& \DIFaddFL{$-$0.0469 / $-$0.0433 }& \DIFaddFL{$-$1.49\% / $-$1.38\% }& \DIFaddFL{+0.0003 / +0.0001 }& \DIFaddFL{1.7 $\times$ 10\textsuperscript{-3} }& \DIFaddFL{full rotation by $N$ = 160 }\\
+\DIFaddFL{\dsubaaA{} }& \DIFaddFL{+0.0285 / +0.0308 }& \DIFaddFL{+0.91\% / +0.98\% }& \DIFaddFL{+0.0000 / $-$0.0000 }& \DIFaddFL{4.6 $\times$ 10\textsuperscript{-4} }&  \\
+\DIFaddFL{\dsubaaB{} }& \DIFaddFL{$-$0.0127 / $-$0.0097 }& \DIFaddFL{$-$0.40\% / $-$0.31\% }& \DIFaddFL{$-$0.0000 / $-$0.0000 }& \DIFaddFL{1.8 $\times$ 10\textsuperscript{-4} }&  \\
+\DIFaddFL{\dsubaaz{} }& \DIFaddFL{+0.0005 / +0.0036 }& \DIFaddFL{+0.02\% / +0.12\% }& \DIFaddFL{$-$0.0000 / $-$0.0001 }& \DIFaddFL{1.4 $\times$ 10\textsuperscript{-4} }& \DIFaddFL{small, irregular; not a clean amplitude error }\\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -2741,12 +2748,14 @@ Bare (0.156).
 \DIFadd{The pulse trains measure the error directly (Table 20f). The same-sign
 trains rotate the Bloch vector in the Y--Z plane, completing a full
 turn by $N$ = 160 on \dsubaay{}, while the twin trains stay flat
-on every qubit (rotation $<$ 3 $\times$ 10\textsuperscript{-4} rad per
-pulse). The implied pulse-area errors are $-$1.5\%, +0.9\% and $-$0.4\% on
-\dsubaay{}--\dsubaaB{}, ordered like the calibrated RX
-errors; on \dsubaaz{} the response is a small cone around Z,
-which indicates an off-axis (detuning-type) error rather than an
-amplitude error. These errors are larger than the common $\epsilon$ =
+on every qubit in both executions (rotation $<$ 3 $\times$
+10\textsuperscript{-4} rad per pulse). The implied pulse-area errors are
+$-$1.5\% / $-$1.4\%, +0.9\% / +1.0\% and $-$0.4\% / $-$0.3\% on
+\dsubaay{}--\dsubaaB{}, reproducible between the two
+executions to about 0.1 percentage point and ordered like the calibrated
+RX errors; on \dsubaaz{} the response is small and irregular (a
+small cone around Z in Rep11, a slow drift in Rep12), which indicates
+that its residual error is not a clean amplitude error. These errors are larger than the common $\epsilon$ =
 0.25\% inferred in Section 5.15 and differ in sign between qubits.
 Simulating the Rep11 circuits with the measured per-qubit values and no
 fitted parameter (script }\texttt{\DIFadd{a6\_rep11\_measured\_eps\_sim.py}}\DIFadd{)
@@ -2757,17 +2766,18 @@ but it overestimates the $C_{ij}$ and T6 excesses and still does not
 reproduce the energy, because it contains no relaxation or readout error
 and the pulse trains are back-to-back rather than embedded in the
 circuit. The readout calibration gives assignment fidelities of 0.980,
-0.980, 0.997 and 0.958 for \dsubaay{}--\dsubaaz{}, and
-the largest difference between the measured $16 \times 16$ assignment
-matrix and the product of its single-qubit marginals is 0.011, so
+0.980, 0.997 and 0.958 for \dsubaay{}--\dsubaaz{} (Rep12:
+0.981, 0.979, 0.996, 0.959), and the largest difference between the
+measured $16 \times 16$ assignment matrix and the product of its
+single-qubit marginals is 0.011 (Rep12: 0.009), so
 correlated readout error is at most about 1\% on this chain and cannot
 produce the condition-specific partition.
 }
 
-\DIFadd{This is a single execution. It confirms the sign and approximate size of
-every pre-registered Z-type prediction except the T6 $C_{ij}$ one, and it
-measures the error that the compiled windows fail to cancel, but its
-run-to-run variability is unknown}\DIFaddend .
+\DIFadd{The two executions agree on every pre-registered outcome, including the
+one failure, and on the size of the measured pulse-area errors. They were
+taken in one session about 30 minutes apart, so they establish
+short-term reproducibility of the test, not day-to-day stability}\DIFaddend .
 
 \section{Discussion}
 
@@ -2926,7 +2936,8 @@ sufficient. The protected-twin test of Section 5.16 then tested the
 hypothesis directly: restoring the twin removed the Z-type excess, and
 the pulse trains measured the uncancelled error. The compilation
 mechanism is therefore established for the Z-type observables in this
-dataset, with one execution of the decisive test (Section 6.7).
+dataset, with two executions of the decisive test in one session
+(Section 6.7).
 }\DIFaddend 
 
 \DIFdelbegin \subsection{\DIFdel{Practical implications}}
@@ -3068,12 +3079,12 @@ the additional validation each open point would need.
 \DIFaddFL{T6 Z-type errors intermediate, ordered by compiled residual }& \DIFaddFL{Measured order (2/2); size smaller than simulated }& \DIFaddFL{Protected-twin and finer $n$ comparison }\\
 \DIFaddFL{Execution dependence of the energy is carried by the X sector }& \DIFaddFL{Measured in 4 term-resolved executions }& \DIFaddFL{Interleaved Ramsey/echo; basis-change calibration }\\
 \DIFaddFL{Executed T4($\delta$ = 0) and T8 windows are not self-inverting under pulse-area error; XY4 and fractional T4 are }& \DIFaddFL{Supported (exact algebra of the archived gate lists) }& \DIFaddFL{--- }\\
-\DIFaddFL{The non-self-inverting compiled windows cause the Z-type partition }& \DIFaddFL{Measured (Rep11: protection removes the excess; 7/8 pre-registered tests passed; 1 execution) }& \DIFaddFL{Second protected-twin execution }\\
-\DIFaddFL{Coherent pulse-area errors exist and the twin cancels them }& \DIFaddFL{Measured (Rep11 pulse trains: $\lvert\epsilon\rvert$ = 0.4--1.5\% on \dsubaay{}--\dsubaaB{}) }& \DIFaddFL{Measurement embedded in the circuit context }\\
-\DIFaddFL{Lower energy RMSE of compiled T4(0)/T8 comes from the same coherent error }& \DIFaddFL{Measured (Rep11, 1 execution) }& \DIFaddFL{Second execution }\\
+\DIFaddFL{The non-self-inverting compiled windows cause the Z-type partition }& \DIFaddFL{Measured (Rep11, Rep12: protection removes the excess; 7/8 pre-registered tests passed in both) }& \DIFaddFL{Protected-twin test on other days and backends }\\
+\DIFaddFL{Coherent pulse-area errors exist and the twin cancels them }& \DIFaddFL{Measured (Rep11, Rep12 pulse trains: $\lvert\epsilon\rvert$ = 0.3--1.5\% on \dsubaay{}--\dsubaaB{}, reproducible to 0.1 point) }& \DIFaddFL{Measurement embedded in the circuit context }\\
+\DIFaddFL{Lower energy RMSE of compiled T4(0)/T8 comes from the same coherent error }& \DIFaddFL{Measured (Rep11, Rep12) }& \DIFaddFL{Other days }\\
 \DIFaddFL{Low energy RMSE of T4($\delta$ = 0) arises partly from sector cancellation }& \DIFaddFL{Measured in Rep05/Rep06; unknown for runs 1--3 }& \DIFaddFL{Term-resolved repeat of runs 1--3 protocol }\\
 \DIFaddFL{Execution-dependent energy from a phase (detuning, frame or ZZ) offset }& \DIFaddFL{Hypothesis }& \DIFaddFL{Interleaved Ramsey/echo on the chain in the same job }\\
-\DIFaddFL{Correlated readout error contributes to the partition }& \DIFaddFL{Excluded as a cause (Rep11: $\le$1.1\% deviation from independent readout) \mbox{%DIFAUXCMD
+\DIFaddFL{Correlated readout error contributes to the partition }& \DIFaddFL{Excluded as a cause (Rep11, Rep12: $\le$1.1\% deviation from independent readout) \mbox{%DIFAUXCMD
 \cite{b33} }\hskip0pt%DIFAUXCMD
 }& \DIFaddFL{--- }\\
 \DIFaddFL{Time-dependent crosstalk contributes }& \DIFaddFL{Hypothesis, not excluded }& \DIFaddFL{Repeated interleaved batches }\\
@@ -3112,8 +3123,8 @@ between 20 and 29 September 2026 on one device; they show which effects reproduc
 this dataset, but they are not a sample from which the distribution of
 device states can be estimated. The compilation hypothesis of Sections
 4.6 and 5.15 rests on the exact algebra of the archived gate lists and on
-a simulation; the decisive hardware test (Section 5.16) was run once, so
-its run-to-run variability is unknown, and the pulse-area errors were
+a simulation; the decisive hardware test (Section 5.16) was run twice in one session,
+so its day-to-day stability is unknown, and the pulse-area errors were
 measured with back-to-back pulse trains, which may differ from the errors
 of the same pulses embedded in the circuit. The simulation contains no \dsubaak{}, readout
 or leakage model and does not reproduce the energy, and it overestimates
@@ -3312,8 +3323,8 @@ records their identifiers,
 creation times and the retained or
 unavailable charge metadata. The }\DIFdelend \DIFaddbegin \DIFadd{an unsubmitted }\DIFaddend T6 \DIFdelbegin \DIFdel{follow-up mechanism diagnostics are
 archived as Rep09 (job datp4sahcrkc73duim40) and Rep10 (job
-datq3hjg95ks73ehb7v0), each with its manifest, }\DIFdelend \DIFaddbegin \DIFadd{test batch (}\texttt{\DIFadd{rept6test}}\DIFadd{); }\emph{\DIFadd{Rep11
-protected-twin test}}\DIFadd{: the script }\texttt{\DIFadd{hardware\_t2n\_protected\_twin\_v1.py}}\DIFadd{,
+datq3hjg95ks73ehb7v0), each with its manifest, }\DIFdelend \DIFaddbegin \DIFadd{test batch (}\texttt{\DIFadd{rept6test}}\DIFadd{); }\emph{\DIFadd{Rep11 and
+Rep12 protected-twin tests}}\DIFadd{: the script }\texttt{\DIFadd{hardware\_t2n\_protected\_twin\_v1.py}}\DIFadd{,
 its }\DIFaddend QPY circuits, \DIFdelbegin \DIFdel{target and
 conditioned ideal references}\DIFdelend \DIFaddbegin \DIFadd{window audit, schedule check}\DIFaddend , interleave order,
 calibration snapshot\DIFdelbegin \DIFdel{and
