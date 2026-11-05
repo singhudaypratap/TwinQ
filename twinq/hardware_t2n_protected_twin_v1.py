@@ -35,7 +35,11 @@ windows must be self-inverting under a common pulse-area error, the designed
 XY4 must NOT be (it is the positive control), and all gates outside the
 windows must be identical to the unprotected build.
 
-USAGE (run from ~/uday/twinq, the folder that contains the driver files)
+CREDENTIALS: set IBM_QUANTUM_TOKEN and IBM_QUANTUM_INSTANCE in the shell, or put
+them in ~/.twinq_ibm.env (never inside the repository). The token is never
+printed or saved.
+
+USAGE (run from the folder that contains the driver files, e.g. twinq/)
 
   # 1) prepare only -- no QPU time; prints the audit
   python hardware_t2n_protected_twin_v1.py --prepare --replicate 11
@@ -170,6 +174,33 @@ def dev_from_identity(U):
     return float(np.linalg.norm(U / ph - np.eye(2)))
 
 
+
+def load_credentials(args, module):
+    """Credentials, in order: environment variables IBM_QUANTUM_TOKEN and
+    IBM_QUANTUM_INSTANCE; then --env-file (default ~/.twinq_ibm.env, a private
+    file OUTSIDE the repository); then the driver's server credential file.
+    The token is never printed or written to any output file."""
+    import os
+    tok, inst = os.environ.get("IBM_QUANTUM_TOKEN"), os.environ.get("IBM_QUANTUM_INSTANCE")
+    src = "environment variables"
+    if not (tok and inst):
+        f = Path(args.env_file).expanduser()
+        if f.exists():
+            vals = {}
+            for line in f.read_text().splitlines():
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    vals[k.strip()] = v.strip().strip('"').strip("'")
+            tok = tok or vals.get("IBM_QUANTUM_TOKEN")
+            inst = inst or vals.get("IBM_QUANTUM_INSTANCE")
+            src = str(f)
+    if tok and inst:
+        print(f"IBM credentials from {src} (instance ...{inst[-12:]})")
+        return tok, inst
+    print("No IBM_QUANTUM_TOKEN/IBM_QUANTUM_INSTANCE found; trying the driver's credential file.")
+    return module.load_account2_credentials()
+
 # ---------------------------------------------------------------------------
 # backend
 # ---------------------------------------------------------------------------
@@ -190,7 +221,7 @@ def get_backend(args, module):
                                                            for e in edges})
         print("*** FAKE BACKEND (offline dry run). Files are for testing only, never submit them. ***")
         return b, None
-    token, instance = module.load_account2_credentials()
+    token, instance = load_credentials(args, module)
     from qiskit_ibm_runtime import QiskitRuntimeService
     service = QiskitRuntimeService(channel="ibm_quantum_platform", token=token, instance=instance)
     backend = service.backend(args.backend, use_fractional_gates=True)
@@ -641,6 +672,8 @@ def main():
     ap.add_argument("--driver", default="hardware_rq1_rq2_fractional_v2.py")
     ap.add_argument("--pipeline", default="hardware_t2n_mechanism_diag_v3.py")
     ap.add_argument("--fake-backend", action="store_true", help="offline dry run on FakeFez (prepare only)")
+    ap.add_argument("--env-file", default="~/.twinq_ibm.env",
+                    help="private credential file (outside the repo) with IBM_QUANTUM_TOKEN= and IBM_QUANTUM_INSTANCE=")
     args = ap.parse_args()
     if args.seed is None:
         args.seed = DEFAULT_SEED + int(args.replicate)
