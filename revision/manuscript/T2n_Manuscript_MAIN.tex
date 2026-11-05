@@ -52,7 +52,7 @@
 \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
 \doi{10.1109/ACCESS.2026.0000000}
 
-\title{Twinned Dynamical Decoupling in an Active Trotterized Ising Circuit on an IBM Heron Processor: Observable-Dependent Effects, Rotation-Angle Sensitivity, and the Limits of Higher-Order Sequences}
+\title{Twinned Dynamical Decoupling in an Active Trotterized Ising Circuit on an IBM Heron Processor: Compilation, Observable-Dependent Effects, and the Limits of Higher-Order Sequences}
 
 \author{\uppercase{Uday Pratap Singh}\authorrefmark{1},
 \uppercase{Bersha Kumari}\authorrefmark{2},
@@ -540,7 +540,24 @@ p-values are used as evidence in the main text.
 
 All final runs used the IBM Quantum \emph{ibm\_fez} Heron r2 backend
 (156 qubits, backend time resolution 4 ns). A connected four-qubit chain
-{[}0, 1, 2, 3{]} was selected. The native RX pulse on this chain lasts
+{[}0, 1, 2, 3{]} was selected (the first connected chain returned by a
+depth-first search of the coupling map; it was not selected for
+favourable calibration, and q\textsubscript{0} has the shortest
+T\textsubscript{1} of the four). Four qubits were chosen for three
+reasons. First, the noiseless digital trajectory and every Pauli
+expectation value can be computed exactly, so hardware error is
+separated from Trotter error without approximation. Second, one
+complete eight- to ten-condition batch with 18 observables, ten
+trajectory points and 2,048 shots fits in a single job of a few minutes,
+which made eight replicated executions and two protected-twin
+executions possible within free-tier QPU allocations. Third, the effect
+studied here acts per qubit and per window: every window is applied
+simultaneously and identically to all qubits, and the compiled window
+operator, which determines the Z-type result (Section 4.6), is a
+single-qubit product that does not depend on the register size. The
+first two reasons are practical; the third is why the mechanism, though
+not the size of its effect on a larger circuit, is expected to carry
+over. The native RX pulse on this chain lasts
 24 ns (six backend time units). The RZZ rotation angle in each Trotter
 step is 2\emph{J}$\Delta$\emph{t} = 0.1 rad, inside the 0 to $\pi$/2 range that IBM
 lists as executable for the fractional RZZ gate \cite{b18}. Software
