@@ -1,0 +1,7 @@
+FIGURE 7 CAPTION (for \caption{...}, label fig:7, file media/figure7_protected_twin.png)
+
+Hardware. Protected-twin test on ibm_fez (Rep11, circles; Rep12, squares). (a) Magnetization trajectory RMSE of the reference conditions (gray) and of T4 (delta = 0), T8 and T6 as compiled (orange) and with the designed twin signs and phases restored inside every window (protected, blue); arrows join each compiled condition to its protected version in the same execution. The shaded region is the pre-registered self-inverting band, the range of XY4 compiled, XY4 designed and T4 (delta = +0.001) +/- 0.03 (union over both executions, 0.133-0.210). (b) Rotation of the Bloch vector in the Y-Z plane, atan2(-<Y>, <Z>), after N back-to-back RX(pi) pulses (solid, filled markers) and after N/4 twin blocks (+,+,-,-) (dashed, open markers) on q0-q3; the slope is pi*epsilon per pulse. (c) Energy trajectory RMSE of T4 (delta = 0) and T8, compiled (orange) and protected (blue); horizontal lines mark the mean of XY4 (dash-dotted) and Bare (dotted) over both executions.
+
+TEXT PARAGRAPH FOR SECTION 5.16 (insert after the paragraph that begins "The Z-type result is as predicted")
+
+Fig. 7 summarizes the test. Restoring the twin moves T4 (delta = 0) and T8 from far above Bare into the pre-registered band of the self-inverting conditions in both executions (Fig. 7(a)), the same-sign pulse trains rotate steadily on q0-q2 while every twin train stays at zero (Fig. 7(b)), and the energy RMSE of both sequences rises to or above the XY4 level once the twin is restored (Fig. 7(c)).

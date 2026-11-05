@@ -2576,6 +2576,21 @@ T\textsubscript{4}($\delta$ = +0.001)), so Rep11 and Rep12 are also a
 ninth and tenth execution consistent with statements (1)--(3) of
 Section 5.13.
 
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=7.0in]{./media/figure7_protected_twin.png}
+\caption{Hardware. Protected-twin test on ibm\_fez (Rep11, circles; Rep12, squares). (a) $M_z$ trajectory RMSE of the reference conditions (gray) and of T\textsubscript{4} ($\delta$ = 0), T\textsubscript{8} and T6 as compiled (orange) and with the designed twin signs and phases restored inside every window (protected, blue); arrows join each compiled condition to its protected version in the same execution. Shaded: pre-registered self-inverting band (range of XY4 compiled, XY4 designed and T\textsubscript{4}($\delta$ = +0.001) $\pm$0.03, union over both executions, 0.133--0.210). (b) Rotation of the Bloch vector in the Y--Z plane, atan2($-\langle Y\rangle$, $\langle Z\rangle$), after $N$ back-to-back RX($\pi$) pulses (solid, filled markers) and after $N/4$ twin blocks (+,+,$-$,$-$) (dashed, open markers) on q\textsubscript{0}--q\textsubscript{3}; the slope is $\pi\epsilon$ per pulse. (c) Energy trajectory RMSE of T\textsubscript{4} ($\delta$ = 0) and T\textsubscript{8}, compiled and protected; lines: mean of XY4 (dash-dotted) and Bare (dotted) over both executions.}
+\label{fig:7}
+\end{figure*}
+
+Fig.~7 summarizes the test. Restoring the twin moves
+T\textsubscript{4} ($\delta$ = 0) and T\textsubscript{8} from far above
+Bare into the pre-registered band of the self-inverting conditions in
+both executions (Fig.~7(a)), the same-sign pulse trains rotate steadily on
+q\textsubscript{0}--q\textsubscript{2} while every twin train stays at
+zero (Fig.~7(b)), and the energy RMSE of both sequences rises to or above
+the XY4 level once the twin is restored (Fig.~7(c)).
+
 The energy result was not pre-registered and is the more informative
 one for the energy question of Section 5.13. When the twin structure
 was restored, the low energy RMSE of compiled T\textsubscript{4}($\delta$
