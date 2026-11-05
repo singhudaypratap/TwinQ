@@ -686,11 +686,47 @@ $\epsilon$=0.02 + detuning 50kHz + ZZ 50kHz & XY4 & 0.391 & 0.287 & 0.256 \\
 \end{tabular}
 \end{table*}
 
+The T6 comparison uses the archived Rep09 circuits ($k$ = 40) with the
+same model (50-kHz quasi-static detuning, 200 samples). Script
+\texttt{a5\_t6\_rep09\_rep10.py}.
+
+\begin{table*}[!t]
+\centering
+\caption{Simulation (not hardware): Rep09 circuits including T6, trajectory RMSE versus pulse-area error $\epsilon$.}
+\label{tab:34}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}@{}}
+\toprule
+{\bfseries Model} & {\bfseries Condition} & {\bfseries Energy} & {\bfseries $M_z$} & {\bfseries $C_{ij}$} \\
+\midrule
+$\epsilon$ = 0 & Bare & 0.371 & 0.239 & 0.194 \\
+$\epsilon$ = 0 & T4 ($\delta$ = 0) & 0.058 & 0.042 & 0.036 \\
+$\epsilon$ = 0 & T6 & 0.043 & 0.030 & 0.024 \\
+$\epsilon$ = 0 & T8 & 0.035 & 0.022 & 0.017 \\
+$\epsilon$ = 0 & XY4 & 0.058 & 0.042 & 0.036 \\
+$\epsilon$ = 0.0025 & Bare & 0.371 & 0.239 & 0.194 \\
+$\epsilon$ = 0.0025 & T4 ($\delta$ = 0) & 0.097 & 0.194 & 0.149 \\
+$\epsilon$ = 0.0025 & T6 & 0.117 & 0.097 & 0.075 \\
+$\epsilon$ = 0.0025 & T8 & 0.076 & 0.179 & 0.148 \\
+$\epsilon$ = 0.0025 & XY4 & 0.058 & 0.042 & 0.036 \\
+$\epsilon$ = 0.005 & Bare & 0.371 & 0.239 & 0.194 \\
+$\epsilon$ = 0.005 & T4 ($\delta$ = 0) & 0.138 & 0.330 & 0.175 \\
+$\epsilon$ = 0.005 & T6 & 0.197 & 0.166 & 0.131 \\
+$\epsilon$ = 0.005 & T8 & 0.119 & 0.319 & 0.175 \\
+$\epsilon$ = 0.005 & XY4 & 0.058 & 0.042 & 0.036 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \section{Two-group separation per execution (revision)}
 
 Hardware. Group B: T4($\delta$ = 0) and T8 (compiled windows not
 self-inverting under a common pulse-area error). Group A: XY4 and all
-fractional T4 (self-inverting). ``Group B above A'' means every group-B
+fractional T4 (self-inverting); Bare is in neither group. All eight executions. ``Group B above A'' means every group-B
 RMSE exceeds every group-A RMSE in that execution.
 
 \begin{table*}[!t]
@@ -706,24 +742,30 @@ RMSE exceeds every group-A RMSE in that execution.
 \toprule
 {\bfseries Execution} & {\bfseries Observable} & {\bfseries Group B range} & {\bfseries Group A range} & {\bfseries Separation} \\
 \midrule
+Run 1 & $C_{ij}$ & 0.299--0.304 & 0.208--0.217 & group B above A \\
+Run 1 & Energy & 0.208--0.257 & 0.443--0.540 & group B below A \\
+Run 1 & $M_z$ & 0.318--0.325 & 0.150--0.165 & group B above A \\
+Run 2 & $C_{ij}$ & 0.303--0.304 & 0.219--0.229 & group B above A \\
+Run 2 & Energy & 0.283--0.283 & 0.537--0.552 & group B below A \\
+Run 2 & $M_z$ & 0.310--0.320 & 0.148--0.179 & group B above A \\
+Run 3 & $C_{ij}$ & 0.300--0.302 & 0.209--0.225 & group B above A \\
+Run 3 & Energy & 0.234--0.265 & 0.461--0.502 & group B below A \\
+Run 3 & $M_z$ & 0.307--0.310 & 0.146--0.166 & group B above A \\
+Run 4 & $C_{ij}$ & 0.293--0.310 & 0.210--0.220 & group B above A \\
+Run 4 & Energy & 0.241--0.246 & 0.196--0.264 & overlap \\
+Run 4 & $M_z$ & 0.322--0.324 & 0.156--0.182 & group B above A \\
+Rep05 & $C_{ij}$ & 0.297--0.302 & 0.213--0.231 & group B above A \\
 Rep05 & Energy & 0.144--0.225 & 0.252--0.338 & group B below A \\
-Rep05 & $M_z$ & 0.203--0.311 & 0.142--0.178 & group B above A \\
-Rep05 & $C_{ij}$ & 0.219--0.302 & 0.213--0.231 & overlap \\
-Rep06 & Energy & 0.153--0.289 & 0.270--0.353 & overlap \\
-Rep06 & $M_z$ & 0.214--0.279 & 0.158--0.190 & group B above A \\
-Rep06 & $C_{ij}$ & 0.243--0.300 & 0.232--0.244 & overlap \\
-Run 1 & Energy & 0.208--0.419 & 0.443--0.540 & group B below A \\
-Run 1 & $M_z$ & 0.208--0.325 & 0.150--0.165 & group B above A \\
-Run 1 & $C_{ij}$ & 0.235--0.304 & 0.208--0.217 & group B above A \\
-Run 2 & Energy & 0.283--0.483 & 0.537--0.552 & group B below A \\
-Run 2 & $M_z$ & 0.228--0.320 & 0.148--0.179 & group B above A \\
-Run 2 & $C_{ij}$ & 0.249--0.304 & 0.219--0.229 & group B above A \\
-Run 3 & Energy & 0.234--0.411 & 0.461--0.502 & group B below A \\
-Run 3 & $M_z$ & 0.216--0.310 & 0.146--0.166 & group B above A \\
-Run 3 & $C_{ij}$ & 0.235--0.302 & 0.209--0.225 & group B above A \\
-Run 4 & Energy & 0.241--0.343 & 0.196--0.264 & overlap \\
-Run 4 & $M_z$ & 0.238--0.324 & 0.156--0.182 & group B above A \\
-Run 4 & $C_{ij}$ & 0.229--0.310 & 0.210--0.220 & group B above A \\
+Rep05 & $M_z$ & 0.303--0.311 & 0.142--0.178 & group B above A \\
+Rep06 & $C_{ij}$ & 0.300--0.300 & 0.232--0.244 & group B above A \\
+Rep06 & Energy & 0.156--0.289 & 0.270--0.353 & overlap \\
+Rep06 & $M_z$ & 0.274--0.279 & 0.158--0.190 & group B above A \\
+Rep09 & $C_{ij}$ & 0.305--0.317 & 0.233--0.254 & group B above A \\
+Rep09 & Energy & 0.262--0.278 & 0.495--0.527 & group B below A \\
+Rep09 & $M_z$ & 0.360--0.361 & 0.170--0.191 & group B above A \\
+Rep10 & $C_{ij}$ & 0.314--0.315 & 0.246--0.264 & group B above A \\
+Rep10 & Energy & 0.200--0.244 & 0.475--0.543 & group B below A \\
+Rep10 & $M_z$ & 0.348--0.365 & 0.178--0.201 & group B above A \\
 \bottomrule
 \end{tabular}
 \end{table*}

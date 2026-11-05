@@ -32,6 +32,7 @@ To rebuild the highlighted `.tex` after you edit the clean files, run:
 | `analysis/a1_compiled_window_table.py` | R1.2, R1.3, R2.1, R2.2 | `outputs/compiled_window_table.*` gives the executed gates in each window (Table 2a) |
 | `analysis/a2_sequence_algebra.py` | R1.1, R1.8 | `outputs/sequence_algebra.*` covers the phase rule, the palindrome and twin properties, self-inversion of designed vs compiled windows, and detuning weights |
 | `analysis/a3_window_error_model_sim.py`, `a3b_eps_scan.py` | R1.7, R1.9, R3.4, R3.5 | Simulation of the archived k=40 circuits (validated against the ideal reference to 7e-14) for Table 20c and Supp. Table 32 |
+| `analysis/a5_t6_rep09_rep10.py` | R3.7, R1.7 | Audit of the compiled T6 window (residual 3πε about a 60° axis), simulation of the Rep09 circuits (Supp. T34), Rep09/Rep10 hardware table |
 | `analysis/a4_cross_execution_stats.py` | R1.4–1.6, R2.3, R2.4, R3.2, R3.3 | Per-run intervals (Supp. T31), cross-execution table (T20a), two-group separation (Supp. T33), energy sector decomposition (T20b), fairness table (T2b) |
 
 Python requirements are in `requirements.txt`.
@@ -45,14 +46,14 @@ every DD window, but they change how pulse-area errors add up:
 * **T8**: the Y pulses were rewritten as X pulses plus π frame changes. Its residual is also RX(4πε), so it is not self-inverting. The previous manuscript claimed T8 kept its axis structure; that claim is withdrawn.
 * **XY4** (executed as ±X pairs with frame changes) and **every fractional T4** (including δ = ±0.001) are exactly self-inverting.
 
-This two-group split predicts the result that reproduces in all six executions:
+This two-group split predicts the result that reproduces in all eight executions:
 T4(0) and T8 raise Mz/Cij RMSE, while XY4 and fractional T4 lower Mz RMSE. A
 simulation with a pulse-area error of about 0.25% reproduces the split. It does
-**not** reproduce the energy.
+**not** reproduce the energy. T6, whose compiled window is only partly protected, lands in between on hardware, as the model predicts, but its excess is two to three times smaller than simulated.
 
 ## Items the authors must complete before resubmission
 
-1. **Add the Rep09/Rep10 (T6) files** to the repository. This means the results, QPY circuits, references, calibration, `patch_add_t6.py` and `t2n_mechanism_analysis_v1_REP09/REP10.py`. They are cited in the manuscript but are **not** in this repository, so Table 20 could not be re-derived. Section 9 lists them as missing; if you add them, update that paragraph.
+1. ~~Add the Rep09/Rep10 (T6) files~~ Done (commit e0fd6c1). Table 20 was re-derived from them, which corrected the Rep09 Bare row and one T6 sentence; Rep09/Rep10 are now executions 7 and 8 in Table 20a.
 2. **Make the repository public** and **mint a DOI** (e.g. a GitHub release archived on Zenodo). Section 9 promises a DOI-backed release. Add the DOI to Section 9 once you have it.
 3. **Compile with the official IEEE Access template** and check the table placement.
 4. **Proof-read the scientific claims.** In particular, check the withdrawn T8 statement and the new interpretation of the δ-sweep.

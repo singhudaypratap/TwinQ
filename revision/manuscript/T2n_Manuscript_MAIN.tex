@@ -76,24 +76,25 @@ helps an active algorithm can depend on the observable. We insert
 twinned DD (T2n) into the 800-ns window after every step of a four-qubit
 first-order Trotterized Ising circuit on IBM ibm\_fez (Heron r2, native
 fractional gates, no error mitigation) and compare it with an idle
-window (Bare) and XY4 against the noiseless digital trajectory, in six
+window (Bare) and XY4 against the noiseless digital trajectory, in eight
 independent executions of the same eight-condition batch. Audit of the
 transpiled circuits shows that exact-$\pi$ simplification turns T4 at
 $\delta$ = 0 into four identical RX($\pi$) pulses and makes the compiled
 T8 window non-self-inverting under a common pulse-area error, whereas
 XY4 and every fractional-angle T4 remain self-inverting. This split
-predicts the most reproducible observation: in all six executions T4
-($\delta$ = 0) and T8 raised magnetization RMSE (+28\% to +57\% versus
-Bare) and pair-correlation RMSE (+22\% to +38\%), while XY4 and
+predicts the most reproducible observation: in all eight executions T4
+($\delta$ = 0) and T8 raised magnetization RMSE (+28\% to +58\% versus
+Bare) and pair-correlation RMSE (+18\% to +38\%), while XY4 and
 fractional T4, including $\delta$ = $\pm$0.001, lowered magnetization
-RMSE (all 30 cases). A simulation of the archived circuits reproduces
+RMSE (all 40 cases). A simulation of the archived circuits reproduces
 this pattern with a 0.25\% pulse-area error; this supports, but does not
 prove, the mechanism. Energy effects were execution-dependent: T4 and T8
 lowered energy RMSE by 45.0 $\pm$ 4.7\% and 38.6 $\pm$ 3.0\% (mean
-$\pm$ run-to-run SD, three primary runs) but by $-$30\% to +89\% in later
+$\pm$ run-to-run SD, three primary runs) but by $-$63\% to +89\% in later
 executions, and term-resolved data show that low energy RMSE can arise
-from cancellation between Hamiltonian sectors. A two-replicate T6 test
-showed no energy benefit over Bare. Conclusions are limited to this
+from cancellation between Hamiltonian sectors. T6, whose compiled window is
+only partly protected, gave intermediate Z-type errors and no energy
+benefit over Bare. Conclusions are limited to this
 four-qubit circuit, backend and unmitigated fixed-window protocol.
 \end{abstract}
 
@@ -192,18 +193,18 @@ algorithm-level use of T\textsubscript{2n} \cite{b17}. It lies in four
 contributions that, to our knowledge, have not been reported. (i) A
 hardware test of T\textsubscript{2n} in a recurring post-step window of
 Trotterized Hamiltonian dynamics, judged on three physically different
-observables of the same circuit and replicated in six independent
+observables of the same circuit and replicated in eight independent
 executions of the same eight-condition batch (three primary jobs on 20
-September 2026, run 4 on 24 September, and the term-resolved diagnostics
-Rep05 and Rep06 on 24--25 September), plus two T6 replicates (Rep09,
-Rep10). (ii) A gate-level audit of the archived transpiled circuits
+September 2026, run 4 on 24 September, the term-resolved diagnostics
+Rep05 and Rep06 on 24--25 September, and Rep09 and Rep10 on 29
+September, which also contain T6). (ii) A gate-level audit of the archived transpiled circuits
 showing which theoretical properties of each sequence survive
 compilation (Section 4.6): exact-$\pi$ simplification preserves the
 ideal unitary of every window but removes the pulse-area self-inversion
 of T4 at $\delta$ = 0 and of T8, while XY4 and fractional-angle T4 remain
 self-inverting. (iii) The finding that this compiled-window property,
 and not the pulse count, axis count or nominal sequence order,
-partitions the conditions into the two groups that reproduce in all six
+partitions the conditions into the two groups that reproduce in all eight
 executions for the Z-type observables, with a near-zero-offset control
 ($\delta$ = $\pm$0.001) that isolates the compilation effect, and a
 simulation of the archived circuits that reproduces the partition. (iv)
@@ -722,7 +723,7 @@ same, because the preset transpiler simplifies exact-$\pi$ rotations
 using identities that are exact for ideal gates, and because RZ is a
 virtual frame change \cite{b28}. Table 2a lists the operations found in
 the first complete 800-ns window of every condition in the archived QPY
-files of runs 1--4, Rep05 and Rep06 (script
+files of runs 1--4, Rep05, Rep06, Rep09 and Rep10 (script
 \texttt{a1\_compiled\_window\_table.py}); the same list was found on all
 four qubits and in every window. For a common physical pulse-area error
 $\epsilon$, RX($\theta$) $\to$ RX($\theta(1+\epsilon)$) with exact RZ,
@@ -753,6 +754,7 @@ T4, $\delta$ = $-$0.1 & X, X, $-$X, $-$X & RX(+0.9) RX(+0.9) RX($-$0.9) RX($-$0.
 T4, $\delta$ = +0.1 & X, X, $-$X, $-$X & RX($-$0.9) RX($-$0.9) RX(+0.9) RX(+0.9) & $-$ $-$ + + & yes \\
 T4, $\delta$ = $-$0.2 & X, X, $-$X, $-$X & RX(+0.8) RX(+0.8) RX($-$0.8) RX($-$0.8) & + + $-$ $-$ & yes \\
 T4, $\delta$ = +0.2 & X, X, $-$X, $-$X & RX($-$0.8) RX($-$0.8) RX(+0.8) RX(+0.8) & $-$ $-$ + + & yes \\
+T6, $\delta$ = 0 (Rep09/10) & 0, 60, 0, 180, 240, 180$^\circ$ & RX(+1) RZ(+2/3) RX(+1) RX(+1) RX(+1) RZ(+2/3) RX(+1) RX(+1) & (frames of 120$^\circ$) & no; residual $R_{60^\circ}(3\pi\epsilon)$ \\
 T8, $\delta$ = 0 & X, Y, Y, X, $-$X, $-$Y, $-$Y, $-$X & RX(+1) RX($-$1) RZ($-$1) RX($-$1) RZ($-$1) RX(+1) RX(+1) RX($-$1) RZ($-$1) RX($-$1) RZ($-$1) RX(+1) & + $-$ + + + $-$ + + & no (designed T8: yes) \\
 \bottomrule
 \end{tabular}
@@ -776,9 +778,12 @@ circuits, XY4 and T4 at $\delta$ = 0 differ only in the effective signs
 of pulses 2--4; they share pulse count, pulse duration and gaps. The
 decoupling of a static detuning to first order (weight 0.18 per window
 for both) is unaffected by these rewrites because every executed pulse is
-still a $\pi$ pulse about an equatorial axis. For T6 (Rep09/Rep10) the
-transpiled circuits are not in the present archive, so its executed
-window could not be audited (Section 9).
+still a $\pi$ pulse about an equatorial axis. T6 (Rep09/Rep10) is the
+intermediate case: its executed window consists of X pulses with two
+120$^\circ$ frame changes, so it is not self-inverting, but its residual
+is a rotation by $3\pi\epsilon$ (instead of $4\pi\epsilon$) about an
+equatorial axis at 60$^\circ$ from X (script
+\texttt{a5\_t6\_rep09\_rep10.py}).
 
 The interpretation of T4 at $\delta$ = 0 is accordingly that of the
 compiled XXXX train, not of the twin construction, and T8 at $\delta$ =
@@ -1285,12 +1290,12 @@ at $\delta$ = 0 for Mz (0.1553) and close to it for Cij. These statements refer
 to the three primary jobs submitted on 20 September 2026. Run 4 on 24
 September 2026 did not reproduce the energy plateau: its T4 energy RMSE
 was 0.22 to 0.26 at every $\delta$, including $\delta$ = 0 (0.24), while the Z-type
-errors again fell for nonzero $\delta$ (Section 5.8). Rep05 and Rep06,
-which contain $\delta$ = $\pm$0.001 and $\pm$0.20, did show the step
-(energy RMSE 0.14 and 0.16 at $\delta$ = 0 against 0.29--0.35 at every
-nonzero $\delta$, including $\pm$0.001; Section 5.13). The energy step
-between $\delta$ = 0 and nonzero $\delta$ is therefore present in five of
-the six executions, while its size relative to Bare is not stable
+errors again fell for nonzero $\delta$ (Section 5.8). Rep05, Rep06, Rep09
+and Rep10, which contain $\delta$ = $\pm$0.001 and $\pm$0.20, did show
+the step (energy RMSE 0.14--0.28 at $\delta$ = 0 against 0.29--0.54 at
+every nonzero $\delta$, including $\pm$0.001; Section 5.13). The energy
+step between $\delta$ = 0 and nonzero $\delta$ is therefore present in
+seven of the eight executions, while its size relative to Bare is not stable
 (Section 5.13). Because a step of the same size appears at $\delta$ =
 $\pm$0.001 as at $\pm$0.2, it is a step between the compiled exact-$\pi$
 train and the signed fractional train (Section 4.6), not a graded
@@ -2107,7 +2112,7 @@ replicates.
 
 \begin{table*}[!t]
 \centering
-\caption{Hardware. RQ4: trajectory RMSE for T6 against Bare, T4($\delta$=0), T8 and XY4, Rep09 / Rep10 (ibm\_fez, 2,048 shots, conditioned-ideal reference); one value per replicate, no intervals (Rep09/Rep10 files not in the archive, Section 9).}
+\caption{Hardware. RQ4: trajectory RMSE for T6 against Bare, T4($\delta$=0), T8 and XY4, Rep09 / Rep10 (ibm\_fez, 2,048 shots, conditioned-ideal reference); one value per replicate, no intervals. The Rep09 Bare X, Y, Z and NN-ZZ entries are corrected in this revision from the archived analysis output.}
 \label{tab:20}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.1667}}
@@ -2131,7 +2136,7 @@ replicates.
 {\bfseries Energy RMSE}
 \end{minipage} \\
 \midrule
-Bare & 0.1090 / 0.1083 & 0.1980 / 0.2000 & 0.2314 / 0.2348 & 0.2946 /
+Bare & 0.1290 / 0.1083 & 0.1964 / 0.2000 & 0.2284 / 0.2348 & 0.2896 /
 0.3178 & 0.6133 / 0.5416 \\
 T4 ($\delta$ = 0) & 0.0700 / 0.0537 & 0.3414 / 0.3405 & 0.3613 / 0.3649 &
 0.3721 / 0.3819 & 0.2784 / 0.2005 \\
@@ -2146,104 +2151,111 @@ XY4 ($\delta$ = 0) & 0.0908 / 0.0800 & 0.1751 / 0.1862 & 0.1695 / 0.1861 &
 \end{table*}
 
 T6\textquotesingle s energy RMSE (0.601 in Rep09, 0.525 in Rep10) is
-within 0.02--0.09 of Bare (0.613, 0.542) in both replicates and is
-higher --- worse --- than XY4, T4($\delta$=0) and T8 in every replicate for
-every sector except X. Its X-sector RMSE (0.113, 0.096) is better than
-T4($\delta$=0)/T8 but worse than XY4. The ranking is the same in Rep09 and
-Rep10 for every sector, so the result reproduces across the two
-independent submissions: a genuinely non-degenerate, axis-diverse T2n
-family member gives essentially no energy-trajectory benefit over no
-decoupling at all in this four-qubit interleaved workload, and no sector
-in which it is the best of the five conditions tested.
+within 0.02--0.09 of Bare (0.613, 0.542) and higher than that of XY4,
+T4($\delta$=0) and T8 in both replicates. By sector, T6 has the highest
+X-sector RMSE of the four DD sequences (0.113 and 0.096, against 0.047--0.091),
+although below Bare (0.129, 0.108). For the Y and Z sectors it lies
+between XY4 and the exact-$\pi$ pair: Z RMSE 0.207 and 0.205, against
+0.170 and 0.186 for XY4, 0.228 and 0.235 for Bare, and 0.35--0.36 for
+T4($\delta$=0) and T8; for the NN-ZZ sector it is between Bare/XY4 and
+T4/T8. (The previous version stated that T6 was worse than
+T4($\delta$=0) and T8 in every sector except X; this was incorrect and is
+corrected here from the archived analysis output.) The qualitative
+position of T6 is the same in Rep09 and Rep10: a genuinely
+non-degenerate, axis-diverse T2n family member gives essentially no
+energy-trajectory benefit over Bare in this workload, and its Z-type
+errors are intermediate. Section 4.6 shows that its executed window is
+only partly protected against pulse-area error, and Section 5.15 compares
+this with the simulation.
 
 \subsection{Cross-execution reproducibility of all eight conditions}
 
-Rep05 and Rep06 contain the same Bare, XY4, T\textsubscript{4}($\delta$
-= 0), T\textsubscript{8} and T\textsubscript{4}($\pm$0.20) conditions
-as runs 1--4, with $\delta$ = $\pm$0.001 in place of $\pm$0.1, and they
-measured the four X, four Z and six ZZ terms from which the energy,
-$M_z$ and $C_{ij}$ are reconstructed exactly. Together with runs 1--4
-they give six independent executions of the comparison. Table 20a lists
+Rep05, Rep06, Rep09 and Rep10 contain the same Bare, XY4,
+T\textsubscript{4}($\delta$ = 0), T\textsubscript{8} and
+T\textsubscript{4}($\pm$0.20) conditions as runs 1--4, with $\delta$ =
+$\pm$0.001 in place of $\pm$0.1 (Rep09/Rep10 add T6), and they measured
+the four X, four Z and six ZZ terms from which the energy, $M_z$ and
+$C_{ij}$ are reconstructed exactly. Together with runs 1--4 they give
+eight independent executions of the comparison. Table 20a lists
 the within-execution RMSE change against Bare for every execution
 separately; Supplementary Table 31 gives the per-run RMSE with
-shot-noise and time-resampling intervals for runs 1--4. For Rep05 and
-Rep06 the reference is the conditioned ideal reference of Section 5.11,
+shot-noise and time-resampling intervals for runs 1--4. For Rep05--Rep10 the reference is the conditioned ideal reference of Section 5.11,
 which equals the common target reference for every condition to within 3 $\times$ 10\textsuperscript{-14}, as expected because every window is the identity in the ideal model.
 
 \begin{table*}[!t]
 \addtocounter{table}{-1}\renewcommand{\thetable}{20a}
 \centering
-\caption{RMSE change against same-execution Bare (\%) in each of the six hardware executions (no pooling). Rep05/Rep06: $M_z$ and $C_{ij}$ from the measured Z and ZZ terms. Last column: number of executions in which the change is negative / positive.}
+\caption{Hardware. RMSE change against same-execution Bare (\%) in each of the eight executions (no pooling). Rep05--Rep10: $M_z$ and $C_{ij}$ from the measured Z and ZZ terms. Last column: number of executions in which the change is negative / positive.}
 \label{tab:20a}
 \begin{tabular}{@{}
-  >{\raggedright\arraybackslash}p{(\textwidth - 16\tabcolsep) * \real{0.15}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 16\tabcolsep) * \real{0.08}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 16\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 16\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 16\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 16\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 16\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 16\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 16\tabcolsep) * \real{0.17}}@{}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 20\tabcolsep) * \real{0.13}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 20\tabcolsep) * \real{0.06}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 20\tabcolsep) * \real{0.075}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 20\tabcolsep) * \real{0.075}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 20\tabcolsep) * \real{0.075}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 20\tabcolsep) * \real{0.075}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 20\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 20\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 20\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 20\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 20\tabcolsep) * \real{0.10}}@{}}
 \toprule
-{\bfseries Condition} & {\bfseries Obs.} & {\bfseries Run 1} & {\bfseries Run 2} & {\bfseries Run 3} & {\bfseries Run 4} & {\bfseries Rep05} & {\bfseries Rep06} & {\bfseries Lower / higher} \\
+{\bfseries Condition} & {\bfseries Obs.} & {\bfseries Run 1} & {\bfseries Run 2} & {\bfseries Run 3} & {\bfseries Run 4} & {\bfseries Rep05} & {\bfseries Rep06} & {\bfseries Rep09} & {\bfseries Rep10} & {\bfseries Lower / higher} \\
 \midrule
-T\textsubscript{4} ($\delta$ = 0) & E & $-$50.4 & $-$41.5 & $-$43.2 & $-$29.7 & $-$25.1 & +1.6 & 5 / 1 \\
- & $M_z$ & +56.7 & +35.9 & +43.2 & +35.6 & +49.0 & +30.5 & 0 / 6 \\
- & $C_{ij}$ & +27.2 & +22.0 & +28.7 & +27.7 & +35.2 & +23.3 & 0 / 6 \\
-T\textsubscript{8} & E & $-$38.8 & $-$41.5 & $-$35.5 & $-$28.2 & +17.3 & +88.9 & 4 / 2 \\
- & $M_z$ & +53.1 & +40.6 & +41.9 & +36.5 & +52.9 & +28.1 & 0 / 6 \\
- & $C_{ij}$ & +29.5 & +21.5 & +27.7 & +35.2 & +37.6 & +23.3 & 0 / 6 \\
-XY4 & E & +5.6 & +12.4 & +12.1 & $-$42.8 & +31.4 & +76.6 & 1 / 5 \\
- & $M_z$ & $-$25.8 & $-$28.8 & $-$31.0 & $-$33.9 & $-$24.5 & $-$24.4 & 6 / 0 \\
- & $C_{ij}$ & $-$7.5 & $-$7.9 & $-$4.2 & $-$5.4 & +2.5 & $-$3.5 & 5 / 1 \\
-T\textsubscript{4} ($-$0.2) & E & +22.4 & +11.1 & +22.2 & $-$35.9 & +63.2 & +112.3 & 1 / 5 \\
- & $M_z$ & $-$26.1 & $-$27.3 & $-$23.3 & $-$27.4 & $-$22.5 & $-$19.9 & 6 / 0 \\
- & $C_{ij}$ & $-$11.1 & $-$10.4 & $-$10.1 & $-$8.4 & $-$2.9 & $-$4.6 & 6 / 0 \\
-T\textsubscript{4} (+0.2) & E & +12.6 & +13.2 & +21.9 & $-$25.0 & +53.7 & +120.2 & 1 / 5 \\
- & $M_z$ & $-$23.5 & $-$34.9 & $-$32.5 & $-$34.1 & $-$30.0 & $-$26.3 & 6 / 0 \\
- & $C_{ij}$ & $-$8.5 & $-$12.0 & $-$10.8 & $-$4.3 & $-$2.7 & $-$4.1 & 6 / 0 \\
-T\textsubscript{4} ($\pm$0.001) & E & --- & --- & --- & --- & +60.3 / +75.9 & +104.8 / +130.7 & 0 / 4 \\
- & $M_z$ & --- & --- & --- & --- & $-$12.3 / $-$22.3 & $-$11.3 / $-$18.1 & 4 / 0 \\
- & $C_{ij}$ & --- & --- & --- & --- & +4.9 / +5.4 & +0.5 / $-$0.2 & 1 / 3 \\
+T\textsubscript{4} ($\delta$ = 0) & E & $-$50.4 & $-$41.5 & $-$43.2 & $-$29.7 & $-$25.1 & +1.6 & $-$54.6 & $-$63.0 & 7 / 1 \\
+ & $M_z$ & +56.7 & +35.9 & +43.2 & +35.6 & +49.0 & +30.5 & +58.2 & +55.5 & 0 / 8 \\
+ & $C_{ij}$ & +27.2 & +22.0 & +28.7 & +27.7 & +35.2 & +23.3 & +24.0 & +18.2 & 0 / 8 \\
+T\textsubscript{8} & E & $-$38.8 & $-$41.5 & $-$35.5 & $-$28.2 & +17.3 & +88.9 & $-$57.2 & $-$55.0 & 6 / 2 \\
+ & $M_z$ & +53.1 & +40.6 & +41.9 & +36.5 & +52.9 & +28.1 & +57.5 & +48.2 & 0 / 8 \\
+ & $C_{ij}$ & +29.5 & +21.5 & +27.7 & +35.2 & +37.6 & +23.3 & +28.9 & +18.6 & 0 / 8 \\
+XY4 & E & +5.6 & +12.4 & +12.1 & $-$42.8 & +31.4 & +76.6 & $-$19.3 & $-$12.3 & 3 / 5 \\
+ & $M_z$ & $-$25.8 & $-$28.8 & $-$31.0 & $-$33.9 & $-$24.5 & $-$24.4 & $-$25.8 & $-$20.7 & 8 / 0 \\
+ & $C_{ij}$ & $-$7.5 & $-$7.9 & $-$4.2 & $-$5.4 & +2.5 & $-$3.5 & $-$4.3 & $-$5.6 & 7 / 1 \\
+T\textsubscript{4} ($-$0.2) & E & +22.4 & +11.1 & +22.2 & $-$35.9 & +63.2 & +112.3 & $-$14.1 & +0.3 & 2 / 6 \\
+ & $M_z$ & $-$26.1 & $-$27.3 & $-$23.3 & $-$27.4 & $-$22.5 & $-$19.9 & $-$20.6 & $-$21.7 & 8 / 0 \\
+ & $C_{ij}$ & $-$11.1 & $-$10.4 & $-$10.1 & $-$8.4 & $-$2.9 & $-$4.6 & $-$5.2 & $-$6.2 & 8 / 0 \\
+T\textsubscript{4} (+0.2) & E & +12.6 & +13.2 & +21.9 & $-$25.0 & +53.7 & +120.2 & $-$18.6 & $-$7.2 & 3 / 5 \\
+ & $M_z$ & $-$23.5 & $-$34.9 & $-$32.5 & $-$34.1 & $-$30.0 & $-$26.3 & $-$23.3 & $-$24.1 & 8 / 0 \\
+ & $C_{ij}$ & $-$8.5 & $-$12.0 & $-$10.8 & $-$4.3 & $-$2.7 & $-$4.1 & $-$4.8 & $-$7.1 & 8 / 0 \\
+T\textsubscript{4} ($\pm$0.001) & E & --- & --- & --- & --- & +60.3/\allowbreak +75.9 & +104.8/\allowbreak +130.7 & $-$14.9/\allowbreak $-$14.1 & $-$2.2/\allowbreak $-$10.8 & 4 / 4 \\
+ & $M_z$ & --- & --- & --- & --- & $-$12.3/\allowbreak $-$22.3 & $-$11.3/\allowbreak $-$18.1 & $-$16.5/\allowbreak $-$19.7 & $-$14.3/\allowbreak $-$17.7 & 8 / 0 \\
+ & $C_{ij}$ & --- & --- & --- & --- & +4.9/\allowbreak +5.4 & +0.5/\allowbreak $-$0.2 & $-$2.6/\allowbreak +3.0 & $-$2.8/\allowbreak $-$0.7 & 4 / 4 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 Three statements hold in every execution. (1) T\textsubscript{4} at
 $\delta$ = 0 and T\textsubscript{8} raise the $M_z$ RMSE (+28\% to
-+57\%) and the $C_{ij}$ RMSE (+22\% to +38\%) above Bare in all six
++58\%) and the $C_{ij}$ RMSE (+18\% to +38\%) above Bare in all eight
 executions. (2) XY4 and every fractional T\textsubscript{4} lower the
-$M_z$ RMSE below Bare in all 30 condition--execution cases, including
-$\delta$ = $\pm$0.001. (3) In every execution, the $M_z$ RMSE of each of
-the two conditions T\textsubscript{4}($\delta$ = 0) and
-T\textsubscript{8} exceeds that of every condition of the other group
-(Supplementary Table 33). For $C_{ij}$ the same separation holds in runs
-1--4, while in Rep05 and Rep06 the XY4 and fractional-T\textsubscript{4}
-values are close to Bare ($-$5\% to +5\%). The partition coincides
+$M_z$ RMSE below Bare in all 40 condition--execution cases, including
+$\delta$ = $\pm$0.001. (3) In every execution, both the $M_z$ and the
+$C_{ij}$ RMSE of each of the two conditions T\textsubscript{4}($\delta$ =
+0) and T\textsubscript{8} exceed those of every condition of the other
+group (Supplementary Table 33). Against Bare, the $C_{ij}$ change of the
+second group is small ($-$12\% to +5\%) and in Rep05/Rep06 close to zero. The partition coincides
 with the compiled-window property of Table 2a and not with pulse count
 (4 or 8 in the first group, 4 in the second) or with the designed axis
 structure (T\textsubscript{8} is axis-diverse by design).
 
 The energy is different. The direction of the T\textsubscript{4} and
-T\textsubscript{8} energy change agrees with runs 1--3 in run 4 and,
-for T\textsubscript{4}, in Rep05, so the statement made in the previous
+T\textsubscript{8} energy change agrees with runs 1--3 in run 4, Rep09
+and Rep10 and, for T\textsubscript{4}, in Rep05, so the statement made in the previous
 version that run 4 ``did not reproduce the energy effects'' was too
 broad: run 4 reproduced the T\textsubscript{4}/T\textsubscript{8}
 energy reduction ($-$30\% and $-$28\%) but not its size, not the XY4
 energy increase, and not the energy step in $\delta$. Rep06 shows no
 T\textsubscript{4} energy benefit (+1.6\%) and a large
 T\textsubscript{8} increase (+88.9\%). The Bare energy RMSE itself
-varied from 0.153 (Rep06) to 0.483 (run 2) and was 0.613 in Rep09, and the energy changes
+varied from 0.153 (Rep06) to 0.613 (Rep09), a factor of four, and the energy changes
 against Bare therefore inherit the execution dependence of the
 baseline. The energy rankings are accordingly treated as descriptive
-observations of the individual executions. The two T6 replicates of
-Section 5.12 (whose data files are listed in Section 9) give energy
-changes of $-$55\% and $-$63\% for T\textsubscript{4}, $-$57\% and
-$-$55\% for T\textsubscript{8} and $-$19\% and $-$12\% for XY4, and Z-sector
-changes of +56\% and +55\% (T\textsubscript{4}), +55\% and +48\%
-(T\textsubscript{8}) and $-$27\% and $-$21\% (XY4), consistent with
-statements (1) and (2).
+observations of the individual executions. Two further observations are worth recording. The energy step between
+T\textsubscript{4}($\delta$ = 0) and the fractional conditions appears
+in seven of the eight executions (all except run 4), and the energy RMSE
+of T\textsubscript{4}($\delta$ = 0) and T\textsubscript{8} lies below
+that of every self-inverting condition in six of the eight (all except
+run 4 and Rep06).
 
 \subsection{Pauli-term decomposition of the observable-dependent trade-off}
 
@@ -2317,9 +2329,21 @@ Section 4.6. Because the transverse
 field carries the largest coefficient ($h_x$ = 1, four terms), the
 energy is mostly an X-sector quantity and is the observable least
 sensitive to such a rotation, which is why the energy and the Z-type
-observables can move in opposite directions. Since the primary runs
-stored only the total energy, whether the larger energy reductions of
-runs 1--3 also arise from cancellation cannot be determined.
+observables can move in opposite directions. In Rep09 and Rep10 the same decomposition (Supplementary output
+\texttt{energy\_sector\_decomposition.csv}) shows that the energy
+benefit of T\textsubscript{4}($\delta$ = 0) and T\textsubscript{8} there
+comes from both sources: a genuinely smaller X-sector error (RMS
+$\Delta E_X$ 0.28/0.22 and 0.19/0.16, against 0.36/0.32 for XY4 and
+0.52/0.43 for Bare) and negative cross terms ($-$0.6 to $-$2.0). The four
+term-resolved executions also locate the execution dependence of the
+energy: the mean Bare X-sector error is +0.19 and +0.10 in Rep05/Rep06
+but $-$0.49 and $-$0.40 in Rep09/Rep10, whereas the Z-sector (+0.05 to
++0.06) and ZZ-sector ($-$0.14 to $-$0.18) biases are nearly the same in all
+four. The energy therefore changes between executions because the
+X-sector error, the one sector that needs a basis change before
+readout, changes sign. Since the primary runs stored only the total
+energy, whether the larger energy reductions of runs 1--3 also arise
+from cancellation cannot be determined.
 
 \subsection{Simulation of the executed circuits with a pulse-area error}
 
@@ -2362,7 +2386,7 @@ Hardware, runs 1--3 (mean) & --- & +0.160 & +0.078 & $-$0.241 \\
 \end{tabular}
 \end{table*}
 
-Four results follow (Table 20c and Supplementary Table 32). (i) A
+Five results follow (Table 20c and Supplementary Table 32). (i) A
 pulse-area error alone affects only T\textsubscript{4} at $\delta$ = 0
 and T\textsubscript{8}, and affects them identically, while Bare, XY4
 and every fractional T\textsubscript{4}, including $\delta$ =
@@ -2389,9 +2413,18 @@ model does not reproduce the energy: it predicts a small energy excess
 for T\textsubscript{4}($\delta$ = 0) over XY4 (+0.04 at $\epsilon$ =
 0.0025), whereas runs 1--3 show a deficit of 0.24, and it does not
 reproduce the absolute Bare errors, because it contains no
-T\textsubscript{1} relaxation or readout error. The simulation therefore
+T\textsubscript{1} relaxation or readout error. (v) The partly protected T6 window provides an
+out-of-sample check, because the T6 circuits were not used to formulate
+the hypothesis. Simulating the archived Rep09 circuits with the same
+$\epsilon$ = 0.0025 places T6 between XY4 and the exact-$\pi$ pair, as
+on hardware, but with an $M_z$ excess over XY4 of 36\% of that of
+T\textsubscript{4}($\delta$ = 0) (43\% at $\epsilon$ = 0.005), whereas
+the hardware ratio is 19\% (Rep09) and 11\% (Rep10) (Supplementary Table 34). The ordering is
+predicted; the size of the T6 excess is overestimated by a factor of two
+to three. The simulation therefore
 shows that a sub-calibration pulse-area error acting on the compiled
-windows is \emph{sufficient} to produce the Z-type fingerprint; it does
+windows is \emph{sufficient} to produce the Z-type fingerprint of the
+exact-$\pi$ windows and the order of the three groups; it does
 not show that it is the cause, and it leaves the energy behaviour
 unexplained.
 
@@ -2400,7 +2433,7 @@ unexplained.
 \subsection{What reproduces and what does not}
 
 The most reproducible result is now supported at aggregate, cross-execution
-and term level. In all six executions of the eight-condition batch
+and term level. In all eight executions of the eight-condition batch
 (Table 20a), T\textsubscript{4} at $\delta$ = 0 and T\textsubscript{8}
 raised the errors of M\textsubscript{z} and C\textsubscript{ij}, and XY4
 and every fractional T\textsubscript{4} lowered the M\textsubscript{z}
@@ -2607,12 +2640,13 @@ for miscalibration to accumulate than a four-pulse block. The present
 data cannot separate this pulse-count effect from the window-sharing
 effect or from the residual mechanism discussed in Section 6.3, and a
 controlled sweep of n at fixed window duration would be needed to do so.
-The Z-sector errors of T6 (0.207 and 0.205) lie with the self-inverting
-group, below Bare and above XY4, which is what the compilation
-hypothesis predicts if its executed window, whose 60$^\circ$ and
-240$^\circ$ phases cannot be reduced to X-axis pulses with $\pi$ frame
-changes, retained its twin structure; this could not be verified because
-the T6 transpiled circuits are not in the present archive.
+The Z-sector errors of T6 (0.207 and 0.205) are intermediate, below Bare
+and above XY4. Its executed window is X pulses with 120$^\circ$ frame
+changes and is only partly protected against pulse-area error (residual
+$3\pi\epsilon$ about a 60$^\circ$ axis, Section 4.6). The ordering
+T\textsubscript{4}($\delta$ = 0) $\approx$ T\textsubscript{8} $>$ T6 $>$ XY4
+of the Z-type errors therefore follows the size of the compiled residual,
+but the T6 excess is smaller than the simulation predicts (Section 5.15).
 
 \subsection{Evidence levels}
 
@@ -2632,10 +2666,12 @@ the additional validation each open point would need.
 \toprule
 {\bfseries Statement} & {\bfseries Level} & {\bfseries Validation needed} \\
 \midrule
-T4($\delta$ = 0) and T8 raise $M_z$ and $C_{ij}$ RMSE above Bare & Measured, 6/6 executions & Other backends, chains, sizes \\
-XY4 and fractional T4 lower $M_z$ RMSE below Bare & Measured, 30/30 cases & As above \\
-Step between $\delta$ = 0 and $\delta$ = $\pm$0.001 in Z-type errors & Measured, 2/2 executions & More executions \\
-T4/T8 lower energy RMSE than Bare & Measured in 5/6 and 4/6 executions; size not stable & Repeated executions on several days \\
+T4($\delta$ = 0) and T8 raise $M_z$ and $C_{ij}$ RMSE above Bare & Measured, 8/8 executions & Other backends, chains, sizes \\
+XY4 and fractional T4 lower $M_z$ RMSE below Bare & Measured, 40/40 cases & As above \\
+Step between $\delta$ = 0 and $\delta$ = $\pm$0.001 in Z-type errors & Measured, 4/4 executions & More executions \\
+T4/T8 lower energy RMSE than Bare & Measured in 7/8 and 6/8 executions; size not stable & Repeated executions on several days \\
+T6 Z-type errors intermediate, ordered by compiled residual & Measured order (2/2); size smaller than simulated & Protected-twin and finer $n$ comparison \\
+Execution dependence of the energy is carried by the X sector & Measured in 4 term-resolved executions & Interleaved Ramsey/echo; basis-change calibration \\
 Executed T4($\delta$ = 0) and T8 windows are not self-inverting under pulse-area error; XY4 and fractional T4 are & Supported (exact algebra of the archived gate lists) & --- \\
 A pulse-area miscalibration of $\sim$0.25\% acting on these windows causes the Z-type partition & Supported (simulation reproduces partition, not energy) & Re-run T4/T8 at $\delta$ = 0 with twin signs protected from simplification; prediction: Z-type excess disappears \\
 Low energy RMSE of T4($\delta$ = 0) arises partly from sector cancellation & Measured in Rep05/Rep06; unknown for runs 1--3 & Term-resolved repeat of runs 1--3 protocol \\
@@ -2667,8 +2703,8 @@ The benchmark has four qubits on one connected chain of one Heron
 backend, so it is a circuit-level validation and not a scaling study;
 no statement here is claimed to transfer to other chains, other
 backends, larger registers, other window lengths, or mitigated
-execution. The six executions of the eight-condition batch were taken
-between 20 and 25 September 2026 on one device; they show which effects reproduce within
+execution. The eight executions of the eight-condition batch were taken
+between 20 and 29 September 2026 on one device; they show which effects reproduce within
 this dataset, but they are not a sample from which the distribution of
 device states can be estimated. The compilation hypothesis of Sections
 4.6 and 5.15 rests on the exact algebra of the archived gate lists and on
@@ -2676,9 +2712,9 @@ a simulation with an assumed, unmeasured pulse-area error; it has not
 been tested by a hardware run in which the twin signs of T4 and T8 at
 $\delta$ = 0 are protected from simplification, which is the decisive
 test (Table 20d). The simulation contains no T\textsubscript{1}, readout
-or leakage model and does not reproduce the energy. The T6 replicates
-were not available as transpiled circuits, so the executed form of T6
-could not be audited.
+or leakage model and does not reproduce the energy, and it overestimates
+the Z-type excess of the partly protected T6 window by a factor of about
+two to three, so it is at best a partial description.
 Three complete primary jobs were submitted on 20 September 2026 within
 about 20 minutes of each other, so they capture short-term variability
 and not long-term drift, and Run 4 was obtained on 24 September 2026
@@ -2730,7 +2766,7 @@ gates, no error mitigation and a fixed 800-ns window after every step
 --- the following conclusions are supported.
 
 First, the effect of a DD sequence was observable-dependent, and for
-the Z-type observables it was reproducible: in all six executions of
+the Z-type observables it was reproducible: in all eight executions of
 the eight-condition batch, T\textsubscript{4} at $\delta$ = 0 and
 T\textsubscript{8} raised the magnetization and pair-correlation errors
 above the idle-window baseline, and XY4 and every fractional
@@ -2757,10 +2793,13 @@ lowered the energy RMSE strongly in the three primary executions
 (45.0 $\pm$ 4.7\% and 38.6 $\pm$ 3.0\%, mean $\pm$ run-to-run SD), but
 the size and in some executions the sign of the change differed later,
 and term-resolved data show that a low energy RMSE can result from
-cancellation between Hamiltonian sectors. No energy ranking is claimed.
+cancellation between Hamiltonian sectors and that the execution
+dependence is carried by the X sector. No energy ranking is claimed.
 
 Fourth, axis diversity and higher order did not by themselves improve
-performance: the two T6 replicates gave no energy benefit over Bare,
+performance: the two T6 replicates gave no energy benefit over Bare
+and intermediate Z-type errors, in the order expected from its partly
+protected compiled window,
 and no T\textsubscript{2n} member outperformed XY4 consistently on all
 observables. The practical lesson is to audit the executed DD sequence,
 to choose it for the observable of interest, and to compare it against
@@ -2788,13 +2827,17 @@ circuits; \emph{Section 5.9 diagnostic} (folder
 and audit; \emph{Rep05 and Rep06}: manifests, QPY circuits, target and
 conditioned ideal references, interleave orders and seeds, schedule
 checks, calibration snapshots, raw recovered job results and analysis
-outputs; \emph{classical layers} (folder \texttt{twin}): GPU scripts,
+outputs; \emph{Rep09 and Rep10 (T6)}: the same set of files plus
+results (CSV, JSON), audits, the driver patch \texttt{patch\_add\_t6.py},
+the family check \texttt{t2n\_family\_check\_t6.py}, the analysis scripts
+\texttt{t2n\_mechanism\_analysis\_v1\_REP09/REP10.py} and their logs,
+and an unsubmitted T6 test batch (\texttt{rept6test}); \emph{classical layers} (folder \texttt{twin}): GPU scripts,
 logs and results of the Trotter convergence, zero-noise equivalence and
 synthetic-noise simulations; \emph{revision analyses} (folder
 \texttt{revision}): the scripts \texttt{a1\_compiled\_window\_table.py},
 \texttt{a2\_sequence\_algebra.py}, \texttt{a3\_window\_error\_model\_sim.py},
-\texttt{a3b\_eps\_scan.py} and \texttt{a4\_cross\_execution\_stats.py}
-that produce Tables 2a, 2b, 20a--20c and 31--33 from the archived files
+\texttt{a3b\_eps\_scan.py}, \texttt{a4\_cross\_execution\_stats.py} and
+\texttt{a5\_t6\_rep09\_rep10.py} that produce Tables 2a, 2b, 20a--20c and 31--33 from the archived files
 without hardware access, with their outputs. The software environment
 is Python 3.12.3, Qiskit 2.5.0, qiskit-ibm-runtime 0.49.0, mthree 3.0.0
 and qiskit-aer-gpu 0.17.2 for the original work, and Qiskit 2.5.0,
@@ -2802,12 +2845,7 @@ NumPy, SciPy and pandas for the revision analyses
 (\texttt{revision/requirements.txt}).
 
 The following items are not in the archive and are identified for
-completeness: the result, circuit, reference, calibration and analysis
-files of the T6 replicates Rep09 and Rep10, the driver patch
-\texttt{patch\_add\_t6.py} and the scripts
-\texttt{t2n\_mechanism\_analysis\_v1\_REP09/REP10.py} (Table 20 values
-are as reported by these scripts and could not be re-derived for this
-revision); the transpiled circuits and calibration snapshot of the
+completeness: the transpiled circuits and calibration snapshot of the
 Section 5.9 diagnostic; calibration snapshots for runs 1--4 and the
 discrete-basis run; the job record of the five-circuit pilot; and the
 provider job-info exports summarized in Table 18. The Rep07 and Rep08

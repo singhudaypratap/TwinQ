@@ -36,12 +36,12 @@ set_text(P[15], [("Uday Pratap Singh et al.", False, None)])
 # extra paragraph after P[11]: summary of the revision
 summary = ("Summary of the main changes. (1) We audited the archived transpiled circuits and found that exact-π simplification removes the "
   "twin pulse-area robustness of T4 at δ = 0 and also of the executed T8, while XY4 and all fractional-angle T4 remain self-inverting (new Section 4.6, Table 2a). "
-  "(2) This compiled property predicts the result that reproduces in all six executions of the eight-condition batch: the magnetization and pair-correlation errors "
-  "(new Section 5.13, Table 20a); a simulation of the archived circuits reproduces it (Section 5.15). (3) An exact Pauli-sector decomposition shows that low energy RMSE can "
+  "(2) This compiled property predicts the result that reproduces in all eight executions of the eight-condition batch: the magnetization and pair-correlation errors "
+  "(new Section 5.13, Table 20a); a simulation of the archived circuits reproduces it and predicts the intermediate position of T6 (Section 5.15). (3) An exact Pauli-sector decomposition shows that low energy RMSE can "
   "arise from cancellation between Hamiltonian sectors (Section 5.14), and the energy claims have been withdrawn as general statements. (4) We added a derivation of the T2n cancellation, "
   "a table of executed angles, a fairness/exposure table, an evidence-level table, explicit statistical assumptions and consistent uncertainty labels, and restricted all conclusions "
   "to the tested circuit, backend and protocol. (5) All data and scripts, including the new analyses, are in a public repository; missing files are listed. "
-  "No new hardware experiments were performed for this revision; claims that would need them are labelled as hypotheses together with the required test.")
+  "Two transcription errors found while re-deriving the tables from the archive (Table 20, Rep09 Bare row; a sentence on T6) are corrected. No new hardware experiments were performed for this revision; claims that would need them are labelled as hypotheses together with the required test.")
 new_p = copy.deepcopy(P[11]._element); P[11]._element.addnext(new_p)
 sp = docx.text.paragraph.Paragraph(new_p, P[11]._parent); set_text(sp, [(summary, False, None)])
 # remove template concern block (from 'Reviewer#1, Concern # 1' to end)

@@ -5,7 +5,7 @@
     shot-noise intervals (parametric bootstrap on Estimator SEs) and, separately,
     95% intervals from paired resampling of the ten trajectory points.
 (2) Cross-execution table: all executions with all eight conditions
-    (runs 1-3, run 4, Rep05, Rep06), relative change vs same-execution Bare.
+    (runs 1-3, run 4, Rep05, Rep06, Rep09, Rep10), relative change vs same-execution Bare.
 (3) Two-class test: compiled windows that are exactly self-inverting under a
     common pulse-area error (XY4, every fractional T4) vs not (T4 d=0, T8).
 (4) Pauli-sector decomposition of the energy error (Rep05/Rep06).
@@ -20,7 +20,7 @@ RUNS = {"Run 1": ROOT/"twin/fractional_rep1_results.csv", "Run 2": ROOT/"twin/fr
         "Run 3": ROOT/"twin/fractional_rep3_results.csv",
         "Run 4": ROOT/"twinq/hardware_rq1_rq2_fractional_rep04_ibm_fez_2048shots_results_recovered.csv"}
 OBS = [("energy", "Energy"), ("mz", "Mz"), ("cij", "Cij")]
-def lab(m, d): return {"bare": "Bare", "xy4": "XY4", "t4": "T4", "t8": "T8"}[m] + ("" if (m != "t4" or abs(d) < 1e-12) else f"({d:+.3g})")
+def lab(m, d): return {"bare": "Bare", "xy4": "XY4", "t4": "T4", "t8": "T8", "t6": "T6"}[m] + ("" if (m != "t4" or abs(d) < 1e-12) else f"({d:+.3g})")
 rmse = lambda e: np.sqrt(np.mean(e**2, axis=-1))
 
 # ---------- (1) per-run tables ----------
@@ -57,8 +57,9 @@ for run in RUNS:
     for _, r in per_run[per_run.run == run].iterrows():
         ce.append(dict(execution=run, condition=r.condition, method=r.method, delta=r.delta,
                        E=r.Energy_RMSE, Mz=r.Mz_RMSE, Cij=r.Cij_RMSE))
-for rep in ["05", "06"]:
+for rep in ["05", "06", "09", "10"]:
     s = pd.read_csv(ROOT/f"twinq/hardware_t2n_rep{rep}_ibm_fez_2048shots_mechdiag_v3_analysis/condition_sector_summary.csv")
+    s = s[s.method != "t6"]   # T6 only in Rep09/Rep10; reported separately (a5)
     for _, r in s.iterrows():
         ce.append(dict(execution=f"Rep{rep}", condition=lab(r.method, r.delta), method=r.method, delta=round(r.delta, 4),
                        E=r.Energy_RMSE, Mz=r.Zmean_RMSE, Cij=r.ZZmean_RMSE))
@@ -76,7 +77,7 @@ cl = ce.groupby(["execution", "class"])[["E", "Mz", "Cij"]].agg(["mean", "min", 
 print(cl.to_string()); cl.to_csv(OUT/"two_class_summary.csv")
 sep = []
 for ex, x in ce.groupby("execution"):
-    A = x[x["class"].str.startswith("A")]; Bc = x[x["class"].str.startswith("B")]
+    A = x[x["class"].str.startswith("A:")]; Bc = x[x["class"].str.startswith("B:")]
     for O in ["E", "Mz", "Cij"]:
         sep.append(dict(execution=ex, observable=O, classB_min=Bc[O].min(), classB_max=Bc[O].max(), classA_min=A[O].min(), classA_max=A[O].max(),
                         separated=("B>A" if Bc[O].min() > A[O].max() else "B<A" if Bc[O].max() < A[O].min() else "overlap")))
@@ -84,7 +85,7 @@ sep = pd.DataFrame(sep); sep.to_csv(OUT/"two_class_separation.csv", index=False)
 print("\n=== Is every class-B value above/below every class-A value? ==="); print(sep.round(3).to_string(index=False))
 
 # sign consistency counts
-print("\n=== Sign consistency of change vs Bare across the six executions ===")
+print("\n=== Sign consistency of change vs Bare across executions ===")
 sc = []
 for cond, x in ce[ce.method != "bare"].groupby("condition"):
     for O in ["E", "Mz", "Cij"]:
@@ -94,7 +95,7 @@ sc = pd.DataFrame(sc); sc.to_csv(OUT/"sign_consistency.csv", index=False); print
 # ---------- (4) energy sector decomposition ----------
 J, HX, HZ = 0.2, 1.0, 0.1
 dec = []
-for rep in ["05", "06"]:
+for rep in ["05", "06", "09", "10"]:
     t = pd.read_csv(ROOT/f"twinq/hardware_t2n_rep{rep}_ibm_fez_2048shots_mechdiag_v3_analysis/time_resolved_sector_data.csv")
     for (m, d), x in t.groupby(["method", "delta"]):
         eX = HX*4*(x.Xmean_hw - x.Xmean_ideal).to_numpy(); eZ = HZ*4*(x.Zmean_hw - x.Zmean_ideal).to_numpy(); eZZ = J*3*(x.ZZ_NN_hw - x.ZZ_NN_ideal).to_numpy()

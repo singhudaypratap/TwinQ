@@ -1,7 +1,7 @@
 \documentclass{ieeeaccess}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL highlighted/_old.tex   Thu Nov  5 05:03:52 2026
-%DIF ADD highlighted/_new.tex   Thu Nov  5 05:03:52 2026
+%DIF DEL highlighted/_old.tex   Thu Nov  5 05:23:56 2026
+%DIF ADD highlighted/_new.tex   Thu Nov  5 05:23:56 2026
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
@@ -747,11 +747,48 @@ Table 20c is }\texttt{\DIFadd{a3b\_eps\_scan.py}}\DIFadd{.
 \end{tabular}
 \end{table*}
 
+\DIFadd{The T6 comparison uses the archived Rep09 circuits ($k$ = 40) with the
+same model (50-kHz quasi-static detuning, 200 samples). Script
+}\texttt{\DIFadd{a5\_t6\_rep09\_rep10.py}}\DIFadd{.
+}
+
+\begin{table*}[!t]
+\centering
+\caption{\DIFaddFL{Simulation (not hardware): Rep09 circuits including T6, trajectory RMSE versus pulse-area error $\epsilon$.}}
+\label{tab:34}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}@{}}
+\toprule
+{\bfseries \DIFaddFL{Model}} & {\bfseries \DIFaddFL{Condition}} & {\bfseries \DIFaddFL{Energy}} & {\bfseries \DIFaddFL{$M_z$}} & {\bfseries \DIFaddFL{$C_{ij}$}} \\
+\midrule
+\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{Bare }& \DIFaddFL{0.371 }& \DIFaddFL{0.239 }& \DIFaddFL{0.194 }\\
+\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{T4 ($\delta$ = 0) }& \DIFaddFL{0.058 }& \DIFaddFL{0.042 }& \DIFaddFL{0.036 }\\
+\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{T6 }& \DIFaddFL{0.043 }& \DIFaddFL{0.030 }& \DIFaddFL{0.024 }\\
+\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{T8 }& \DIFaddFL{0.035 }& \DIFaddFL{0.022 }& \DIFaddFL{0.017 }\\
+\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{XY4 }& \DIFaddFL{0.058 }& \DIFaddFL{0.042 }& \DIFaddFL{0.036 }\\
+\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{Bare }& \DIFaddFL{0.371 }& \DIFaddFL{0.239 }& \DIFaddFL{0.194 }\\
+\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{T4 ($\delta$ = 0) }& \DIFaddFL{0.097 }& \DIFaddFL{0.194 }& \DIFaddFL{0.149 }\\
+\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{T6 }& \DIFaddFL{0.117 }& \DIFaddFL{0.097 }& \DIFaddFL{0.075 }\\
+\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{T8 }& \DIFaddFL{0.076 }& \DIFaddFL{0.179 }& \DIFaddFL{0.148 }\\
+\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{XY4 }& \DIFaddFL{0.058 }& \DIFaddFL{0.042 }& \DIFaddFL{0.036 }\\
+\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{Bare }& \DIFaddFL{0.371 }& \DIFaddFL{0.239 }& \DIFaddFL{0.194 }\\
+\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{T4 ($\delta$ = 0) }& \DIFaddFL{0.138 }& \DIFaddFL{0.330 }& \DIFaddFL{0.175 }\\
+\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{T6 }& \DIFaddFL{0.197 }& \DIFaddFL{0.166 }& \DIFaddFL{0.131 }\\
+\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{T8 }& \DIFaddFL{0.119 }& \DIFaddFL{0.319 }& \DIFaddFL{0.175 }\\
+\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{XY4 }& \DIFaddFL{0.058 }& \DIFaddFL{0.042 }& \DIFaddFL{0.036 }\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \section{\DIFadd{Two-group separation per execution (revision)}}
 
 \DIFadd{Hardware. Group B: T4($\delta$ = 0) and T8 (compiled windows not
 self-inverting under a common pulse-area error). Group A: XY4 and all
-fractional T4 (self-inverting). ``Group B above A'' means every group-B
+fractional T4 (self-inverting); Bare is in neither group. All eight executions. ``Group B above A'' means every group-B
 RMSE exceeds every group-A RMSE in that execution.
 }
 
@@ -768,24 +805,30 @@ RMSE exceeds every group-A RMSE in that execution.
 \toprule
 {\bfseries \DIFaddFL{Execution}} & {\bfseries \DIFaddFL{Observable}} & {\bfseries \DIFaddFL{Group B range}} & {\bfseries \DIFaddFL{Group A range}} & {\bfseries \DIFaddFL{Separation}} \\
 \midrule
+\DIFaddFL{Run 1 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.299--0.304 }& \DIFaddFL{0.208--0.217 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Run 1 }& \DIFaddFL{Energy }& \DIFaddFL{0.208--0.257 }& \DIFaddFL{0.443--0.540 }& \DIFaddFL{group B below A }\\
+\DIFaddFL{Run 1 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.318--0.325 }& \DIFaddFL{0.150--0.165 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Run 2 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.303--0.304 }& \DIFaddFL{0.219--0.229 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Run 2 }& \DIFaddFL{Energy }& \DIFaddFL{0.283--0.283 }& \DIFaddFL{0.537--0.552 }& \DIFaddFL{group B below A }\\
+\DIFaddFL{Run 2 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.310--0.320 }& \DIFaddFL{0.148--0.179 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Run 3 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.300--0.302 }& \DIFaddFL{0.209--0.225 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Run 3 }& \DIFaddFL{Energy }& \DIFaddFL{0.234--0.265 }& \DIFaddFL{0.461--0.502 }& \DIFaddFL{group B below A }\\
+\DIFaddFL{Run 3 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.307--0.310 }& \DIFaddFL{0.146--0.166 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Run 4 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.293--0.310 }& \DIFaddFL{0.210--0.220 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Run 4 }& \DIFaddFL{Energy }& \DIFaddFL{0.241--0.246 }& \DIFaddFL{0.196--0.264 }& \DIFaddFL{overlap }\\
+\DIFaddFL{Run 4 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.322--0.324 }& \DIFaddFL{0.156--0.182 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Rep05 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.297--0.302 }& \DIFaddFL{0.213--0.231 }& \DIFaddFL{group B above A }\\
 \DIFaddFL{Rep05 }& \DIFaddFL{Energy }& \DIFaddFL{0.144--0.225 }& \DIFaddFL{0.252--0.338 }& \DIFaddFL{group B below A }\\
-\DIFaddFL{Rep05 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.203--0.311 }& \DIFaddFL{0.142--0.178 }& \DIFaddFL{group B above A }\\
-\DIFaddFL{Rep05 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.219--0.302 }& \DIFaddFL{0.213--0.231 }& \DIFaddFL{overlap }\\
-\DIFaddFL{Rep06 }& \DIFaddFL{Energy }& \DIFaddFL{0.153--0.289 }& \DIFaddFL{0.270--0.353 }& \DIFaddFL{overlap }\\
-\DIFaddFL{Rep06 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.214--0.279 }& \DIFaddFL{0.158--0.190 }& \DIFaddFL{group B above A }\\
-\DIFaddFL{Rep06 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.243--0.300 }& \DIFaddFL{0.232--0.244 }& \DIFaddFL{overlap }\\
-\DIFaddFL{Run 1 }& \DIFaddFL{Energy }& \DIFaddFL{0.208--0.419 }& \DIFaddFL{0.443--0.540 }& \DIFaddFL{group B below A }\\
-\DIFaddFL{Run 1 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.208--0.325 }& \DIFaddFL{0.150--0.165 }& \DIFaddFL{group B above A }\\
-\DIFaddFL{Run 1 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.235--0.304 }& \DIFaddFL{0.208--0.217 }& \DIFaddFL{group B above A }\\
-\DIFaddFL{Run 2 }& \DIFaddFL{Energy }& \DIFaddFL{0.283--0.483 }& \DIFaddFL{0.537--0.552 }& \DIFaddFL{group B below A }\\
-\DIFaddFL{Run 2 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.228--0.320 }& \DIFaddFL{0.148--0.179 }& \DIFaddFL{group B above A }\\
-\DIFaddFL{Run 2 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.249--0.304 }& \DIFaddFL{0.219--0.229 }& \DIFaddFL{group B above A }\\
-\DIFaddFL{Run 3 }& \DIFaddFL{Energy }& \DIFaddFL{0.234--0.411 }& \DIFaddFL{0.461--0.502 }& \DIFaddFL{group B below A }\\
-\DIFaddFL{Run 3 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.216--0.310 }& \DIFaddFL{0.146--0.166 }& \DIFaddFL{group B above A }\\
-\DIFaddFL{Run 3 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.235--0.302 }& \DIFaddFL{0.209--0.225 }& \DIFaddFL{group B above A }\\
-\DIFaddFL{Run 4 }& \DIFaddFL{Energy }& \DIFaddFL{0.241--0.343 }& \DIFaddFL{0.196--0.264 }& \DIFaddFL{overlap }\\
-\DIFaddFL{Run 4 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.238--0.324 }& \DIFaddFL{0.156--0.182 }& \DIFaddFL{group B above A }\\
-\DIFaddFL{Run 4 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.229--0.310 }& \DIFaddFL{0.210--0.220 }& \DIFaddFL{group B above A }\DIFaddendFL \\
+\DIFaddFL{Rep05 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.303--0.311 }& \DIFaddFL{0.142--0.178 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Rep06 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.300--0.300 }& \DIFaddFL{0.232--0.244 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Rep06 }& \DIFaddFL{Energy }& \DIFaddFL{0.156--0.289 }& \DIFaddFL{0.270--0.353 }& \DIFaddFL{overlap }\\
+\DIFaddFL{Rep06 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.274--0.279 }& \DIFaddFL{0.158--0.190 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Rep09 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.305--0.317 }& \DIFaddFL{0.233--0.254 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Rep09 }& \DIFaddFL{Energy }& \DIFaddFL{0.262--0.278 }& \DIFaddFL{0.495--0.527 }& \DIFaddFL{group B below A }\\
+\DIFaddFL{Rep09 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.360--0.361 }& \DIFaddFL{0.170--0.191 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Rep10 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.314--0.315 }& \DIFaddFL{0.246--0.264 }& \DIFaddFL{group B above A }\\
+\DIFaddFL{Rep10 }& \DIFaddFL{Energy }& \DIFaddFL{0.200--0.244 }& \DIFaddFL{0.475--0.543 }& \DIFaddFL{group B below A }\\
+\DIFaddFL{Rep10 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.348--0.365 }& \DIFaddFL{0.178--0.201 }& \DIFaddFL{group B above A }\DIFaddendFL \\
 \bottomrule
 \end{tabular}
 \end{table*}
