@@ -24,7 +24,7 @@ Pre-registered predictions (fixed before data):
  P2 twin-injection windows (eta = 0.010, 0.020): Mz RMSE within XY4 +/- 0.03.
  P3 optimization-level-0 T4 and T8: Mz RMSE within XY4 +/- 0.03.
  P4 N = 6: compiled T4 Mz excess over XY4 > 0.05, protected T4 within XY4 +/- 0.03.
-"""
+
 Design "gapfill" (--design gapfill; second-device run, file tag injection_v1_gapfill):
  G1 N=4: compiled T4 and T8 Mz excess over XY4 > 0.05; protected T4, T8, T6 within XY4 +/- 0.03
  G2 N=4: T8 inject_protected (designed T8 phases, pulses (1-0.02)pi) within XY4 +/- 0.03
@@ -50,8 +50,9 @@ J, HX, HZ = 0.2, 1.0, 0.1
 BAND = 0.03
 
 
-def tag(rep, backend, shots):
-    return f"hardware_t2n_rep{rep}_{backend}_{shots}shots_injection_v1"
+def tag(rep, backend, shots, design="full"):
+    suffix = "injection_v1" if design == "full" else f"injection_v1_{design}"
+    return f"hardware_t2n_rep{rep}_{backend}_{shots}shots_{suffix}"
 
 
 def derived(df, n, suf):
@@ -120,6 +121,131 @@ def model_predictions(qpy_path, chain4, eps_q, sigma, samples):
     return pd.DataFrame(rows)
 
 
+# ---------------------------------------------------------------------------
+# design "gapfill"
+# ---------------------------------------------------------------------------
+REP13 = HERE / "hardware_t2n_rep13_ibm_marrakesh_2048shots_protected_twin_v1_reduced_analysis" / "condition_summary.csv"
+
+
+def assignment_matrix(ro):
+    """16x16 A[x, b] = P(measure x | prepared b) from the 15 Z-string expectations per prepared state."""
+    zcols = [c for c in ro.columns if c.startswith("Z_") and c.endswith("_hw")]
+    A = np.zeros((16, 16))
+    for _, r in ro.iterrows():
+        b = int(r["step"])
+        for x in range(16):
+            p = 1.0
+            for c in zcols:
+                qs = [int(ch) for ch in c[2:-3]]
+                p += (-1) ** sum((x >> q) & 1 for q in qs) * r[c]
+            A[x, b] = p / 16
+    return A
+
+
+def readout_diagnostics(A):
+    marg = np.zeros((4, 2, 2))
+    for q in range(4):
+        for b in range(16):
+            for x in range(16):
+                marg[q, (x >> q) & 1, (b >> q) & 1] += A[x, b] / 8
+    prod = np.array([[np.prod([marg[q, (x >> q) & 1, (b >> q) & 1] for q in range(4)]) for b in range(16)]
+                     for x in range(16)])
+    fid = [0.5 * (marg[q, 0, 0] + marg[q, 1, 1]) for q in range(4)]
+    return fid, float(np.abs(A - prod).max())
+
+
+def pair_matrix(A, i, j):
+    """4x4 assignment matrix of pair (i, j), index 2*bit_j + bit_i, spectators averaged uniformly."""
+    M = np.zeros((4, 4))
+    for b in range(16):
+        for x in range(16):
+            M[2 * ((x >> j) & 1) + ((x >> i) & 1), 2 * ((b >> j) & 1) + ((b >> i) & 1)] += A[x, b] / 4
+    return M
+
+
+def corrected_zz(df, A):
+    """Readout-corrected ZZ_ij (hardware columns) via each pair's 4x4 assignment matrix."""
+    out = df.copy()
+    for i, j in itertools.combinations(range(4), 2):
+        Minv = np.linalg.inv(pair_matrix(A, i, j))
+        zi, zj, zz = df[f"Z{i}_hw"].to_numpy(), df[f"Z{j}_hw"].to_numpy(), df[f"ZZ{i}{j}_hw"].to_numpy()
+        new = []
+        for a, b, c in zip(zi, zj, zz):
+            p = np.array([(1 + si * a + sj * b + si * sj * c) / 4
+                          for sj in (1, -1) for si in (1, -1)])        # index 2*bit_j + bit_i
+            q = Minv @ p
+            new.append(sum(q[2 * bj + bi] * (1 - 2 * bi) * (1 - 2 * bj) for bj in (0, 1) for bi in (0, 1)))
+        out[f"ZZ{i}{j}_hw"] = new
+    return out
+
+
+def gapfill(a, t, out):
+    m4 = pd.read_csv(f"{t}_results_main4.csv"); m6 = pd.read_csv(f"{t}_results_main6.csv")
+    s4, s6 = summary(m4, 4), summary(m6, 6)
+    pd.concat([s4, s6]).to_csv(out / "condition_summary.csv")
+    e = eps_fit(pd.read_csv(f"{t}_results_eps.csv")); e.to_csv(out / "eps_fit.csv", index=False)
+    A = assignment_matrix(pd.read_csv(f"{t}_results_readout.csv"))
+    pd.DataFrame(A, index=[f"meas_{x:04b}" for x in range(16)],
+                 columns=[f"prep_{b:04b}" for b in range(16)]).to_csv(out / "readout_assignment.csv")
+    fid, corr = readout_diagnostics(A)
+    s4c = summary(corrected_zz(m4, A), 4)
+    s4c.to_csv(out / "condition_summary_readout_corrected_N4.csv")
+    g = lambda s, k, o="Z_mean": float(s.loc[k, f"{o}_RMSE"])
+    K = lambda n, m, v, eta=0.0: f"N{n}:{m}:{v}:eta={eta:+.4f}"
+    x4, x6 = g(s4, K(4, "xy4", "compiled")), g(s6, K(6, "xy4", "compiled"))
+    T = []
+    def band(v, ref):
+        return "PASS" if abs(v - ref) <= BAND else "FAIL"
+    for m in ("t4", "t8"):
+        ex = g(s4, K(4, m, "compiled")) - x4
+        T.append(dict(test="G1", statement=f"N=4 compiled {m.upper()} Mz excess over XY4 > 0.05",
+                      value=f"{ex:+.3f}", result="PASS" if ex > 0.05 else "FAIL"))
+    for m in ("t4", "t8", "t6"):
+        v = g(s4, K(4, m, "protected"))
+        T.append(dict(test="G1", statement=f"N=4 protected {m.upper()} within XY4 +/- {BAND}",
+                      value=f"{v:.3f} vs {x4:.3f}", result=band(v, x4)))
+    v = g(s4, K(4, "t8", "inject_protected", 0.02))
+    T.append(dict(test="G2", statement=f"N=4 T8 inject_protected (pulses 0.98 pi) within XY4 +/- {BAND}",
+                  value=f"{v:.3f} vs {x4:.3f}", result=band(v, x4)))
+    ex = g(s6, K(6, "t8", "compiled")) - x6
+    T.append(dict(test="G3", statement="N=6 compiled T8 Mz excess over XY4 > 0.05",
+                  value=f"{ex:+.3f}", result="PASS" if ex > 0.05 else "FAIL"))
+    for m in ("t6", "t8"):
+        v = g(s6, K(6, m, "protected"))
+        T.append(dict(test="G3", statement=f"N=6 protected {m.upper()} within XY4 +/- {BAND}",
+                      value=f"{v:.3f} vs {x6:.3f}", result=band(v, x6)))
+    for n, s_, xr in ((4, s4, x4), (6, s6, x6)):
+        T.append(dict(test="G3-info", statement=f"N={n} compiled T6 Mz excess over XY4 (informative; predicted intermediate)",
+                      value=f"{g(s_, K(n, 't6', 'compiled')) - xr:+.3f}", result="reported"))
+    rep13 = pd.read_csv(REP13).set_index("condition") if REP13.exists() else None
+    for m in ("t4", "t8"):
+        d = float(s4.loc[K(4, m, "compiled"), "Cij_mean_pct_vs_bare"])
+        dc = float(s4c.loc[K(4, m, "compiled"), "Cij_mean_pct_vs_bare"])
+        prev = float(rep13.loc[f"{m}:compiled:+0.000", "Cij_mean_pct_vs_bare"]) if rep13 is not None else float("nan")
+        same = (np.sign(d) == np.sign(prev)) if np.isfinite(prev) else None
+        T.append(dict(test="G4", statement=f"N=4 compiled {m.upper()} Cij change vs Bare, compared with Rep13 (informative)",
+                      value=f"{d:+.1f}% (Rep13 {prev:+.1f}%)",
+                      result="n/a (Rep13 file missing)" if same is None else ("reproduced" if same else "not reproduced")))
+        T.append(dict(test="G5", statement=f"N=4 compiled {m.upper()} Cij change vs Bare after readout correction",
+                      value=f"{dc:+.1f}% (uncorrected {d:+.1f}%)",
+                      result="sign unchanged" if np.sign(dc) == np.sign(d) else "sign CHANGED by readout correction"))
+    T.append(dict(test="G5", statement="readout: per-qubit assignment fidelity; max |A - product of marginals|",
+                  value=" ".join(f"{f:.4f}" for f in fid) + f"; {corr:.4f}", result="reported"))
+    tests = pd.DataFrame(T); tests.to_csv(out / "prediction_tests.csv", index=False)
+    (out / "summary.json").write_text(json.dumps({"replicate": a.replicate, "backend": a.backend, "design": "gapfill",
+                                                  "eps_per_qubit": e[e.family == "eps_same"].sort_values("qubit").eps_estimate.tolist(),
+                                                  "readout_fidelity": fid, "readout_max_correlated_deviation": corr,
+                                                  "tests": tests.to_dict("records")}, indent=2))
+    pd.set_option("display.width", 220)
+    cols = ["X_mean_RMSE", "Y_mean_RMSE", "Z_mean_RMSE", "Cij_mean_RMSE", "energy_RMSE", "Z_mean_pct_vs_bare", "Cij_mean_pct_vs_bare"]
+    print("=" * 96); print(f"GAPFILL ANALYSIS rep{a.replicate} ({a.backend})"); print("=" * 96)
+    print(pd.concat([s4, s6])[cols].round(3).to_string())
+    print("\nReadout-corrected N=4 (Cij):"); print(s4c[["Cij_mean_RMSE", "Cij_mean_pct_vs_bare"]].round(3).to_string())
+    print("\nPulse-area error (eps_same = measurement, eps_twin = control):"); print(e.round(5).to_string(index=False))
+    print("\nPre-registered tests:"); print(tests.to_string(index=False))
+    print(f"\nOutputs in {out}/")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--replicate", required=True)
@@ -128,9 +254,12 @@ def main():
     ap.add_argument("--no-model", action="store_true")
     ap.add_argument("--sigma", type=float, default=5e4, help="model quasi-static detuning (Hz)")
     ap.add_argument("--samples", type=int, default=100)
+    ap.add_argument("--design", default="full", choices=["full", "gapfill"])
     a = ap.parse_args()
-    t = tag(a.replicate, a.backend, a.shots)
+    t = tag(a.replicate, a.backend, a.shots, a.design)
     out = Path(f"{t}_analysis"); out.mkdir(exist_ok=True)
+    if a.design == "gapfill":
+        return gapfill(a, t, out)
     man = json.loads(Path(f"{t}_manifest.json").read_text())
     m4 = pd.read_csv(f"{t}_results_main4.csv"); m6 = pd.read_csv(f"{t}_results_main6.csv")
     s4, s6 = summary(m4, 4), summary(m6, 6)
