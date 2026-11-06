@@ -29,7 +29,7 @@ To rebuild the highlighted `.tex` after you edit the clean files, run:
 
 | Script | Reviewer items | Output |
 |---|---|---|
-| `analysis/a1_compiled_window_table.py` | R1.2, R1.3, R2.1, R2.2 | `outputs/compiled_window_table.*` gives the executed gates in each window (Table 2a) |
+| `analysis/a1_compiled_window_table.py` | R1.2, R1.3, R2.1, R2.2 | `outputs/compiled_window_table.*` gives the executed gates in each window (Table 1a) |
 | `analysis/a2_sequence_algebra.py` | R1.1, R1.8 | `outputs/sequence_algebra.*` covers the phase rule, the palindrome and twin properties, self-inversion of designed vs compiled windows, and detuning weights |
 | `analysis/a3_window_error_model_sim.py`, `a3b_eps_scan.py` | R1.7, R1.9, R3.4, R3.5 | Simulation of the archived k=40 circuits (validated against the ideal reference to 7e-14) for Table 20c and Supp. Table 32 |
 | `analysis/a5_t6_rep09_rep10.py` | R3.7, R1.7 | Audit of the compiled T6 window (residual 3πε about a 60° axis), simulation of the Rep09 circuits (Supp. T34), Rep09/Rep10 hardware table |

@@ -1,7 +1,7 @@
 \documentclass{ieeeaccess}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL highlighted/_old.tex   Thu Nov  5 07:45:49 2026
-%DIF ADD highlighted/_new.tex   Thu Nov  5 07:45:49 2026
+%DIF DEL highlighted/_old.tex   Fri Nov  6 16:04:28 2026
+%DIF ADD highlighted/_new.tex   Fri Nov  6 16:04:28 2026
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
@@ -110,7 +110,7 @@
 \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
 \doi{10.1109/ACCESS.2026.0000000}
 
-\title{Twinned Dynamical Decoupling in an Active Trotterized Ising Circuit on an IBM Heron Processor: Observable-Dependent Effects, Rotation-Angle Sensitivity, and the Limits of Higher-Order Sequences --- Supplementary Material}
+\title{Twinned Dynamical Decoupling in an Active Trotterized Ising Circuit on an IBM Heron Processor: \DIFaddbegin \DIFadd{Compilation, }\DIFaddend Observable-Dependent Effects, \DIFdelbegin \DIFdel{Rotation-Angle Sensitivity, }\DIFdelend and the Limits of Higher-Order Sequences --- Supplementary Material}
 
 \author{\uppercase{Uday Pratap Singh}\authorrefmark{1},
 \uppercase{Bersha Kumari}\authorrefmark{2},
@@ -747,42 +747,7 @@ Table 20c is }\texttt{\DIFadd{a3b\_eps\_scan.py}}\DIFadd{.
 \end{tabular}
 \end{table*}
 
-\DIFadd{The T6 comparison uses the archived Rep09 circuits ($k$ = 40) with the
-same model (50-kHz quasi-static detuning, 200 samples). Script
-}\texttt{\DIFadd{a5\_t6\_rep09\_rep10.py}}\DIFadd{.
-}
 
-\begin{table*}[!t]
-\centering
-\caption{\DIFaddFL{Simulation (not hardware): Rep09 circuits including T6, trajectory RMSE versus pulse-area error $\epsilon$.}}
-\label{tab:34}
-\begin{tabular}{@{}
-  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}@{}}
-\toprule
-{\bfseries \DIFaddFL{Model}} & {\bfseries \DIFaddFL{Condition}} & {\bfseries \DIFaddFL{Energy}} & {\bfseries \DIFaddFL{$M_z$}} & {\bfseries \DIFaddFL{$C_{ij}$}} \\
-\midrule
-\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{Bare }& \DIFaddFL{0.371 }& \DIFaddFL{0.239 }& \DIFaddFL{0.194 }\\
-\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{T4 ($\delta$ = 0) }& \DIFaddFL{0.058 }& \DIFaddFL{0.042 }& \DIFaddFL{0.036 }\\
-\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{T6 }& \DIFaddFL{0.043 }& \DIFaddFL{0.030 }& \DIFaddFL{0.024 }\\
-\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{T8 }& \DIFaddFL{0.035 }& \DIFaddFL{0.022 }& \DIFaddFL{0.017 }\\
-\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{XY4 }& \DIFaddFL{0.058 }& \DIFaddFL{0.042 }& \DIFaddFL{0.036 }\\
-\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{Bare }& \DIFaddFL{0.371 }& \DIFaddFL{0.239 }& \DIFaddFL{0.194 }\\
-\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{T4 ($\delta$ = 0) }& \DIFaddFL{0.097 }& \DIFaddFL{0.194 }& \DIFaddFL{0.149 }\\
-\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{T6 }& \DIFaddFL{0.117 }& \DIFaddFL{0.097 }& \DIFaddFL{0.075 }\\
-\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{T8 }& \DIFaddFL{0.076 }& \DIFaddFL{0.179 }& \DIFaddFL{0.148 }\\
-\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{XY4 }& \DIFaddFL{0.058 }& \DIFaddFL{0.042 }& \DIFaddFL{0.036 }\\
-\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{Bare }& \DIFaddFL{0.371 }& \DIFaddFL{0.239 }& \DIFaddFL{0.194 }\\
-\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{T4 ($\delta$ = 0) }& \DIFaddFL{0.138 }& \DIFaddFL{0.330 }& \DIFaddFL{0.175 }\\
-\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{T6 }& \DIFaddFL{0.197 }& \DIFaddFL{0.166 }& \DIFaddFL{0.131 }\\
-\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{T8 }& \DIFaddFL{0.119 }& \DIFaddFL{0.319 }& \DIFaddFL{0.175 }\\
-\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{XY4 }& \DIFaddFL{0.058 }& \DIFaddFL{0.042 }& \DIFaddFL{0.036 }\\
-\bottomrule
-\end{tabular}
-\end{table*}
 
 \section{\DIFadd{Two-group separation per execution (revision)}}
 
@@ -828,7 +793,46 @@ RMSE exceeds every group-A RMSE in that execution.
 \DIFaddFL{Rep09 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.360--0.361 }& \DIFaddFL{0.170--0.191 }& \DIFaddFL{group B above A }\\
 \DIFaddFL{Rep10 }& \DIFaddFL{$C_{ij}$ }& \DIFaddFL{0.314--0.315 }& \DIFaddFL{0.246--0.264 }& \DIFaddFL{group B above A }\\
 \DIFaddFL{Rep10 }& \DIFaddFL{Energy }& \DIFaddFL{0.200--0.244 }& \DIFaddFL{0.475--0.543 }& \DIFaddFL{group B below A }\\
-\DIFaddFL{Rep10 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.348--0.365 }& \DIFaddFL{0.178--0.201 }& \DIFaddFL{group B above A }\DIFaddendFL \\
+\DIFaddFL{Rep10 }& \DIFaddFL{$M_z$ }& \DIFaddFL{0.348--0.365 }& \DIFaddFL{0.178--0.201 }& \DIFaddFL{group B above A }\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{\DIFadd{T6 in the executed-circuit simulation (revision)}}
+
+\DIFadd{Simulation, not hardware. The T6 comparison uses the archived Rep09 circuits ($k$ = 40) with the
+same model (50-kHz quasi-static detuning, 200 samples). Script
+}\texttt{\DIFadd{a5\_t6\_rep09\_rep10.py}}\DIFadd{.
+}
+
+\begin{table*}[!t]
+\centering
+\caption{\DIFaddFL{Simulation (not hardware): Rep09 circuits including T6, trajectory RMSE versus pulse-area error $\epsilon$.}}
+\label{tab:34}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}@{}}
+\toprule
+{\bfseries \DIFaddFL{Model}} & {\bfseries \DIFaddFL{Condition}} & {\bfseries \DIFaddFL{Energy}} & {\bfseries \DIFaddFL{$M_z$}} & {\bfseries \DIFaddFL{$C_{ij}$}} \\
+\midrule
+\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{Bare }& \DIFaddFL{0.371 }& \DIFaddFL{0.239 }& \DIFaddFL{0.194 }\\
+\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{T4 ($\delta$ = 0) }& \DIFaddFL{0.058 }& \DIFaddFL{0.042 }& \DIFaddFL{0.036 }\\
+\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{T6 }& \DIFaddFL{0.043 }& \DIFaddFL{0.030 }& \DIFaddFL{0.024 }\\
+\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{T8 }& \DIFaddFL{0.035 }& \DIFaddFL{0.022 }& \DIFaddFL{0.017 }\\
+\DIFaddFL{$\epsilon$ = 0 }& \DIFaddFL{XY4 }& \DIFaddFL{0.058 }& \DIFaddFL{0.042 }& \DIFaddFL{0.036 }\\
+\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{Bare }& \DIFaddFL{0.371 }& \DIFaddFL{0.239 }& \DIFaddFL{0.194 }\\
+\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{T4 ($\delta$ = 0) }& \DIFaddFL{0.097 }& \DIFaddFL{0.194 }& \DIFaddFL{0.149 }\\
+\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{T6 }& \DIFaddFL{0.117 }& \DIFaddFL{0.097 }& \DIFaddFL{0.075 }\\
+\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{T8 }& \DIFaddFL{0.076 }& \DIFaddFL{0.179 }& \DIFaddFL{0.148 }\\
+\DIFaddFL{$\epsilon$ = 0.0025 }& \DIFaddFL{XY4 }& \DIFaddFL{0.058 }& \DIFaddFL{0.042 }& \DIFaddFL{0.036 }\\
+\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{Bare }& \DIFaddFL{0.371 }& \DIFaddFL{0.239 }& \DIFaddFL{0.194 }\\
+\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{T4 ($\delta$ = 0) }& \DIFaddFL{0.138 }& \DIFaddFL{0.330 }& \DIFaddFL{0.175 }\\
+\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{T6 }& \DIFaddFL{0.197 }& \DIFaddFL{0.166 }& \DIFaddFL{0.131 }\\
+\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{T8 }& \DIFaddFL{0.119 }& \DIFaddFL{0.319 }& \DIFaddFL{0.175 }\\
+\DIFaddFL{$\epsilon$ = 0.005 }& \DIFaddFL{XY4 }& \DIFaddFL{0.058 }& \DIFaddFL{0.042 }& \DIFaddFL{0.036 }\DIFaddendFL \\
 \bottomrule
 \end{tabular}
 \end{table*}

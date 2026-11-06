@@ -89,7 +89,7 @@ restoring the designed twin lowered the magnetization RMSE of T4 from
 0.36--0.38 to 0.19 and of T8 from 0.34--0.36 to 0.19--0.20 (XY4 0.163), and pulse
 trains measured per-qubit pulse-area errors of up to 1.5\% that twin
 trains cancel. Energy effects were execution-dependent (T4: $-$45.0
-$\pm$ 4.7\% in three primary runs, $-$63\% to +2\% later), and the
+$\pm$ 4.7\% in three primary runs, $-$63\% to +64\% later), and the
 energy advantage of T4 vanished when its twin was restored. T6 gave
 intermediate Z-type errors and no energy benefit. Conclusions are
 limited to this circuit, backend and unmitigated protocol.
@@ -649,7 +649,7 @@ a clearly visible Bare error at the simulated depths. They were not
 fitted to the device and are not the calibration values of the chain
 used (Rep05 snapshot: T\textsubscript{1} = 52.6--283.8 $\mu$s). Layer 2
 also simulated the \emph{designed} sequences of Table 1 rather than the
-executed gate lists of Table 2a, and contains no pulse-area error,
+executed gate lists of Table 1a, and contains no pulse-area error,
 readout error or ZZ coupling; Section 5.6 explains why it therefore
 cannot reproduce the hardware residual, and Section 5.15 adds a
 targeted simulation of the executed circuits. Three additional checks were run before any QPU time was
@@ -737,7 +737,7 @@ executions.
 The designed sequences of Table 1 and the executed sequences are not the
 same, because the preset transpiler simplifies exact-$\pi$ rotations
 using identities that are exact for ideal gates, and because RZ is a
-virtual frame change \cite{b28}. Table 2a lists the operations found in
+virtual frame change \cite{b28}. Table 1a lists the operations found in
 the first complete 800-ns window of every condition in the archived QPY
 files of runs 1--4, Rep05, Rep06, Rep09 and Rep10 (script
 \texttt{a1\_compiled\_window\_table.py}); the same list was found on all
@@ -749,10 +749,10 @@ every RX that follows an odd number of RZ($\pi$), and the window reduces
 to $R_X(\pi(1+\epsilon)\sum_j s_j)$ with effective signs $s_j = \pm 1$.
 
 \begin{table*}[!t]
-\addtocounter{table}{-1}\renewcommand{\thetable}{2a}
+\addtocounter{table}{-1}\renewcommand{\thetable}{1a}
 \centering
 \caption{Designed versus executed (compiled) operations in one 800-ns window, read from the archived transpiled circuits (identical on all four qubits; RZ is a virtual frame change). $s_j$: effective signs after moving frame changes to the end. ``Self-inverting'' means the window is the identity for any common pulse-area error $\epsilon$; otherwise the residual is $R_X(4\pi\epsilon)$.}
-\label{tab:2a}
+\label{tab:1a}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.12}}
   >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.17}}
@@ -806,9 +806,9 @@ it was also checked offline for other targets (script
 \texttt{a7\_cross\_backend\_transpile\_audit.py}; fake backends of
 seven Heron devices and one Eagle device with fractional RX and RZZ added
 to their targets, two further chains on ibm\_fez, 6- and 8-qubit
-chains, and optimization levels 0--3). Table 2c summarizes the result.
+chains, and optimization levels 0--3). Table 1b summarizes the result.
 At the optimization level used in this study (level 1) the executed
-window lists were identical to Table 2a on every device, chain and
+window lists were identical to Table 1a on every device, chain and
 register size tested. At level 0 the designed sequences were kept:
 T\textsubscript{4}, T6 and T\textsubscript{8} remained
 self-inverting and XY4 kept its Y pulses (and is then not
@@ -822,9 +822,9 @@ of the resulting error on other devices was not measured.
 
 \begin{table*}[!t]
 \centering
-\addtocounter{table}{-1}\renewcommand{\thetable}{2c}
+\addtocounter{table}{-1}\renewcommand{\thetable}{1b}
 \caption{Transpiler-only audit (no hardware): is the executed window self-inverting under a common pulse-area error? Y = yes, N = no. Fake backends with fractional RX/RZZ added; in every case the window was the identity for ideal pulses and identical on all qubits.}
-\label{tab:2c}
+\label{tab:1b}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.36}}
   >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.09}}
@@ -857,7 +857,7 @@ effect of angle size.
 \subsection{Fairness of the sequence comparison}
 
 All sequences occupy the same 800-ns window, so they necessarily differ
-in pulse count and free-gap length (Table 2b). The comparison is
+in pulse count and free-gap length (Table 1c). The comparison is
 therefore a comparison of complete sequences under a fixed-window
 constraint, the condition a user faces when inserting DD into a fixed
 schedule, and not a comparison in which one factor is varied at a time.
@@ -882,10 +882,10 @@ T\textsubscript{8} against four-pulse sequences) remain confounded by
 gap length and gate exposure and are reported as such.
 
 \begin{table*}[!t]
-\addtocounter{table}{-1}\renewcommand{\thetable}{2b}
+\addtocounter{table}{-1}\renewcommand{\thetable}{1c}
 \centering
 \caption{Window composition and exposure per sequence (800-ns window, 24-ns pulses). Detuning weight: first-order toggling-frame weight of a static Z detuning relative to Bare. Gate-error exposure: number of DD pulses per qubit over 40 windows times the mean calibrated RX error (Rep05 snapshot).}
-\label{tab:2b}
+\label{tab:1c}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.16}}
   >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.09}}
@@ -1353,7 +1353,7 @@ September 2026 did not reproduce the energy plateau: its T4 energy RMSE
 was 0.22 to 0.26 at every $\delta$, including $\delta$ = 0 (0.24), while the Z-type
 errors again fell for nonzero $\delta$ (Section 5.8). Rep05, Rep06, Rep09
 and Rep10, which contain $\delta$ = $\pm$0.001 and $\pm$0.20, did show
-the step (energy RMSE 0.14--0.28 at $\delta$ = 0 against 0.29--0.54 at
+the step (energy RMSE 0.14--0.28 at $\delta$ = 0 against 0.30--0.54 at
 every nonzero $\delta$, including $\pm$0.001; Section 5.13). The energy
 step between $\delta$ = 0 and nonzero $\delta$ is therefore present in
 seven of the eight executions, while its size relative to Bare is not stable
@@ -2217,9 +2217,9 @@ XY4 ($\delta$ = 0) & 0.0908 / 0.0800 & 0.1751 / 0.1862 & 0.1695 / 0.1861 &
 \end{table*}
 
 T6\textquotesingle s energy RMSE (0.601 in Rep09, 0.525 in Rep10) is
-within 0.02--0.09 of Bare (0.613, 0.542) and higher than that of XY4,
+within 0.012--0.017 of Bare (0.613, 0.542) and higher than that of XY4,
 T4($\delta$=0) and T8 in both replicates. By sector, T6 has the highest
-X-sector RMSE of the four DD sequences (0.113 and 0.096, against 0.047--0.091),
+X-sector RMSE of the four DD sequences (0.113 and 0.096, against 0.040--0.091),
 although below Bare (0.129, 0.108). For the Y and Z sectors it lies
 between XY4 and the exact-$\pi$ pair: Z RMSE 0.207 and 0.205, against
 0.170 and 0.186 for XY4, 0.228 and 0.235 for Bare, and 0.35--0.36 for
@@ -2300,7 +2300,7 @@ $C_{ij}$ RMSE of each of the two conditions T\textsubscript{4}($\delta$ =
 0) and T\textsubscript{8} exceed those of every condition of the other
 group (Supplementary Table 33). Against Bare, the $C_{ij}$ change of the
 second group is small ($-$12\% to +5\%) and in Rep05/Rep06 close to zero. The partition coincides
-with the compiled-window property of Table 2a and not with pulse count
+with the compiled-window property of Table 1a and not with pulse count
 (4 or 8 in the first group, 4 in the second) or with the designed axis
 structure (T\textsubscript{8} is axis-diverse by design).
 
@@ -2387,7 +2387,7 @@ errors of T\textsubscript{4}($\delta$ = 0) and T\textsubscript{8} appear
 directly as larger $M_z$ and $C_{ij}$ RMSE. (d) The two exact-$\pi$
 conditions also have about twice the Y-sector error of every other
 condition (0.27--0.30 against 0.15--0.19, an absolute excess of 0.11 to
-0.14 over XY4), whereas the excess of their mean-$\langle X\rangle$ RMSE
+0.15 over XY4), whereas the excess of their mean-$\langle X\rangle$ RMSE
 over XY4 is only 0.01 to 0.03 (Rep05/Rep06, condition-sector summaries).
 An error that mainly degrades Y and Z and leaves X nearly unchanged is
 the signature expected from the coherent X rotation identified in
@@ -2395,8 +2395,8 @@ Section 4.6. Because the transverse
 field carries the largest coefficient ($h_x$ = 1, four terms), the
 energy is mostly an X-sector quantity and is the observable least
 sensitive to such a rotation, which is why the energy and the Z-type
-observables can move in opposite directions. In Rep09 and Rep10 the same decomposition (Supplementary output
-\texttt{energy\_sector\_decomposition.csv}) shows that the energy
+observables can move in opposite directions. In Rep09 and Rep10 the same decomposition (repository file
+\texttt{energy\_sector\_decomposition.csv} in \texttt{revision/outputs}) shows that the energy
 benefit of T\textsubscript{4}($\delta$ = 0) and T\textsubscript{8} there
 comes from both sources: a genuinely smaller X-sector error (RMS
 $\Delta E_X$ 0.28/0.22 and 0.19/0.16, against 0.36/0.32 for XY4 and
@@ -2456,7 +2456,7 @@ Five results follow (Table 20c and Supplementary Table 32). (i) A
 pulse-area error alone affects only T\textsubscript{4} at $\delta$ = 0
 and T\textsubscript{8}, and affects them identically, while Bare, XY4
 and every fractional T\textsubscript{4}, including $\delta$ =
-$\pm$0.001, are exactly unaffected, as Table 2a predicts. This
+$\pm$0.001, are exactly unaffected, as Table 1a predicts. This
 reproduces the three hardware observations that the other tested models
 do not: the near-equality of the T\textsubscript{4}($\delta$ = 0) and
 T\textsubscript{8} Z-type errors, the step at $\delta$ = $\pm$0.001,
@@ -2485,7 +2485,7 @@ the hypothesis. Simulating the archived Rep09 circuits with the same
 $\epsilon$ = 0.0025 places T6 between XY4 and the exact-$\pi$ pair, as
 on hardware, but with an $M_z$ excess over XY4 of 36\% of that of
 T\textsubscript{4}($\delta$ = 0) (43\% at $\epsilon$ = 0.005), whereas
-the hardware ratio is 19\% (Rep09) and 11\% (Rep10) (Supplementary Table 34). The ordering is
+the hardware ratio is 20\% (Rep09) and 10\% (Rep10) (Supplementary Table 34). The ordering is
 predicted; the size of the T6 excess is overestimated by a factor of two
 to three. The simulation therefore
 shows that a sub-calibration pulse-area error acting on the compiled
@@ -2494,7 +2494,7 @@ exact-$\pi$ windows and the order of the three groups; it does
 not show that it is the cause, and it leaves the energy behaviour
 unexplained.
 
-\subsection{Protected-twin hardware test of the compilation hypothesis (Rep11)}
+\subsection{Protected-twin hardware test of the compilation hypothesis (Rep11, Rep12)}
 
 Sections 4.6 and 5.15 made a falsifiable prediction: if the designed
 signs and phases of T\textsubscript{4}($\delta$ = 0), T\textsubscript{8}
@@ -2797,12 +2797,12 @@ the conditions tested here (four qubits, ibm\_fez, fractional gates, no
 mitigation, fixed 800-ns windows). (1) Audit the executed sequence. The
 designed robustness of T\textsubscript{2n} can be removed silently by
 exact-$\pi$ simplification. Reading the transpiled circuit and computing
-the window operator under a common pulse-area error, as in Table 2a, is
+the window operator under a common pulse-area error, as in Table 1a, is
 cheap and should precede any hardware comparison of DD sequences.
 Where the twin structure must survive, it can be protected by
 replacing the window operations after transpilation, as in Section 5.16
 (tested on hardware), by transpiling at optimization level 0, which kept
-every designed sequence in the transpiler audit (Table 2c; not tested on
+every designed sequence in the transpiler audit (Table 1b; not tested on
 hardware, and it disables the other optimizations of the circuit), or by
 programmed angles that the level-1 transpiler does not simplify (our
 $\delta$ = $\pm$0.001 conditions, which levels 2 and 3 do simplify). (2) Choose the sequence for the
@@ -2815,7 +2815,7 @@ alone. A lower energy RMSE can arise from cancellation between
 Hamiltonian sectors (Section 5.14); measuring the Pauli terms
 separately, as in Rep05/Rep06, costs no extra circuits with an
 Estimator. (4) Include a same-run idle control. The Bare baseline varied
-by a factor of three between executions, so a sequence ranking is only
+by a factor of four between executions, so a sequence ranking is only
 meaningful within one execution.
 
 On the practical advantage of T\textsubscript{2n} over XY4: in these
@@ -2904,8 +2904,8 @@ the additional validation each open point would need.
 \midrule
 T4($\delta$ = 0) and T8 raise $M_z$ and $C_{ij}$ RMSE above Bare & Measured, 8/8 executions & Other backends, chains, sizes \\
 XY4 and fractional T4 lower $M_z$ RMSE below Bare & Measured, 40/40 cases & As above \\
-Step between $\delta$ = 0 and $\delta$ = $\pm$0.001 in Z-type errors & Measured, 4/4 executions & More executions \\
-T4/T8 lower energy RMSE than Bare & Measured in 7/8 and 6/8 executions; size not stable & Repeated executions on several days \\
+Step between $\delta$ = 0 and $\delta$ = $\pm$0.001 in Z-type errors & Measured, 6/6 executions & More executions \\
+T4/T8 lower energy RMSE than Bare & Measured in 7/10 and 6/10 executions (7/8 and 6/8 in the eight-condition batch); size not stable & Repeated executions on several days \\
 T6 Z-type errors intermediate, ordered by compiled residual & Measured order (2/2); size smaller than simulated & Protected-twin and finer $n$ comparison \\
 Execution dependence of the energy is carried by the X sector & Measured in 4 term-resolved executions & Interleaved Ramsey/echo; basis-change calibration \\
 Executed T4($\delta$ = 0) and T8 windows are not self-inverting under pulse-area error; XY4 and fractional T4 are & Supported (exact algebra of the archived gate lists) & --- \\
@@ -2914,7 +2914,7 @@ Coherent pulse-area errors exist and the twin cancels them & Measured (Rep11, Re
 Lower energy RMSE of compiled T4(0)/T8 comes from the same coherent error & Measured (Rep11, Rep12) & Other days \\
 Low energy RMSE of T4($\delta$ = 0) arises partly from sector cancellation & Measured in Rep05/Rep06; unknown for runs 1--3 & Term-resolved repeat of runs 1--3 protocol \\
 Execution-dependent energy from a phase (detuning, frame or ZZ) offset & Hypothesis & Interleaved Ramsey/echo on the chain in the same job \\
-The compiler rewrite is not specific to ibm\_fez, the chain or the register size & Supported (transpiler audit, Table 2c: 8 device targets, 3 chains, $N$ = 4, 6, 8) & Hardware test on another device \\
+The compiler rewrite is not specific to ibm\_fez, the chain or the register size & Supported (transpiler audit, Table 1b: 8 device targets, 3 chains, $N$ = 4, 6, 8) & Hardware test on another device \\
 Correlated readout error contributes to the partition & Excluded as a cause (Rep11, Rep12: $\le$1.1\% deviation from independent readout) \cite{b33} & --- \\
 Time-dependent crosstalk contributes & Hypothesis, not excluded & Repeated interleaved batches \\
 \bottomrule
@@ -2946,7 +2946,7 @@ The benchmark has four qubits on one connected chain of one Heron
 backend, so it is a circuit-level validation and not a scaling study;
 no measured effect size is claimed to transfer to other chains, other
 backends, larger registers, other window lengths, or mitigated
-execution. The transpiler audit of Table 2c shows that the compiled
+execution. The transpiler audit of Table 1b shows that the compiled
 windows, and hence the mechanism, are the same on other Heron and Eagle
 targets, chains and register sizes, but the size of the pulse-area errors
 and of their effect on other devices was not measured. The eight executions of the eight-condition batch were taken
@@ -3092,7 +3092,7 @@ synthetic-noise simulations; \emph{revision analyses} (folder
 \texttt{a2\_sequence\_algebra.py}, \texttt{a3\_window\_error\_model\_sim.py},
 \texttt{a3b\_eps\_scan.py}, \texttt{a4\_cross\_execution\_stats.py},
 \texttt{a5\_t6\_rep09\_rep10.py}, \texttt{a6\_rep11\_measured\_eps\_sim.py} and
-\texttt{a7\_cross\_backend\_transpile\_audit.py} that produce Tables 2a--2c, 20a--20c and 31--34 from the archived files
+\texttt{a7\_cross\_backend\_transpile\_audit.py} that produce Tables 1a--1c, 20a--20c and 31--34 from the archived files
 without hardware access, with their outputs. The software environment
 is Python 3.12.3, Qiskit 2.5.0, qiskit-ibm-runtime 0.49.0, mthree 3.0.0
 and qiskit-aer-gpu 0.17.2 for the original work, and Qiskit 2.5.0,

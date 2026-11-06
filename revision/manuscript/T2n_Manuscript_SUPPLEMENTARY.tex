@@ -686,41 +686,7 @@ $\epsilon$=0.02 + detuning 50kHz + ZZ 50kHz & XY4 & 0.391 & 0.287 & 0.256 \\
 \end{tabular}
 \end{table*}
 
-The T6 comparison uses the archived Rep09 circuits ($k$ = 40) with the
-same model (50-kHz quasi-static detuning, 200 samples). Script
-\texttt{a5\_t6\_rep09\_rep10.py}.
 
-\begin{table*}[!t]
-\centering
-\caption{Simulation (not hardware): Rep09 circuits including T6, trajectory RMSE versus pulse-area error $\epsilon$.}
-\label{tab:34}
-\begin{tabular}{@{}
-  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
-  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}@{}}
-\toprule
-{\bfseries Model} & {\bfseries Condition} & {\bfseries Energy} & {\bfseries $M_z$} & {\bfseries $C_{ij}$} \\
-\midrule
-$\epsilon$ = 0 & Bare & 0.371 & 0.239 & 0.194 \\
-$\epsilon$ = 0 & T4 ($\delta$ = 0) & 0.058 & 0.042 & 0.036 \\
-$\epsilon$ = 0 & T6 & 0.043 & 0.030 & 0.024 \\
-$\epsilon$ = 0 & T8 & 0.035 & 0.022 & 0.017 \\
-$\epsilon$ = 0 & XY4 & 0.058 & 0.042 & 0.036 \\
-$\epsilon$ = 0.0025 & Bare & 0.371 & 0.239 & 0.194 \\
-$\epsilon$ = 0.0025 & T4 ($\delta$ = 0) & 0.097 & 0.194 & 0.149 \\
-$\epsilon$ = 0.0025 & T6 & 0.117 & 0.097 & 0.075 \\
-$\epsilon$ = 0.0025 & T8 & 0.076 & 0.179 & 0.148 \\
-$\epsilon$ = 0.0025 & XY4 & 0.058 & 0.042 & 0.036 \\
-$\epsilon$ = 0.005 & Bare & 0.371 & 0.239 & 0.194 \\
-$\epsilon$ = 0.005 & T4 ($\delta$ = 0) & 0.138 & 0.330 & 0.175 \\
-$\epsilon$ = 0.005 & T6 & 0.197 & 0.166 & 0.131 \\
-$\epsilon$ = 0.005 & T8 & 0.119 & 0.319 & 0.175 \\
-$\epsilon$ = 0.005 & XY4 & 0.058 & 0.042 & 0.036 \\
-\bottomrule
-\end{tabular}
-\end{table*}
 
 \section{Two-group separation per execution (revision)}
 
@@ -766,6 +732,44 @@ Rep09 & $M_z$ & 0.360--0.361 & 0.170--0.191 & group B above A \\
 Rep10 & $C_{ij}$ & 0.314--0.315 & 0.246--0.264 & group B above A \\
 Rep10 & Energy & 0.200--0.244 & 0.475--0.543 & group B below A \\
 Rep10 & $M_z$ & 0.348--0.365 & 0.178--0.201 & group B above A \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{T6 in the executed-circuit simulation (revision)}
+
+Simulation, not hardware. The T6 comparison uses the archived Rep09 circuits ($k$ = 40) with the
+same model (50-kHz quasi-static detuning, 200 samples). Script
+\texttt{a5\_t6\_rep09\_rep10.py}.
+
+\begin{table*}[!t]
+\centering
+\caption{Simulation (not hardware): Rep09 circuits including T6, trajectory RMSE versus pulse-area error $\epsilon$.}
+\label{tab:34}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.20}}@{}}
+\toprule
+{\bfseries Model} & {\bfseries Condition} & {\bfseries Energy} & {\bfseries $M_z$} & {\bfseries $C_{ij}$} \\
+\midrule
+$\epsilon$ = 0 & Bare & 0.371 & 0.239 & 0.194 \\
+$\epsilon$ = 0 & T4 ($\delta$ = 0) & 0.058 & 0.042 & 0.036 \\
+$\epsilon$ = 0 & T6 & 0.043 & 0.030 & 0.024 \\
+$\epsilon$ = 0 & T8 & 0.035 & 0.022 & 0.017 \\
+$\epsilon$ = 0 & XY4 & 0.058 & 0.042 & 0.036 \\
+$\epsilon$ = 0.0025 & Bare & 0.371 & 0.239 & 0.194 \\
+$\epsilon$ = 0.0025 & T4 ($\delta$ = 0) & 0.097 & 0.194 & 0.149 \\
+$\epsilon$ = 0.0025 & T6 & 0.117 & 0.097 & 0.075 \\
+$\epsilon$ = 0.0025 & T8 & 0.076 & 0.179 & 0.148 \\
+$\epsilon$ = 0.0025 & XY4 & 0.058 & 0.042 & 0.036 \\
+$\epsilon$ = 0.005 & Bare & 0.371 & 0.239 & 0.194 \\
+$\epsilon$ = 0.005 & T4 ($\delta$ = 0) & 0.138 & 0.330 & 0.175 \\
+$\epsilon$ = 0.005 & T6 & 0.197 & 0.166 & 0.131 \\
+$\epsilon$ = 0.005 & T8 & 0.119 & 0.319 & 0.175 \\
+$\epsilon$ = 0.005 & XY4 & 0.058 & 0.042 & 0.036 \\
 \bottomrule
 \end{tabular}
 \end{table*}
