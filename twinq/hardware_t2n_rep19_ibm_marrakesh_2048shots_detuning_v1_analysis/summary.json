@@ -1,0 +1,35 @@
+{
+  "replicate": "19",
+  "tests": [
+    {
+      "test": "P1",
+      "statement": "Bare X-sector bias monotonic in D_prog; slope within 2x of model",
+      "value": "monotonic=True, slope=+0.0369/kHz, model=+0.0404/kHz, ratio=0.91",
+      "result": "PASS"
+    },
+    {
+      "test": "P2",
+      "statement": "|XY4 slope| < |Bare slope| / 2",
+      "value": "XY4 +0.0055/kHz vs Bare +0.0369/kHz (ratio 0.15)",
+      "result": "PASS"
+    },
+    {
+      "test": "P3",
+      "statement": "Bare zero crossing within +/-5 kHz of -(mean Ramsey detuning)",
+      "value": "crossing -0.21 kHz, -(mean D_int) -0.55 kHz, model crossing -0.09 kHz",
+      "result": "PASS"
+    },
+    {
+      "test": "P4",
+      "statement": "echo control |phase| < 0.3 rad on every qubit",
+      "value": "max |echo phase| = 0.061 rad",
+      "result": "PASS"
+    }
+  ],
+  "intrinsic_detuning_khz": [
+    -2.5570853669746163,
+    16.98552384759966,
+    -1.0727655180891453,
+    -11.16240794658462
+  ]
+}

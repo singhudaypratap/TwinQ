@@ -1,0 +1,109 @@
+{
+  "experiment": "T2n detuning test of the execution dependence of the energy",
+  "protocol_version": "detuning_v1",
+  "backend": "ibm_fez",
+  "fake_backend": false,
+  "chain": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "conditions": [
+    {
+      "method": "bare",
+      "variant": "compiled",
+      "d_khz": -10.0
+    },
+    {
+      "method": "bare",
+      "variant": "compiled",
+      "d_khz": -5.0
+    },
+    {
+      "method": "bare",
+      "variant": "compiled",
+      "d_khz": 0.0
+    },
+    {
+      "method": "bare",
+      "variant": "compiled",
+      "d_khz": 5.0
+    },
+    {
+      "method": "bare",
+      "variant": "compiled",
+      "d_khz": 10.0
+    },
+    {
+      "method": "xy4",
+      "variant": "compiled",
+      "d_khz": -10.0
+    },
+    {
+      "method": "xy4",
+      "variant": "compiled",
+      "d_khz": 0.0
+    },
+    {
+      "method": "xy4",
+      "variant": "compiled",
+      "d_khz": 10.0
+    }
+  ],
+  "steps": [
+    8,
+    16,
+    24,
+    32,
+    40
+  ],
+  "ramsey_tau_us": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+  ],
+  "echo_tau_us": [
+    8,
+    16
+  ],
+  "n_main": 40,
+  "n_ramsey": 11,
+  "n_total": 51,
+  "interleave_seed": 20261129,
+  "estimated_qpu_s": 81,
+  "ramsey_settings": {
+    "max_us": 16,
+    "step_us": 2,
+    "echo_taus_us": [
+      8,
+      16
+    ]
+  },
+  "sign_convention": "programmed and intrinsic detuning D: U(t) = exp(-i*pi*D*t*Z) = RZ(2*pi*D*t); Ramsey phase atan2(<Y>,<X>) of |+> = +2*pi*D*tau",
+  "runtime": {
+    "shots": 2048,
+    "resilience_level": 0,
+    "runtime_dd": false,
+    "twirling_gates": false,
+    "twirling_measurement": false
+  },
+  "validation": {
+    "windows_checked": 960,
+    "max_window_error_ns": 1.1368683772161603e-13,
+    "window_audit_rows": 40
+  },
+  "provenance": {
+    "prepared_utc": "2026-11-06T18:55:57.629674+00:00",
+    "script_sha256": "6f6e3461eba24b7a19e6528b34883ab9701d1ba6d0e353b6fc637440db621f6a",
+    "driver_sha256": "0e2355a59713479b64bd34c158f4dfffce339137b8737b571b85bb54aae82e43",
+    "qpy_sha256": "681a4e97ad8837fe46b808cbcc85ee630a0b6eeac6a4df7ad9683e12c9de9820"
+  },
+  "qpu_submission": false
+}

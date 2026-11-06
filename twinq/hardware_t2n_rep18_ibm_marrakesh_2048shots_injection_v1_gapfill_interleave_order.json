@@ -1,0 +1,627 @@
+[
+  {
+    "step": 8,
+    "conditions": [
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t6",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "xy4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "bare",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t6",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "xy4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t6",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t8",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t4",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "inject_protected",
+        "eta": 0.02,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t6",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "bare",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t8",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      }
+    ]
+  },
+  {
+    "step": 16,
+    "conditions": [
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t4",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t6",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "xy4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t6",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t6",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "inject_protected",
+        "eta": 0.02,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t8",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "xy4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "bare",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "bare",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t6",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t8",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      }
+    ]
+  },
+  {
+    "step": 24,
+    "conditions": [
+      {
+        "part": "B",
+        "n": 6,
+        "method": "bare",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "xy4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "bare",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t6",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t8",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t6",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "inject_protected",
+        "eta": 0.02,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t6",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t8",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "xy4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t6",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t4",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      }
+    ]
+  },
+  {
+    "step": 32,
+    "conditions": [
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "bare",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t4",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t8",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "inject_protected",
+        "eta": 0.02,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t8",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "xy4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t6",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t6",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t6",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t6",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "bare",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "xy4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      }
+    ]
+  },
+  {
+    "step": 40,
+    "conditions": [
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "inject_protected",
+        "eta": 0.02,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t6",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t8",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t6",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t8",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "xy4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t6",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t8",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "t4",
+        "variant": "protected",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "xy4",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "t6",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "B",
+        "n": 6,
+        "method": "bare",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      },
+      {
+        "part": "A",
+        "n": 4,
+        "method": "bare",
+        "variant": "compiled",
+        "eta": 0.0,
+        "opt": 1
+      }
+    ]
+  }
+]

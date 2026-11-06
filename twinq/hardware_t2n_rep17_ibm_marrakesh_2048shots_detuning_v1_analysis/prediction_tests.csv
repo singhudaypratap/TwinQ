@@ -1,0 +1,5 @@
+test,statement,value,result
+P1,Bare X-sector bias monotonic in D_prog; slope within 2x of model,"monotonic=True, slope=+0.0354/kHz, model=+0.0396/kHz, ratio=0.89",PASS
+P2,|XY4 slope| < |Bare slope| / 2,XY4 +0.0055/kHz vs Bare +0.0354/kHz (ratio 0.16),PASS
+P3,Bare zero crossing within +/-5 kHz of -(mean Ramsey detuning),"crossing +1.06 kHz, -(mean D_int) -0.86 kHz, model crossing -0.66 kHz",PASS
+P4,echo control |phase| < 0.3 rad on every qubit,max |echo phase| = 0.052 rad,PASS

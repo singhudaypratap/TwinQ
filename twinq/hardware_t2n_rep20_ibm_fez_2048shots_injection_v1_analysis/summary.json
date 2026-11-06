@@ -1,0 +1,79 @@
+{
+  "replicate": "20",
+  "backend": "ibm_fez",
+  "eps_per_qubit": [
+    -0.017061795282275815,
+    0.006463008022728158,
+    -0.007293469337278982,
+    -0.00252217829201973
+  ],
+  "eps_eff": -0.0051036087222115925,
+  "tests": [
+    {
+      "test": "P1a",
+      "statement": "every same-sign injected window: Mz excess over XY4 > 0.05",
+      "value": "+0.281 +0.360 +0.338",
+      "result": "PASS"
+    },
+    {
+      "test": "P1b",
+      "statement": "same-sign minus twin at eta=0.01 > 0.05 (Mz RMSE)",
+      "value": "+0.345",
+      "result": "PASS"
+    },
+    {
+      "test": "P1b",
+      "statement": "same-sign minus twin at eta=0.02 > 0.05 (Mz RMSE)",
+      "value": "+0.319",
+      "result": "PASS"
+    },
+    {
+      "test": "P1c",
+      "statement": "model ranks the 4 same-sign conditions like hardware (Spearman >= 0.8)",
+      "value": "0.80; max |hw-model| = 0.210",
+      "result": "FAIL"
+    },
+    {
+      "test": "P1-mono",
+      "statement": "(informative) monotonic in mean-field dose |4pi(eta-eps_eff)|",
+      "value": "0.031 0.281 0.360 0.338",
+      "result": "no (expected; see docstring)"
+    },
+    {
+      "test": "P2",
+      "statement": "twin injection eta=0.01 within XY4 +/- 0.03",
+      "value": "0.154 vs 0.139",
+      "result": "PASS"
+    },
+    {
+      "test": "P2",
+      "statement": "twin injection eta=0.02 within XY4 +/- 0.03",
+      "value": "0.158 vs 0.139",
+      "result": "PASS"
+    },
+    {
+      "test": "P3",
+      "statement": "T4 at optimization level 0 within XY4 +/- 0.03",
+      "value": "0.154 vs 0.139",
+      "result": "PASS"
+    },
+    {
+      "test": "P3",
+      "statement": "T8 at optimization level 0 within XY4 +/- 0.03",
+      "value": "0.151 vs 0.139",
+      "result": "PASS"
+    },
+    {
+      "test": "P4a",
+      "statement": "N=6 compiled T4 Mz excess over XY4 > 0.05",
+      "value": "+0.010",
+      "result": "FAIL"
+    },
+    {
+      "test": "P4b",
+      "statement": "N=6 protected T4 within XY4 +/- 0.03",
+      "value": "0.129 vs 0.137",
+      "result": "PASS"
+    }
+  ]
+}

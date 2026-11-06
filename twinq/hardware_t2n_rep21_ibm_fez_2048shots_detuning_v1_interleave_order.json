@@ -1,0 +1,227 @@
+[
+  {
+    "step": 8,
+    "conditions": [
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 10.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": 0.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": 10.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": -5.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 0.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": -10.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 5.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": -10.0
+      }
+    ]
+  },
+  {
+    "step": 16,
+    "conditions": [
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 0.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": 10.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 5.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": -10.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": 0.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": -5.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": -10.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 10.0
+      }
+    ]
+  },
+  {
+    "step": 24,
+    "conditions": [
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 10.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": -10.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": 10.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": 0.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 5.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": -5.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": -10.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 0.0
+      }
+    ]
+  },
+  {
+    "step": 32,
+    "conditions": [
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 0.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": -5.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 5.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": 10.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": -10.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": 0.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 10.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": -10.0
+      }
+    ]
+  },
+  {
+    "step": 40,
+    "conditions": [
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 0.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": 0.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 10.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": 10.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "d_khz": -10.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": 5.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": -5.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "d_khz": -10.0
+      }
+    ]
+  }
+]

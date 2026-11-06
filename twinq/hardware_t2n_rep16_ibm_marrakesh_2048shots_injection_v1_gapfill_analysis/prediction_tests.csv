@@ -1,0 +1,17 @@
+test,statement,value,result
+G1,N=4 compiled T4 Mz excess over XY4 > 0.05,+0.117,PASS
+G1,N=4 compiled T8 Mz excess over XY4 > 0.05,+0.121,PASS
+G1,N=4 protected T4 within XY4 +/- 0.03,0.111 vs 0.088,PASS
+G1,N=4 protected T8 within XY4 +/- 0.03,0.078 vs 0.088,PASS
+G1,N=4 protected T6 within XY4 +/- 0.03,0.072 vs 0.088,PASS
+G2,N=4 T8 inject_protected (pulses 0.98 pi) within XY4 +/- 0.03,0.089 vs 0.088,PASS
+G3,N=6 compiled T8 Mz excess over XY4 > 0.05,+0.056,PASS
+G3,N=6 protected T6 within XY4 +/- 0.03,0.110 vs 0.108,PASS
+G3,N=6 protected T8 within XY4 +/- 0.03,0.140 vs 0.108,FAIL
+G3-info,N=4 compiled T6 Mz excess over XY4 (informative; predicted intermediate),-0.012,reported
+G3-info,N=6 compiled T6 Mz excess over XY4 (informative; predicted intermediate),+0.004,reported
+G4,"N=4 compiled T4 Cij change vs Bare, compared with Rep13 (informative)",-40.3% (Rep13 -21.1%),reproduced
+G5,N=4 compiled T4 Cij change vs Bare after readout correction,-42.0% (uncorrected -40.3%),sign unchanged
+G4,"N=4 compiled T8 Cij change vs Bare, compared with Rep13 (informative)",-3.8% (Rep13 -19.6%),reproduced
+G5,N=4 compiled T8 Cij change vs Bare after readout correction,-3.2% (uncorrected -3.8%),sign unchanged
+G5,readout: per-qubit assignment fidelity; max |A - product of marginals|,0.9890 0.9859 0.9937 0.9957; 0.0131,reported

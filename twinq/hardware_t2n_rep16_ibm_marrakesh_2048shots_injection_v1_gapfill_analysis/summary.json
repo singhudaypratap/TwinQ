@@ -1,0 +1,116 @@
+{
+  "replicate": "16",
+  "backend": "ibm_marrakesh",
+  "design": "gapfill",
+  "eps_per_qubit": [
+    0.0009396289405632112,
+    0.011868278048939892,
+    0.005080727935390146,
+    0.005398119355832675
+  ],
+  "readout_fidelity": [
+    0.989044189453125,
+    0.98590087890625,
+    0.99371337890625,
+    0.9957275390625
+  ],
+  "readout_max_correlated_deviation": 0.013076138670612636,
+  "tests": [
+    {
+      "test": "G1",
+      "statement": "N=4 compiled T4 Mz excess over XY4 > 0.05",
+      "value": "+0.117",
+      "result": "PASS"
+    },
+    {
+      "test": "G1",
+      "statement": "N=4 compiled T8 Mz excess over XY4 > 0.05",
+      "value": "+0.121",
+      "result": "PASS"
+    },
+    {
+      "test": "G1",
+      "statement": "N=4 protected T4 within XY4 +/- 0.03",
+      "value": "0.111 vs 0.088",
+      "result": "PASS"
+    },
+    {
+      "test": "G1",
+      "statement": "N=4 protected T8 within XY4 +/- 0.03",
+      "value": "0.078 vs 0.088",
+      "result": "PASS"
+    },
+    {
+      "test": "G1",
+      "statement": "N=4 protected T6 within XY4 +/- 0.03",
+      "value": "0.072 vs 0.088",
+      "result": "PASS"
+    },
+    {
+      "test": "G2",
+      "statement": "N=4 T8 inject_protected (pulses 0.98 pi) within XY4 +/- 0.03",
+      "value": "0.089 vs 0.088",
+      "result": "PASS"
+    },
+    {
+      "test": "G3",
+      "statement": "N=6 compiled T8 Mz excess over XY4 > 0.05",
+      "value": "+0.056",
+      "result": "PASS"
+    },
+    {
+      "test": "G3",
+      "statement": "N=6 protected T6 within XY4 +/- 0.03",
+      "value": "0.110 vs 0.108",
+      "result": "PASS"
+    },
+    {
+      "test": "G3",
+      "statement": "N=6 protected T8 within XY4 +/- 0.03",
+      "value": "0.140 vs 0.108",
+      "result": "FAIL"
+    },
+    {
+      "test": "G3-info",
+      "statement": "N=4 compiled T6 Mz excess over XY4 (informative; predicted intermediate)",
+      "value": "-0.012",
+      "result": "reported"
+    },
+    {
+      "test": "G3-info",
+      "statement": "N=6 compiled T6 Mz excess over XY4 (informative; predicted intermediate)",
+      "value": "+0.004",
+      "result": "reported"
+    },
+    {
+      "test": "G4",
+      "statement": "N=4 compiled T4 Cij change vs Bare, compared with Rep13 (informative)",
+      "value": "-40.3% (Rep13 -21.1%)",
+      "result": "reproduced"
+    },
+    {
+      "test": "G5",
+      "statement": "N=4 compiled T4 Cij change vs Bare after readout correction",
+      "value": "-42.0% (uncorrected -40.3%)",
+      "result": "sign unchanged"
+    },
+    {
+      "test": "G4",
+      "statement": "N=4 compiled T8 Cij change vs Bare, compared with Rep13 (informative)",
+      "value": "-3.8% (Rep13 -19.6%)",
+      "result": "reproduced"
+    },
+    {
+      "test": "G5",
+      "statement": "N=4 compiled T8 Cij change vs Bare after readout correction",
+      "value": "-3.2% (uncorrected -3.8%)",
+      "result": "sign unchanged"
+    },
+    {
+      "test": "G5",
+      "statement": "readout: per-qubit assignment fidelity; max |A - product of marginals|",
+      "value": "0.9890 0.9859 0.9937 0.9957; 0.0131",
+      "result": "reported"
+    }
+  ]
+}

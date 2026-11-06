@@ -1,0 +1,12 @@
+test,statement,value,result
+P1a,every same-sign injected window: Mz excess over XY4 > 0.05,+0.281 +0.360 +0.338,PASS
+P1b,same-sign minus twin at eta=0.01 > 0.05 (Mz RMSE),+0.345,PASS
+P1b,same-sign minus twin at eta=0.02 > 0.05 (Mz RMSE),+0.319,PASS
+P1c,model ranks the 4 same-sign conditions like hardware (Spearman >= 0.8),0.80; max |hw-model| = 0.210,FAIL
+P1-mono,(informative) monotonic in mean-field dose |4pi(eta-eps_eff)|,0.031 0.281 0.360 0.338,no (expected; see docstring)
+P2,twin injection eta=0.01 within XY4 +/- 0.03,0.154 vs 0.139,PASS
+P2,twin injection eta=0.02 within XY4 +/- 0.03,0.158 vs 0.139,PASS
+P3,T4 at optimization level 0 within XY4 +/- 0.03,0.154 vs 0.139,PASS
+P3,T8 at optimization level 0 within XY4 +/- 0.03,0.151 vs 0.139,PASS
+P4a,N=6 compiled T4 Mz excess over XY4 > 0.05,+0.010,FAIL
+P4b,N=6 protected T4 within XY4 +/- 0.03,0.129 vs 0.137,PASS
