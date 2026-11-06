@@ -1,0 +1,79 @@
+{
+  "replicate": "14",
+  "backend": "ibm_fez",
+  "eps_per_qubit": [
+    -0.014416288556983209,
+    0.009058683248515298,
+    -0.004081572995370037,
+    0.0002766803714861362
+  ],
+  "eps_eff": -0.0022906244830879527,
+  "tests": [
+    {
+      "test": "P1a",
+      "statement": "every same-sign injected window: Mz excess over XY4 > 0.05",
+      "value": "+0.224 +0.301 +0.357",
+      "result": "PASS"
+    },
+    {
+      "test": "P1b",
+      "statement": "same-sign minus twin at eta=0.01 > 0.05 (Mz RMSE)",
+      "value": "+0.282",
+      "result": "PASS"
+    },
+    {
+      "test": "P1b",
+      "statement": "same-sign minus twin at eta=0.02 > 0.05 (Mz RMSE)",
+      "value": "+0.335",
+      "result": "PASS"
+    },
+    {
+      "test": "P1c",
+      "statement": "model ranks the 4 same-sign conditions like hardware (Spearman >= 0.8)",
+      "value": "1.00; max |hw-model| = 0.209",
+      "result": "PASS"
+    },
+    {
+      "test": "P1-mono",
+      "statement": "(informative) monotonic in mean-field dose |4pi(eta-eps_eff)|",
+      "value": "0.101 0.224 0.301 0.357",
+      "result": "yes"
+    },
+    {
+      "test": "P2",
+      "statement": "twin injection eta=0.01 within XY4 +/- 0.03",
+      "value": "0.163 vs 0.144",
+      "result": "PASS"
+    },
+    {
+      "test": "P2",
+      "statement": "twin injection eta=0.02 within XY4 +/- 0.03",
+      "value": "0.166 vs 0.144",
+      "result": "PASS"
+    },
+    {
+      "test": "P3",
+      "statement": "T4 at optimization level 0 within XY4 +/- 0.03",
+      "value": "0.151 vs 0.144",
+      "result": "PASS"
+    },
+    {
+      "test": "P3",
+      "statement": "T8 at optimization level 0 within XY4 +/- 0.03",
+      "value": "0.152 vs 0.144",
+      "result": "PASS"
+    },
+    {
+      "test": "P4a",
+      "statement": "N=6 compiled T4 Mz excess over XY4 > 0.05",
+      "value": "+0.106",
+      "result": "PASS"
+    },
+    {
+      "test": "P4b",
+      "statement": "N=6 protected T4 within XY4 +/- 0.03",
+      "value": "0.136 vs 0.142",
+      "result": "PASS"
+    }
+  ]
+}

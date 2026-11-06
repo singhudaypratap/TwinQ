@@ -1,0 +1,183 @@
+{
+  "experiment": "T2n controlled coherent-error injection, compiler setting and 6-qubit register",
+  "protocol_version": "injection_v1",
+  "backend": "ibm_fez",
+  "fake_backend": false,
+  "chain4": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "chain6": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rx_duration_dt": 6,
+  "conditions": [
+    {
+      "part": "A",
+      "n": 4,
+      "method": "bare",
+      "variant": "compiled",
+      "eta": 0.0,
+      "opt": 1
+    },
+    {
+      "part": "A",
+      "n": 4,
+      "method": "xy4",
+      "variant": "compiled",
+      "eta": 0.0,
+      "opt": 1
+    },
+    {
+      "part": "A",
+      "n": 4,
+      "method": "t4",
+      "variant": "compiled",
+      "eta": 0.0,
+      "opt": 1
+    },
+    {
+      "part": "A",
+      "n": 4,
+      "method": "t4",
+      "variant": "protected",
+      "eta": 0.0,
+      "opt": 1
+    },
+    {
+      "part": "A",
+      "n": 4,
+      "method": "t4",
+      "variant": "inject_same",
+      "eta": 0.005,
+      "opt": 1
+    },
+    {
+      "part": "A",
+      "n": 4,
+      "method": "t4",
+      "variant": "inject_same",
+      "eta": 0.01,
+      "opt": 1
+    },
+    {
+      "part": "A",
+      "n": 4,
+      "method": "t4",
+      "variant": "inject_same",
+      "eta": 0.02,
+      "opt": 1
+    },
+    {
+      "part": "A",
+      "n": 4,
+      "method": "t4",
+      "variant": "inject_twin",
+      "eta": 0.01,
+      "opt": 1
+    },
+    {
+      "part": "A",
+      "n": 4,
+      "method": "t4",
+      "variant": "inject_twin",
+      "eta": 0.02,
+      "opt": 1
+    },
+    {
+      "part": "A",
+      "n": 4,
+      "method": "t4",
+      "variant": "opt0",
+      "eta": 0.0,
+      "opt": 0
+    },
+    {
+      "part": "A",
+      "n": 4,
+      "method": "t8",
+      "variant": "opt0",
+      "eta": 0.0,
+      "opt": 0
+    },
+    {
+      "part": "B",
+      "n": 6,
+      "method": "bare",
+      "variant": "compiled",
+      "eta": 0.0,
+      "opt": 1
+    },
+    {
+      "part": "B",
+      "n": 6,
+      "method": "xy4",
+      "variant": "compiled",
+      "eta": 0.0,
+      "opt": 1
+    },
+    {
+      "part": "B",
+      "n": 6,
+      "method": "t4",
+      "variant": "compiled",
+      "eta": 0.0,
+      "opt": 1
+    },
+    {
+      "part": "B",
+      "n": 6,
+      "method": "t4",
+      "variant": "protected",
+      "eta": 0.0,
+      "opt": 1
+    }
+  ],
+  "steps": [
+    8,
+    16,
+    24,
+    32,
+    40
+  ],
+  "eps_train_N": [
+    0,
+    32,
+    64,
+    96,
+    128,
+    160
+  ],
+  "n_main4": 55,
+  "n_main6": 20,
+  "n_eps": 12,
+  "n_total": 87,
+  "interleave_seed": 20261121,
+  "estimated_qpu_s": 138,
+  "runtime": {
+    "shots": 2048,
+    "resilience_level": 0,
+    "runtime_dd": false,
+    "twirling_gates": false,
+    "twirling_measurement": false
+  },
+  "validation": {
+    "windows_checked": 1800,
+    "max_window_error_ns": 1.1368683772161603e-13,
+    "window_audit_rows": 75
+  },
+  "provenance": {
+    "prepared_utc": "2026-11-06T17:58:42.373308+00:00",
+    "script_sha256": "7f1a2592e9eb53e5cb44fa000fde146e3af1c52b10d3ea6e7553a27a3b700196",
+    "driver_sha256": "0e2355a59713479b64bd34c158f4dfffce339137b8737b571b85bb54aae82e43",
+    "qpy_sha256": "45be186200673f03c952dd796ea018563ebe7dd4375888a03d243d4689beae57"
+  },
+  "qpu_submission": false
+}
