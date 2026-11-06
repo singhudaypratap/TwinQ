@@ -71,3 +71,9 @@ Job `dbm2mp674qds73drf6g0`, run on 2026-11-05 and billed 219 s, with pre-registe
 The results are in the manuscript as Section 5.16 (Tables 20e, 20f). The scripts are `twinq/hardware_t2n_protected_twin_v1.py`, `twinq/t2n_protected_twin_analysis_v1.py` and `revision/analysis/a6_rep11_measured_eps_sim.py`.
 
 **Rep12** (job `dbm34e674qds73drg71g`, 219 s) reproduced every outcome of Rep11, including the one failed test. Total QPU time for the two runs is 438 s.
+
+## Second device (Rep13, ibm_marrakesh), done
+
+Job `dbmvuel8ft8s738vkks0` ran on chain 52–55 and was billed 85 s. Restoring the twin removed the Mz excess: T4 went from 0.297 to 0.112 and T8 from 0.291 to 0.101, against 0.101 for XY4. The energy reversal reproduced, and the twin trains were flat. The Cij excess did **not** reproduce: on this chain compiled T4 and T8 are below Bare. The results are in Section 5.17 (Table 20g).
+
+Total QPU time used in this revision: 219 + 219 + 85 = 523 s. A job submitted to ibm_kingston was cancelled before it ran and was not charged.

@@ -88,7 +88,8 @@ cases). A pre-registered hardware test, run twice, confirmed the mechanism:
 restoring the designed twin lowered the magnetization RMSE of T4 from
 0.36--0.38 to 0.19 and of T8 from 0.34--0.36 to 0.19--0.20 (XY4 0.163), and pulse
 trains measured per-qubit pulse-area errors of up to 1.5\% that twin
-trains cancel. Energy effects were execution-dependent (T4: $-$45.0
+trains cancel; a reduced repeat on ibm\_marrakesh reproduced the
+magnetization result but not the pair-correlation one. Energy effects were execution-dependent (T4: $-$45.0
 $\pm$ 4.7\% in three primary runs, $-$63\% to +64\% later), and the
 energy advantage of T4 vanished when its twin was restored. T6 gave
 intermediate Z-type errors and no energy benefit. Conclusions are
@@ -1701,7 +1702,8 @@ five-circuit pilot is recorded only as an approximately 3-s
 provider-recorded event without an archived job record. The exact
 overall QPU total therefore cannot be reconstructed from the retained
 charge records. The two protected-twin executions of Section 5.16 (138
-circuits, 2,048 shots each) were billed 219 s each, 438 s in total. RQ3 is answered for the primary replicated
+circuits, 2,048 shots each) were billed 219 s each, 438 s in total, and the reduced
+test on ibm\_marrakesh (Section 5.17, 58 circuits) was billed 85 s. RQ3 is answered for the primary replicated
 characterization: three independent replicates of the full
 eight-condition, ten-time comparison cost 147 billable seconds.
 
@@ -1762,6 +1764,8 @@ Protected-twin test (Rep11, Section 5.16) &
 dbm2mp674qds73drf6g0 & 2026-11-05 07:08:21 & Completed & 2,048 & 219 / --- \\
 Protected-twin test (Rep12, Section 5.16) &
 dbm34e674qds73drg71g & 2026-11-05 07:37:28 & Completed & 2,048 & 219 / --- \\
+Protected-twin test, ibm\_marrakesh (Rep13, Section 5.17) &
+dbmvuel8ft8s738vkks0 & 2026-11-06 16:24:26 & Completed & 2,048 & 85 / --- \\
 Primary replicated dataset (RQ1, RQ2) & 3 fractional runs & --- & --- &
 1,024/run & 147 billed \\
 Additional jobs with archived provider-reported charge (discrete-basis
@@ -2659,6 +2663,77 @@ one failure, and on the size of the measured pulse-area errors. They were
 taken in one session about 30 minutes apart, so they establish
 short-term reproducibility of the test, not day-to-day stability.
 
+\subsection{Protected-twin test on a second device (Rep13, ibm\_marrakesh)}
+
+To test whether the hardware result transfers beyond ibm\_fez, a reduced
+version of the protected-twin test was run on ibm\_marrakesh (Heron r2;
+Rep13, job dbmvuel8ft8s738vkks0, 6 November 2026, 2,048 shots, 85 s
+billed). The chain q\textsubscript{52}--q\textsubscript{55} was chosen
+before submission as the connected four-qubit chain with the lowest
+summed readout error among chains with T\textsubscript{1} $>$ 100 $\mu$s
+on every qubit (T\textsubscript{1} = 143--314 $\mu$s, calibrated RX error
+2.0--4.8 $\times$ 10\textsuperscript{-4}). The reduced design contains
+Bare, XY4, and T\textsubscript{4}($\delta$ = 0) and T\textsubscript{8} each
+compiled and protected, at five trajectory points ($k$ = 8, 16, \ldots,
+40), twelve pulse-train circuits ($N$ = 0, 32, \ldots, 160) and the sixteen
+readout circuits (58 circuits; 720 windows verified, maximum error 1.1
+$\times$ 10\textsuperscript{-13} ns). The same pre-registered tests were
+applied, with the band defined by XY4 $\pm$0.03. A job first submitted to
+ibm\_kingston was cancelled before execution because that device was
+paused; it consumed no QPU time.
+
+\begin{table*}[!t]
+\centering
+\addtocounter{table}{-1}\renewcommand{\thetable}{20g}
+\caption{Hardware, Rep13 on ibm\_marrakesh (single execution, chain 52--55, five trajectory points): trajectory RMSE and change against Bare.}
+\label{tab:20g}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.22}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.11}}@{}}
+\toprule
+{\bfseries Condition} & {\bfseries X} & {\bfseries Y} & {\bfseries $M_z$} & {\bfseries $C_{ij}$} & {\bfseries Energy} & {\bfseries $M_z$ vs Bare} & {\bfseries $C_{ij}$ vs Bare} \\
+\midrule
+Bare & 0.047 & 0.177 & 0.121 & 0.173 & 0.323 & --- & --- \\
+XY4, compiled & 0.041 & 0.150 & 0.101 & 0.169 & 0.294 & $-$17\% & $-$2\% \\
+T\textsubscript{4}($\delta$ = 0), compiled & 0.056 & 0.322 & 0.297 & 0.136 & 0.170 & +146\% & $-$21\% \\
+T\textsubscript{4}($\delta$ = 0), \textbf{protected} & 0.047 & 0.149 & 0.112 & 0.148 & 0.289 & $-$7\% & $-$15\% \\
+T\textsubscript{8}, compiled & 0.050 & 0.305 & 0.291 & 0.139 & 0.268 & +141\% & $-$20\% \\
+T\textsubscript{8}, \textbf{protected} & 0.041 & 0.144 & 0.101 & 0.163 & 0.295 & $-$16\% & $-$6\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The magnetization result transfers, with a larger relative effect
+(Table 20g). As compiled, T\textsubscript{4}($\delta$ = 0) and
+T\textsubscript{8} raised the $M_z$ RMSE to 0.297 and 0.291, +146\% and
++141\% against Bare (0.121), and roughly doubled the Y-sector error; with
+the twin restored they fell to 0.112 and 0.101, equal to XY4 (0.101),
+and both pre-registered $M_z$ tests passed. The absolute excess of the
+compiled windows over XY4 (0.196 and 0.190) is close to that on ibm\_fez
+(0.15--0.22). The pair correlation does not transfer: on this chain the
+compiled T\textsubscript{4} and T\textsubscript{8} had a \emph{lower}
+$C_{ij}$ RMSE than Bare ($-$21\% and $-$20\%) and protection did not lower
+it further (0.136 to 0.148 and 0.139 to 0.163), so both pre-registered
+$C_{ij}$ tests failed. The $C_{ij}$ part of statements (1) and (3) of
+Section 5.13 is therefore specific to the ibm\_fez chain, whereas the
+$M_z$ part holds on both devices. The energy reversal also transfers:
+the low energy RMSE of compiled T\textsubscript{4} (0.170, $-$47\%
+against Bare) rose to the XY4 level when protected (0.289 against
+0.294). The pulse trains again show a coherent rotation for the
+same-sign trains and flat twin trains on all four qubits (twin-train
+slopes $\le$ 4 $\times$ 10\textsuperscript{-4} rad per pulse); the implied
+pulse-area errors are smaller than on ibm\_fez ($-$0.24\%, +0.49\%, +0.15\%
+and +0.17\% on q\textsubscript{52}--q\textsubscript{55}), and on
+q\textsubscript{54} and q\textsubscript{55} the response is not linear in
+$N$, so those two values are indicative. Correlated readout error was
+at most 0.75\%. This is one execution on one chain of a second device.
+
 \section{Discussion}
 
 \subsection{What reproduces and what does not}
@@ -2914,7 +2989,9 @@ Coherent pulse-area errors exist and the twin cancels them & Measured (Rep11, Re
 Lower energy RMSE of compiled T4(0)/T8 comes from the same coherent error & Measured (Rep11, Rep12) & Other days \\
 Low energy RMSE of T4($\delta$ = 0) arises partly from sector cancellation & Measured in Rep05/Rep06; unknown for runs 1--3 & Term-resolved repeat of runs 1--3 protocol \\
 Execution-dependent energy from a phase (detuning, frame or ZZ) offset & Hypothesis & Interleaved Ramsey/echo on the chain in the same job \\
-The compiler rewrite is not specific to ibm\_fez, the chain or the register size & Supported (transpiler audit, Table 1b: 8 device targets, 3 chains, $N$ = 4, 6, 8) & Hardware test on another device \\
+The compiler rewrite is not specific to ibm\_fez, the chain or the register size & Supported (transpiler audit, Table 1b: 8 device targets, 3 chains, $N$ = 4, 6, 8) & --- \\
+Protection removes the $M_z$ excess on a second device & Measured (Rep13, ibm\_marrakesh, 1 execution) & More devices and executions \\
+Compiled T4(0)/T8 raise $C_{ij}$ RMSE above Bare & Measured on ibm\_fez (10/10); not reproduced on ibm\_marrakesh (Rep13) & Chain- and device-dependence of the ZZ sector \\
 Correlated readout error contributes to the partition & Excluded as a cause (Rep11, Rep12: $\le$1.1\% deviation from independent readout) \cite{b33} & --- \\
 Time-dependent crosstalk contributes & Hypothesis, not excluded & Repeated interleaved batches \\
 \bottomrule
@@ -2948,8 +3025,10 @@ no measured effect size is claimed to transfer to other chains, other
 backends, larger registers, other window lengths, or mitigated
 execution. The transpiler audit of Table 1b shows that the compiled
 windows, and hence the mechanism, are the same on other Heron and Eagle
-targets, chains and register sizes, but the size of the pulse-area errors
-and of their effect on other devices was not measured. The eight executions of the eight-condition batch were taken
+targets, chains and register sizes, and the reduced hardware test on ibm\_marrakesh (Section 5.17) reproduced
+the $M_z$ result but not the $C_{ij}$ result; beyond that single
+execution on one chain, the size of the effect on other devices was not
+measured. The eight executions of the eight-condition batch were taken
 between 20 and 29 September 2026 on one device; they show which effects reproduce within
 this dataset, but they are not a sample from which the distribution of
 device states can be estimated. The compilation hypothesis of Sections
@@ -3029,7 +3108,10 @@ reproduces the partition. A pre-registered hardware test confirmed
 the mechanism: restoring the designed twin signs and phases brought the
 magnetization error of T4 and T8 down to the XY4 level, and pulse trains
 measured per-qubit pulse-area errors of up to 1.5\% that the twin
-cancels. The ``rotation-angle sensitivity'' of T4 is
+cancels. A reduced repeat on ibm\_marrakesh reproduced the magnetization
+result and the energy reversal; the pair-correlation excess seen on
+ibm\_fez did not appear there, so that part of the result is device- or
+chain-specific. The ``rotation-angle sensitivity'' of T4 is
 accordingly a step between the compiled exact-$\pi$ train and the
 signed fractional trains, not a graded response to the size of $\delta$;
 the programmed $\pm\delta$ offsets are executed as under-rotations of
@@ -3081,7 +3163,7 @@ results (CSV, JSON), audits, the driver patch \texttt{patch\_add\_t6.py},
 the family check \texttt{t2n\_family\_check\_t6.py}, the analysis scripts
 \texttt{t2n\_mechanism\_analysis\_v1\_REP09/REP10.py} and their logs,
 and an unsubmitted T6 test batch (\texttt{rept6test}); \emph{Rep11 and
-Rep12 protected-twin tests}: the script \texttt{hardware\_t2n\_protected\_twin\_v1.py},
+Rep12 protected-twin tests, and the reduced Rep13 test on ibm\_marrakesh}: the script \texttt{hardware\_t2n\_protected\_twin\_v1.py},
 its QPY circuits, window audit, schedule check, interleave order,
 calibration snapshot, results (main, pulse-train and readout CSV, JSON),
 job audit and the analysis \texttt{t2n\_protected\_twin\_analysis\_v1.py}
