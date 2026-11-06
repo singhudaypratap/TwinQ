@@ -30,6 +30,8 @@ USAGE (from twinq/, with IBM_QUANTUM_TOKEN and IBM_QUANTUM_INSTANCE exported)
   python hardware_t2n_detuning_v1.py --submit  --replicate 15 [same options]
   python hardware_t2n_detuning_v1.py --recover <JOB_ID> --replicate 15 [same options]
   python hardware_t2n_detuning_v1.py --prepare --fake-backend --replicate 99     # offline dry run
+  Ramsey grid options (defaults reproduce Rep15): --ramsey-max-us 32 --ramsey-step-us 4 --echo-taus 16,32
+  e.g. shorter grid for a short-T2 qubit: --ramsey-max-us 16 --ramsey-step-us 2 --echo-taus 8,16
 """
 from __future__ import annotations
 
@@ -66,6 +68,17 @@ def load(path, name):
 
 INJ = load(HERE / "hardware_t2n_injection_v1.py", "t2n_injection")   # reused helpers only
 PT = INJ.PT
+
+
+def set_ramsey_grid(max_us, step_us, echo_taus):
+    """Integer-microsecond Ramsey/echo grid; defaults give exactly the Rep15 grid."""
+    global RAMSEY_TAU_US, ECHO_TAU_US
+    if max_us <= 0 or step_us <= 0 or max_us % step_us:
+        raise SystemExit("--ramsey-max-us must be a positive multiple of --ramsey-step-us")
+    RAMSEY_TAU_US = list(range(0, max_us + 1, step_us))
+    ECHO_TAU_US = [int(x) for x in echo_taus.split(",")]
+    if any(t <= 0 or t % 2 for t in ECHO_TAU_US):
+        raise SystemExit("--echo-taus must be positive even integers (us)")
 
 
 def ckey(c):
@@ -252,6 +265,9 @@ def prepare(args):
            "chain": chain, "conditions": CONDITIONS, "steps": STEPS, "ramsey_tau_us": RAMSEY_TAU_US,
            "echo_tau_us": ECHO_TAU_US, "n_main": len(main), "n_ramsey": len(ramsey), "n_total": len(circuits),
            "interleave_seed": int(args.seed), "estimated_qpu_s": round(est),
+           **({"ramsey_settings": {"max_us": args.ramsey_max_us, "step_us": args.ramsey_step_us,
+                                   "echo_taus_us": ECHO_TAU_US}}
+              if (args.ramsey_max_us, args.ramsey_step_us, args.echo_taus) != (32, 4, "16,32") else {}),
            "sign_convention": "programmed and intrinsic detuning D: U(t) = exp(-i*pi*D*t*Z) = RZ(2*pi*D*t); "
                               "Ramsey phase atan2(<Y>,<X>) of |+> = +2*pi*D*tau",
            "runtime": {"shots": args.shots, "resilience_level": 0, "runtime_dd": False,
@@ -395,7 +411,11 @@ def main():
     ap.add_argument("--fake-backend", action="store_true")
     ap.add_argument("--fake-name", default="FakeFez")
     ap.add_argument("--env-file", default="~/.twinq_ibm.env")
+    ap.add_argument("--ramsey-max-us", type=int, default=32)
+    ap.add_argument("--ramsey-step-us", type=int, default=4)
+    ap.add_argument("--echo-taus", default="16,32", help="echo control delays in us, comma-separated")
     args = ap.parse_args()
+    set_ramsey_grid(args.ramsey_max_us, args.ramsey_step_us, args.echo_taus)
     if args.seed is None:
         args.seed = DEFAULT_SEED + int(args.replicate)
     if args.fake_backend:

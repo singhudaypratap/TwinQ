@@ -26,6 +26,14 @@ Circuits are built and transpiled exactly as in hardware_t2n_protected_twin_v1.p
 pulse duration and delays, are re-scheduled and re-verified at 800 ns, and every
 window is audited algebraically before anything is written.
 
+DESIGN "gapfill" (--design gapfill; second-device gap-filling run, default chains
+for ibm_marrakesh: N=4 52,53,54,55 and N=6 51,52,53,54,55,59, both validated
+against the live coupling map; file tag injection_v1_gapfill):
+  N=4: bare, xy4, t4/t8/t6 compiled, t4/t8/t6 protected, t8 inject_protected
+       (designed T8 phases with under-rotated pulses (1-0.02)pi; self-inverting)
+  N=6: bare, xy4, t6/t8 compiled, t6/t8 protected
+  pulse trains (12) and the full 2^4 readout calibration (16) on the N=4 chain.
+
 USAGE (from twinq/, with IBM_QUANTUM_TOKEN and IBM_QUANTUM_INSTANCE exported)
   python hardware_t2n_injection_v1.py --prepare --replicate 14 [--backend ibm_fez] [--chain 0,1,2,3] [--chain6 0,1,2,3,4,5]
   python hardware_t2n_injection_v1.py --submit  --replicate 14 [same options]
@@ -52,6 +60,12 @@ EPS_TRAIN_N = [0, 32, 64, 96, 128, 160]
 ETAS_SAME = [0.005, 0.010, 0.020]
 ETAS_TWIN = [0.010, 0.020]
 
+DESIGN = "full"
+QPU_S_PER_CIRCUIT = 1.59
+GAPFILL_CHAIN4 = "52,53,54,55"
+GAPFILL_CHAIN6 = "51,52,53,54,55,59"     # extends 52-55 at both ends on ibm_marrakesh / FakeMarrakesh
+GAPFILL_ETA = 0.02
+
 CONDITIONS = (
     [{"part": "A", "n": 4, "method": "bare", "variant": "compiled", "eta": 0.0, "opt": 1},
      {"part": "A", "n": 4, "method": "xy4", "variant": "compiled", "eta": 0.0, "opt": 1},
@@ -64,6 +78,27 @@ CONDITIONS = (
     + [{"part": "B", "n": 6, "method": m, "variant": v, "eta": 0.0, "opt": 1}
        for m, v in (("bare", "compiled"), ("xy4", "compiled"), ("t4", "compiled"), ("t4", "protected"))]
 )
+
+
+GAPFILL_CONDITIONS = (
+    [{"part": "A", "n": 4, "method": m, "variant": v, "eta": 0.0, "opt": 1}
+     for m, v in (("bare", "compiled"), ("xy4", "compiled"), ("t4", "compiled"), ("t4", "protected"),
+                  ("t8", "compiled"), ("t8", "protected"), ("t6", "compiled"), ("t6", "protected"))]
+    + [{"part": "A", "n": 4, "method": "t8", "variant": "inject_protected", "eta": GAPFILL_ETA, "opt": 1}]
+    + [{"part": "B", "n": 6, "method": m, "variant": v, "eta": 0.0, "opt": 1}
+       for m, v in (("bare", "compiled"), ("xy4", "compiled"), ("t6", "compiled"), ("t6", "protected"),
+                    ("t8", "compiled"), ("t8", "protected"))]
+)
+
+
+def apply_design(design):
+    """Select the condition set; 'full' leaves every global exactly as before."""
+    global CONDITIONS, PROTOCOL, DESIGN, QPU_S_PER_CIRCUIT
+    DESIGN = design
+    if design == "gapfill":
+        CONDITIONS = GAPFILL_CONDITIONS
+        PROTOCOL = "injection_v1_gapfill"
+        QPU_S_PER_CIRCUIT = 1.76          # Rep14: 153 s / 87 circuits
 
 
 def load(path, name):
@@ -228,10 +263,12 @@ def audit(isa, chain, cond, base=None):
                 raise RuntimeError(f"{isa.name}: injected residual {ang:.6f} rad, axis {v}, expected X rotation {want:.6f}")
         elif m != "bare" and d0 > 1e-9:
             raise RuntimeError(f"{isa.name}: window {w_i} not identity for ideal pulses ({d0:.2e})")
-        if var in ("protected", "inject_twin", "opt0") and d05 > 1e-9:
+        if var in ("protected", "inject_twin", "opt0", "inject_protected") and d05 > 1e-9:
             raise RuntimeError(f"{isa.name}: {var} window {w_i} not self-inverting ({d05:.2e})")
         if var == "compiled" and m == "t4" and d05 < 1e-3:
             raise RuntimeError(f"{isa.name}: compiled T4 unexpectedly self-inverting")
+        if DESIGN == "gapfill" and var == "compiled" and m in ("t8", "t6") and d05 < 1e-3:
+            raise RuntimeError(f"{isa.name}: compiled {m.upper()} unexpectedly self-inverting")
         if w_i == 0:
             ang, v = residual(ref, 0.0)
             rows.append({"circuit": isa.name, "condition": ckey(cond), "n_qubits": len(chain),
@@ -250,7 +287,14 @@ def build(args):
     backend, _ = PT.get_backend(args, module)
     if not args.fake_backend and not backend.status().operational:
         raise RuntimeError(f"{args.backend} is not operational")
+    if DESIGN == "gapfill" and not args.chain:
+        args.chain = GAPFILL_CHAIN4
     chain4 = PT.choose_chain(args, module, backend)
+    if args.chain6 is None:
+        args.chain6 = GAPFILL_CHAIN6 if DESIGN == "gapfill" else "0,1,2,3,4,5"
+        if DESIGN == "gapfill":
+            print(f"Using default gapfill chain6 {args.chain6} (validated below against {backend.name}); "
+                  "pass --chain6 to override")
     chain6 = [int(x) for x in args.chain6.split(",")]
     edges = {tuple(sorted(e)) for e in module.get_coupling_edges(backend)}
     if len(chain6) != 6 or len(set(chain6)) != 6 or any(tuple(sorted(p)) not in edges for p in zip(chain6, chain6[1:])):
@@ -305,6 +349,10 @@ def build(args):
             elif var == "inject_twin":
                 th = (1 - eta) * math.pi
                 pulses = [[("rx", th)], [("rx", th)], [("rx", -th)], [("rx", -th)]]
+            elif var == "inject_protected":
+                th = (1 - eta) * math.pi
+                pulses = [[("rz", ph), ("rx", th), ("rz", -ph)] if abs(ph) > 1e-12 else [("rx", th)]
+                          for ph in module.dd_phases(m)]
             if pulses is not None:
                 isa = PT.reschedule(window_substitute(isa, chain, pulses), backend, base.layout)
                 if PT.outside_window_signature(isa) != PT.outside_window_signature(base):
@@ -328,6 +376,8 @@ def build(args):
             idx += 1
     PT.EPS_TRAIN_N = list(EPS_TRAIN_N)
     eps = PT.build_eps_trains(backend, chain4)
+    if DESIGN == "gapfill":
+        eps = eps + PT.build_readout(backend, chain4)
     return module, P, backend, chain4, chain6, rx_dt, blocks, circuits, eps, sched, audits
 
 
@@ -349,13 +399,16 @@ def prepare(args):
     PT.dump(nm["calibration"], P.calibration_snapshot(backend) if not args.fake_backend else {"fake_backend": True})
     max_err = max(abs(float(r["error_ns"])) for r in sched)
     n_main4 = sum(1 for c in main if c.metadata["n"] == 4)
-    est = 1.59 * len(circuits)
+    n_ro = sum(1 for c in eps if c.metadata["kind"] == "readout")
+    eps_only = [c for c in eps if c.metadata["kind"] != "readout"]
+    est = QPU_S_PER_CIRCUIT * len(circuits)
     man = {"experiment": "T2n controlled coherent-error injection, compiler setting and 6-qubit register",
            "protocol_version": PROTOCOL, "backend": backend.name, "fake_backend": bool(args.fake_backend),
            "chain4": chain4, "chain6": chain6, "rx_duration_dt": int(rx_dt), "conditions": CONDITIONS,
            "steps": STEPS, "eps_train_N": EPS_TRAIN_N, "n_main4": n_main4, "n_main6": len(main) - n_main4,
-           "n_eps": len(eps), "n_total": len(circuits), "interleave_seed": int(args.seed),
+           "n_eps": len(eps_only), "n_total": len(circuits), "interleave_seed": int(args.seed),
            "estimated_qpu_s": round(est),
+           **({"design": DESIGN, "n_readout": n_ro, "gapfill_eta": GAPFILL_ETA} if DESIGN != "full" else {}),
            "runtime": {"shots": args.shots, "resilience_level": 0, "runtime_dd": False,
                        "twirling_gates": False, "twirling_measurement": False},
            "validation": {"windows_checked": len(sched), "max_window_error_ns": max_err,
@@ -369,7 +422,11 @@ def prepare(args):
     print("INJECTION / OPT-LEVEL / N=6 PREPARATION (no QPU job submitted)")
     print("=" * 78)
     print(f"Backend {backend.name}  chain4 {chain4}  chain6 {chain6}  RX {rx_dt} dt  shots {args.shots}")
-    print(f"Circuits: N=4 main {n_main4} + N=6 main {len(main) - n_main4} + eps trains {len(eps)} = {len(circuits)}")
+    if DESIGN == "full":
+        print(f"Circuits: N=4 main {n_main4} + N=6 main {len(main) - n_main4} + eps trains {len(eps)} = {len(circuits)}")
+    else:
+        print(f"Design {DESIGN}: N=4 main {n_main4} + N=6 main {len(main) - n_main4} + eps trains {len(eps_only)}"
+              f" + readout {n_ro} = {len(circuits)}")
     print(f"Windows checked: {len(sched)}   max window error: {max_err:.3g} ns   est. QPU ~{est:.0f} s")
     print("\nFirst window of each condition (first chain qubit):")
     seen = set()
@@ -387,6 +444,11 @@ def make_pubs(circuits):
     from qiskit.quantum_info import SparsePauliOp
     pubs, obsnames = [], []
     for qc in circuits:
+        if qc.metadata["kind"] == "readout":
+            labels, nms = PT.z_string_labels()
+            pubs.append((qc, [SparsePauliOp.from_list([(l, 1.0)]).apply_layout(qc.layout) for l in labels]))
+            obsnames.append(nms)
+            continue
         n = 6 if qc.metadata["kind"] == "main6" else 4
         labels, nms = catalog(n)
         pubs.append((qc, [SparsePauliOp.from_list([(l, 1.0)]).apply_layout(qc.layout) for l in labels]))
@@ -429,8 +491,10 @@ def write_results(nm, man, circuits, obsnames, result, job, backend_name, job_id
                 row[f"{nme}_ideal"] = ideal
                 row[f"{nme}_error"] = float(v) - ideal
         rows.append(row)
-    for kind in ("main4", "main6", "eps"):
+    for kind in ("main4", "main6", "eps", "readout"):
         sub = [r for r in rows if r["kind"] == kind]
+        if not sub:
+            continue
         path = nm["result_csv"].with_name(nm["result_csv"].name.replace("results.csv", f"results_{kind}.csv"))
         with path.open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(sub[0].keys()))
@@ -496,13 +560,16 @@ def main():
     ap.add_argument("--shots", type=int, default=2048)
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--chain", default=None, help="N=4 chain, e.g. 0,1,2,3 (default: driver DFS choice)")
-    ap.add_argument("--chain6", default="0,1,2,3,4,5", help="N=6 chain (connected path)")
+    ap.add_argument("--chain6", default=None,
+                    help="N=6 chain (connected path); default 0,1,2,3,4,5 (full) or 51,52,53,54,55,59 (gapfill)")
+    ap.add_argument("--design", default="full", choices=["full", "gapfill"])
     ap.add_argument("--driver", default="hardware_rq1_rq2_fractional_v2.py")
     ap.add_argument("--pipeline", default="hardware_t2n_mechanism_diag_v3.py")
     ap.add_argument("--fake-backend", action="store_true")
     ap.add_argument("--fake-name", default="FakeFez")
     ap.add_argument("--env-file", default="~/.twinq_ibm.env")
     a = ap.parse_args()
+    apply_design(a.design)
     if a.seed is None:
         a.seed = DEFAULT_SEED + int(a.replicate)
     if a.fake_backend:

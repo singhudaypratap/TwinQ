@@ -25,6 +25,20 @@ Pre-registered predictions (fixed before data):
  P3 optimization-level-0 T4 and T8: Mz RMSE within XY4 +/- 0.03.
  P4 N = 6: compiled T4 Mz excess over XY4 > 0.05, protected T4 within XY4 +/- 0.03.
 """
+Design "gapfill" (--design gapfill; second-device run, file tag injection_v1_gapfill):
+ G1 N=4: compiled T4 and T8 Mz excess over XY4 > 0.05; protected T4, T8, T6 within XY4 +/- 0.03
+ G2 N=4: T8 inject_protected (designed T8 phases, pulses (1-0.02)pi) within XY4 +/- 0.03
+ G3 N=6: compiled T8 excess > 0.05; protected T6 and T8 within XY4 +/- 0.03;
+    compiled T6 reported (informative; predicted intermediate)
+ G4 (informative, two-sided) sign of the compiled-T4/T8 Cij change vs Bare, compared with
+    Rep13 on the same device ('reproduced' if the same sign)
+ G5 readout: per-qubit assignment fidelity and max |A - product of marginals| from the full
+    16x16 matrix; readout-corrected Cij (each pair's measured 2-qubit distribution, from
+    Z_i, Z_j, Z_iZ_j, is corrected with the pair's 4x4 assignment matrix marginalized from
+    the measured 16x16 matrix, spectator states averaged uniformly; exact for pair
+    observables when spectator dependence is weak) and whether the sign of the compiled
+    T4/T8 Cij change vs Bare survives the correction.
+"""
 import argparse, itertools, json, math, sys
 from pathlib import Path
 import numpy as np, pandas as pd

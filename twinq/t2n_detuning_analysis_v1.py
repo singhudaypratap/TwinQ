@@ -23,7 +23,7 @@ Pre-registered predictions (fixed before data):
     intrinsic one. The model-predicted crossing is reported alongside. The Ramsey fit uses
     only the leading points with contrast > 0.3; if fewer than 3 remain on any qubit,
     P3 is reported INCONCLUSIVE (not PASS/FAIL).
- P4 control: echo phases (tau = 16, 32 us) |phase| < 0.3 rad on every qubit.
+ P4 control: echo phases (taus read from the results; default 16, 32 us) |phase| < 0.3 rad on every qubit.
 """
 import argparse, json, math, sys
 from pathlib import Path
@@ -59,9 +59,10 @@ def ramsey_fit(r):
         d_int.append(d)
         echo = r[r.kind == "echo"].sort_values("step")
         eph = np.arctan2(echo[f"Y{q}_hw"], echo[f"X{q}_hw"]).to_numpy()
+        etau = [int(round(float(t))) for t in echo["tau_us"]]      # echo grid read from the results
         rows.append(dict(qubit=q, detuning_khz=d / 1e3, intercept_rad=icpt, n_points_fit=int(ok.sum()),
                          contrast_tau_max=float(np.hypot(X[-1], Y[-1])),
-                         echo_phase_tau16=float(eph[0]), echo_phase_tau32=float(eph[1])))
+                         **{f"echo_phase_tau{t}": float(v) for t, v in zip(etau, eph)}))
     return pd.DataFrame(rows), np.array(d_int)
 
 
@@ -130,7 +131,7 @@ def main():
     mono = bool(np.all(diffs > 0) or np.all(diffs < 0))
     ratio = s_b / s_bm if s_bm else float("nan")
     mean_dint_khz = float(np.nanmean(d_int) / 1e3) if np.any(np.isfinite(d_int)) else float("nan")
-    echo_max = float(np.max(np.abs(rf[["echo_phase_tau16", "echo_phase_tau32"]].to_numpy())))
+    echo_max = float(np.max(np.abs(rf[[c for c in rf.columns if c.startswith("echo_phase_tau")]].to_numpy())))
     tests = pd.DataFrame([
         dict(test="P1", statement="Bare X-sector bias monotonic in D_prog; slope within 2x of model",
              value=f"monotonic={mono}, slope={s_b:+.4f}/kHz, model={s_bm:+.4f}/kHz, ratio={ratio:.2f}",
