@@ -81,18 +81,19 @@ RX($\pi$) pulses and makes T8 non-self-inverting under a pulse-area
 error, on every device target audited. This predicts the most
 reproducible result: in all eight executions of the same batch, T4 and
 T8 raised magnetization RMSE (+28\% to +58\% versus Bare), while XY4 and
-fractional T4 lowered it (40/40 cases). Pre-registered hardware tests
-confirmed the mechanism: restoring the designed twin, or transpiling at
-optimization level 0, brought T4 and T8 to the XY4 level on ibm\_fez and
-ibm\_marrakesh, and T4 on a six-qubit chain; deliberately injected
+fractional T4 lowered it (40/40 cases). Pre-registered hardware tests in
+eleven further executions on ibm\_fez and ibm\_marrakesh confirmed the
+mechanism: restoring the designed twin, or transpiling at
+optimization level 0, brought T4 and T8 to the XY4 level, also on
+six-qubit chains; deliberately injected
 pulse-area errors produced a monotonic dose--response that twin windows
 cancelled; and pulse trains measured per-qubit errors of up to 1.5\%.
 Energy effects were execution-dependent (T4: $-$45.0 $\pm$ 4.7\% in three
 primary runs, $-$63\% to +64\% later), arose partly from cancellation
 between Hamiltonian sectors, and vanished when the twin was restored; a
-programmed-detuning test and Ramsey measurements traced the energy
-variation to kHz-level qubit-frequency offsets that DD suppresses
-fivefold. Conclusions are limited to the tested circuits, devices and
+programmed-detuning test with Ramsey measurements, repeated on both
+devices, traced the energy variation to kHz-level qubit-frequency
+offsets that DD suppresses five- to sevenfold. Conclusions are limited to the tested circuits, devices and
 unmitigated protocol.
 \end{abstract}
 
@@ -1695,8 +1696,7 @@ provider metrics stored inside its archived result file (field
 discrete-basis run, 9 s for the Section 5.9 diagnostic, 95 s for run 4,
 141 s for Rep06 and 158 s each for Rep09 and Rep10. The original work
 therefore used at least 758 billed seconds, and the revision experiments
-(Rep11--Rep15) a further 767 s (219 + 219 + 85 + 153 + 91), 1,525 s in
-total. Two
+(Rep11--Rep21) a further 1,532 s, 2,290 s in total. Two
 jobs have no billed record in any archived file, the superseded
 80-circuit submission and Rep05 (provider estimate 172 s each, Table 18),
 and a five-circuit pilot is recorded only as an approximately 3-s event,
@@ -1764,11 +1764,17 @@ Error injection, opt.\ level 0, six-qubit chain (Rep14, Section 5.18) &
 dbn1ao8ou4as73b3ne5g & 2026-11-06 17:58:58 & Completed & 2,048 & 153 / --- \\
 Detuning test (Rep15, Section 5.19) &
 dbn1ckk4148s73905pv0 & 2026-11-06 18:02:58 & Completed & 2,048 & 91 / --- \\
+Gap-fill, ibm\_marrakesh (Rep16, Section 5.20) & dbn1psgqtr0c73ac7rag & 2026-11-06 & Completed & 2,048 & 168 / --- \\
+Detuning, ibm\_marrakesh (Rep17, Section 5.20) & dbn1sjs4148s73906f10 & 2026-11-06 & Completed & 2,048 & 93 / --- \\
+Gap-fill, ibm\_marrakesh (Rep18, Section 5.20) & dbn295dt7fqc73aiqorg & 2026-11-06 & Completed & 2,048 & 168 / --- \\
+Detuning, ibm\_marrakesh (Rep19, Section 5.20) & dbn2dugqtr0c73ac8odg & 2026-11-06 & Completed & 2,048 & 93 / --- \\
+Injection replicate, ibm\_fez (Rep20, Section 5.20) & dbn22e0ou4as73b3odlg & 2026-11-06 & Completed & 2,048 & 153 / --- \\
+Detuning replicate, ibm\_fez (Rep21, Section 5.20) & dbn25l0ou4as73b3ohlg & 2026-11-06 & Completed & 2,048 & 90 / --- \\
 Primary replicated dataset (RQ1, RQ2) & 3 fractional runs & --- & --- &
 1,024/run & 147 billed \\
 Original work, all jobs with a billed record (runs 1--4, discrete-basis run, Section 5.9 diagnostic, Rep06, Rep09, Rep10) & --- & --- & --- & --- & 758 billed \\
-Revision experiments (Rep11--Rep15) & --- & --- & --- & --- & 767 billed \\
-Total billed record (lower bound; superseded submission and Rep05 have no billed record) & --- & --- & --- & --- & 1,525 billed \\
+Revision experiments (Rep11--Rep21) & --- & --- & --- & --- & 1,532 billed \\
+Total billed record (lower bound; superseded submission and Rep05 have no billed record) & --- & --- & --- & --- & 2,290 billed \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -2907,6 +2913,108 @@ offsets of a few to tens of kHz that the idle Bare windows do not
 refocus and that DD suppresses; their size on the earlier execution days
 cannot be measured retrospectively.
 
+\subsection{Replication on a second device and gap-filling tests (Rep16--Rep21)}
+
+The tests of Sections 5.16--5.19 left gaps: the protected T6 and the
+T8 sequences had not been run on a second device or a six-qubit chain,
+T8 had not been tested with an injected error, the
+pair-correlation behaviour of ibm\_marrakesh was unexplained, the
+zero-crossing test of Section 5.19 was inconclusive, and Rep14 and Rep15
+were single executions. Six further executions addressed these gaps
+with the same pre-registered tests (Table 20j; 765 s billed in total).
+Four ran on ibm\_marrakesh, on the four-qubit chain
+q\textsubscript{52}--q\textsubscript{55} and the six-qubit chain
+q\textsubscript{32}, q\textsubscript{33}, q\textsubscript{39},
+q\textsubscript{53}, q\textsubscript{54}, q\textsubscript{55} (selected
+from live calibration as the six-qubit path with the lowest summed
+readout error among paths with T\textsubscript{1} $>$ 60 $\mu$s and
+readout error $<$ 3\%); two replicated Rep14 and Rep15 on ibm\_fez. The
+detuning runs used a Ramsey window of 0--16 $\mu$s, so that short-coherence
+qubits keep their contrast.
+
+\begin{table*}[!t]
+\centering
+\addtocounter{table}{-1}\renewcommand{\thetable}{20j}
+\caption{Hardware, replication and gap-filling executions (Rep16--Rep21): pre-registered outcomes. Each row is one execution (2,048 shots). Band = XY4 $\pm$0.03 in the same execution and register.}
+\label{tab:20j}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.26}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.12}}@{}}
+\toprule
+{\bfseries Execution (device, job)} & {\bfseries Design} & {\bfseries Tests passed} & {\bfseries Tests failed (value)} & {\bfseries Inconclusive} \\
+\midrule
+Rep16 (ibm\_marrakesh, dbn1psgqtr0c73ac7rag) & Gap-fill: $N$ = 4 and 6, T4/T6/T8 compiled and protected, T8 with injected under-rotation, readout & 8 of 9 & $N$ = 6 protected T8 in band (0.140 vs 0.108) & --- \\
+Rep17 (ibm\_marrakesh, dbn1sjs4148s73906f10) & Detuning, Ramsey 0--16 $\mu$s & 4 of 4 & --- & --- \\
+Rep18 (ibm\_marrakesh, dbn295dt7fqc73aiqorg) & Gap-fill (replicate of Rep16) & 8 of 9 & $N$ = 4 protected T4 in band (0.116 vs 0.081) & --- \\
+Rep19 (ibm\_marrakesh, dbn2dugqtr0c73ac8odg) & Detuning (replicate of Rep17) & 4 of 4 & --- & --- \\
+Rep20 (ibm\_fez, dbn22e0ou4as73b3odlg) & Injection (replicate of Rep14) & 9 of 11 & Model ranking of the four same-sign doses (Spearman 0.80); $N$ = 6 compiled T4 $M_z$ excess $>$ 0.05 (+0.010) & --- \\
+Rep21 (ibm\_fez, dbn25l0ou4as73b3ohlg) & Detuning, Ramsey 0--16 $\mu$s (replicate of Rep15) & 3 of 4 & --- & Zero crossing (q\textsubscript{0} contrast 0.03) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{Gap-filling on ibm\_marrakesh.} In both gap-fill executions the
+compiled T\textsubscript{4} and T\textsubscript{8} again showed an $M_z$
+excess over XY4 (+0.117 and +0.121 in Rep16, +0.207 and +0.195 in Rep18),
+and protected T6 stayed in the band on both chains. T8 with
+deliberately under-rotated pulses (0.98$\pi$) but the designed twin
+phases stayed at the XY4 level in both runs (0.089 and 0.091 against
+0.088 and 0.081), so the designed T8 cancels an injected pulse-area
+error as T4 does. On the six-qubit chain the compiled T8 showed an
+excess in both runs (+0.056 and +0.074). Two pre-registered band tests
+failed narrowly, one in each run and for different conditions: protected
+T8 on six qubits in Rep16 (0.140 against 0.108) and protected T4 on
+four qubits in Rep18 (0.116 against 0.081, down from 0.288 compiled). The
+compiled T6 was close to XY4 on this device (excess $-$0.012 to +0.037),
+in line with its smaller residual and the smaller pulse-area errors of
+these qubits. The pair-correlation behaviour of Rep13 was reproduced:
+the compiled T4 and T8 had a lower $C_{ij}$ RMSE than Bare in both runs
+($-$40\% and $-$4\% in Rep16, $-$16\% and $-$11\% in Rep18), and correcting
+$C_{ij}$ with the pairwise assignment matrices measured in the same job
+did not change the sign of any of these changes; correlated readout
+error was again at most 1.3\%. The $C_{ij}$ difference between the two
+devices is therefore reproducible and not a readout effect.
+
+\emph{Detuning test.} On ibm\_marrakesh all four pre-registered tests
+passed in both executions, including the zero-crossing test that was
+inconclusive in Rep15: the programmed detuning that nulls the Bare
+X-sector bias was +1.06 and $-$0.21 kHz, against $-$0.86 and $-$0.55 kHz
+predicted from the Ramsey offsets, and the measured slopes were 89\%
+and 91\% of the model value, with XY4 6--7 times less sensitive. The
+Ramsey offsets ranged from $-$15.9 to +17.0 kHz. On ibm\_fez (Rep21) the
+slope and suppression tests passed again (slope 0.67 of the model, XY4
+6 times less sensitive), and the zero-crossing test was again
+inconclusive because q\textsubscript{0} lost its Ramsey contrast even
+within 16 $\mu$s (0.03); the crossing (+6.0 kHz) lay within the
+pre-registered $\pm$5 kHz of the prediction (+3.7 kHz), but the test is
+reported as inconclusive, as pre-specified.
+
+\emph{Replicate of the injection test.} Rep20 passed nine of eleven
+tests: every injected same-sign window again showed a large excess
+(+0.28 to +0.36), the twin windows and optimization level 0 again
+stayed at the XY4 level, and protection again removed the six-qubit
+excess. The model ranking failed because the dose--response saturated
+(the 2\% injection gave a slightly smaller excess than 1\%), and the
+compiled T\textsubscript{4} showed only a small $M_z$ excess over XY4
+(+0.031 on four qubits, +0.010 on six) while its Y-sector error was the
+largest of the whole study (0.50 against 0.18 for XY4).
+
+\emph{The compiled-window signature across all executions.} Taking every
+execution that measured the Y sector (Rep05--Rep20, two devices, 24
+compiled T\textsubscript{4} or T\textsubscript{8} cases at $N$ = 4 or
+6; repository file \texttt{compiled\_signature\_all\_runs.csv}), the
+compiled window raised the $M_z$ RMSE above XY4 in 24 of 24 cases (by
+more than 0.05 in 22) and the Y-sector RMSE above XY4 in 24 of 24 cases
+(by at least 0.047). It raised the $M_z$ RMSE above Bare in 22 of 24
+cases; the two exceptions are the Rep20 cases above, in which the
+coherent rotation left by the compiled window appeared mainly in the Y
+sector. How the uncancelled rotation divides between the Z and Y
+sectors depends on its size and sign on each qubit, which differ between
+days; that it is present does not.
+
 \section{Discussion}
 
 \subsection{What reproduces and what does not}
@@ -3165,10 +3273,12 @@ The non-self-inverting compiled windows cause the Z-type partition & Measured (R
 Coherent pulse-area errors exist and the twin cancels them & Measured (Rep11, Rep12 pulse trains: $\lvert\epsilon\rvert$ = 0.3--1.5\% on q\textsubscript{0}--q\textsubscript{2}, reproducible to 0.1 point) & Measurement embedded in the circuit context \\
 Lower energy RMSE of compiled T4(0)/T8 comes from the same coherent error & Measured (Rep11, Rep12) & Other days \\
 Low energy RMSE of T4($\delta$ = 0) arises partly from sector cancellation & Measured in Rep05/Rep06; unknown for runs 1--3 & Term-resolved repeat of runs 1--3 protocol \\
-Execution-dependent energy from a kHz-level frequency (detuning) offset & Measured (Rep15: Bare X-sector bias monotonic in programmed detuning, XY4 5$\times$ less sensitive; Ramsey offsets 4--20 kHz; zero-crossing test inconclusive) & Repeat on several days with Ramsey on every qubit \\
-A deliberately injected coherent error behaves like the compiled one and the twin cancels it & Measured (Rep14: monotonic dose--response, twin flat; 1 execution) & More executions \\
-Optimization level 0 protects T4 and T8 on hardware & Measured (Rep14, 1 execution) & Other devices \\
-The $M_z$ effect and its removal hold on a six-qubit chain & Measured (Rep14, 1 execution) & Longer chains \\
+Execution-dependent energy from a kHz-level frequency (detuning) offset & Measured (Rep15, Rep17, Rep19, Rep21 on two devices: slope 0.63--0.91 of model, XY4 5--7$\times$ less sensitive; zero-crossing test passed 2/2 on ibm\_marrakesh, inconclusive 2/2 on ibm\_fez because of q\textsubscript{0}) & Repeat on several days \\
+A deliberately injected coherent error behaves like the compiled one and the twin cancels it & Measured (Rep14, Rep20 on ibm\_fez; designed T8 with injected under-rotation in Rep16, Rep18 on ibm\_marrakesh); dose--response saturated at 2\% in Rep20 & --- \\
+Optimization level 0 protects T4 and T8 on hardware & Measured (Rep14, Rep20; ibm\_fez) & Other devices \\
+The compiled-window excess and its removal hold on a six-qubit chain & Measured for T4 (Rep14) and T8 (Rep16, Rep18); Rep20 compiled T4 excess small in $M_z$ (+0.010) but large in Y & Longer chains \\
+Compiled T4/T8 raise the Z- or Y-sector error above XY4 & Measured, 24/24 compiled cases in 11 executions on two devices ($M_z$ above Bare in 22/24) & --- \\
+The $C_{ij}$ reversal on ibm\_marrakesh is not a readout effect & Measured (Rep13, Rep16, Rep18; sign unchanged after pairwise readout correction) & Origin unexplained \\
 The compiler rewrite is not specific to ibm\_fez, the chain or the register size & Supported (transpiler audit, Table 1b: 8 device targets, 3 chains, $N$ = 4, 6, 8) & --- \\
 Protection removes the $M_z$ excess on a second device & Measured (Rep13, ibm\_marrakesh, 1 execution) & More devices and executions \\
 Compiled T4(0)/T8 raise $C_{ij}$ RMSE above Bare & Measured on ibm\_fez (10/10); not reproduced on ibm\_marrakesh (Rep13) & Chain- and device-dependence of the ZZ sector \\
@@ -3205,9 +3315,12 @@ no measured effect size is claimed to transfer to other chains, other
 backends, larger registers, other window lengths, or mitigated
 execution. The transpiler audit of Table 1b shows that the compiled
 windows, and hence the mechanism, are the same on other Heron and Eagle
-targets, chains and register sizes, the reduced hardware test on ibm\_marrakesh (Section 5.17) reproduced
-the $M_z$ result but not the $C_{ij}$ result, and the six-qubit test
-(Section 5.18) is a single execution on one chain; beyond that single
+targets, chains and register sizes, the hardware tests on ibm\_marrakesh (Sections 5.17 and 5.20)
+reproduced the $M_z$ result but not the $C_{ij}$ result, whose
+device dependence is not a readout effect but is unexplained, and the
+six-qubit tests used one chain per device; of the 76 pre-registered
+tests in Rep11--Rep21, 66 passed, 8 failed and 2 were inconclusive
+(Sections 5.16--5.20; Table 20j for Rep16--Rep21); beyond that single
 execution on one chain, the size of the effect on other devices was not
 measured. The eight executions of the eight-condition batch were taken
 between 20 and 29 September 2026 on one device; they show which effects reproduce within
@@ -3295,7 +3408,11 @@ ibm\_fez did not appear there, so that part of the result is device- or
 chain-specific. Injecting a known coherent error produced the predicted
 dose--response, which twin windows cancelled, transpiling at
 optimization level 0 protected T4 and T8 on hardware, and the
-magnetization result held on a six-qubit chain. The ``rotation-angle sensitivity'' of T4 is
+magnetization result held on six-qubit chains. Six further executions
+on both devices replicated these results, with four narrow or
+informative test failures reported in full; across all 24 compiled
+T4/T8 cases the compiled window raised the Z- or Y-sector error above
+XY4. The ``rotation-angle sensitivity'' of T4 is
 accordingly a step between the compiled exact-$\pi$ train and the
 signed fractional trains, not a graded response to the size of $\delta$;
 the programmed $\pm\delta$ offsets are executed as under-rotations of

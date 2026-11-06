@@ -87,3 +87,23 @@ Both ran on ibm_fez, about 4 minutes apart.
 
 Revision QPU time in total: 767 s. Overall billed record: 1,525 s (a lower bound). About 356 s remain on the student account.
 
+## Gap-filling and replication (Rep16–Rep21), done
+
+Six executions on two devices, 765 s billed:
+
+| Run | Device | Design | Result |
+|---|---|---|---|
+| Rep16, Rep18 | ibm_marrakesh | Gap-fill: N=4 and N=6 (chain 32,33,39,53,54,55); T4/T6/T8 compiled and protected; T8 with injected error; readout | 8 of 9 tests passed in each (different narrow band failures) |
+| Rep17, Rep19 | ibm_marrakesh | Detuning, Ramsey 0–16 µs | 4 of 4 tests passed in each, including the zero-crossing test |
+| Rep20 | ibm_fez | Replicate of Rep14 | 9 of 11 tests passed (dose saturation; N=6 compiled T4 excess small in Mz but large in Y) |
+| Rep21 | ibm_fez | Replicate of Rep15 | 3 of 4 tests passed; zero-crossing inconclusive (q0 contrast) |
+
+Main conclusions:
+
+* Across all 24 compiled T4/T8 cases, the compiled window raised the Z- or Y-sector error above XY4.
+* The Cij reversal on ibm_marrakesh reproduced, and it is not a readout effect.
+* Over all of Rep11–Rep21 there were 76 pre-registered tests: 66 passed, 8 failed and 2 were inconclusive.
+* QPU time: 1,532 s for the revision runs and 2,290 s for the overall billed record.
+
+The results are in Section 5.20 and Table 20j.
+
