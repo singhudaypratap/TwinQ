@@ -230,7 +230,7 @@ sequences can suppress decoherence during computation, provided the
 pulses themselves are accurate. The classic echo trains illustrate why the pulse phases matter:
 Carr--Purcell trains of identical $\pi$ pulses accumulate pulse-area
 error, the Meiboom--Gill phase choice preserves the component along the
-pulse axis \cite{b22,b23}, and the XY4/XY8 families alternate axes to
+pulse axis \cite{b22,b23,b40}, and the XY4/XY8 families alternate axes to
 compensate pulse errors \cite{b24,b25}. Universally robust sequences
 extend this compensation to arbitrary order \cite{b26}, and average
 Hamiltonian (toggling-frame) theory gives the standard tool for
@@ -562,7 +562,7 @@ over. The native RX pulse on this chain lasts
 24 ns (six backend time units). The RZZ rotation angle in each Trotter
 step is 2\emph{J}$\Delta$\emph{t} = 0.1 rad, inside the 0 to $\pi$/2 range that IBM
 lists as executable for the fractional RZZ gate \cite{b18}. Software
-versions were Python 3.12.3, Qiskit 2.5.0, qiskit-ibm-runtime 0.49.0 and
+versions were Python 3.12.3, Qiskit 2.5.0 \cite{b35}, qiskit-ibm-runtime 0.49.0 and
 mthree 3.0.0. Circuits were transpiled with the preset pass manager at
 optimization level 1, the fixed initial layout, and ALAP scheduling. The
 primitive was EstimatorV2 in open-instance mode with 1,024 shots per
@@ -737,7 +737,7 @@ executions.
 
 The designed sequences of Table 1 and the executed sequences are not the
 same, because the preset transpiler simplifies exact-$\pi$ rotations
-using identities that are exact for ideal gates, and because RZ is a
+using identities that are exact for ideal gates \cite{b35}, and because RZ is a
 virtual frame change \cite{b28}. Table 1a lists the operations found in
 the first complete 800-ns window of every condition in the archived QPY
 files of runs 1--4, Rep05, Rep06, Rep09 and Rep10 (script
@@ -1688,23 +1688,19 @@ given in Section 5.15.
 Each final characterization batch (80 circuits, 1,024 shots) was billed
 at 49 s, so the three primary replicates used 147 s (Table 18). The
 provider reports this quantity at job level, so no per-method QPU cost
-is inferred. The three fractional runs (147 s), the discrete-basis run
-(50 s) and the earlier 12-circuit term-resolved diagnostic of Section
-5.9 (9 s) give 206 s of archived provider-reported job charge. This
-206-s figure is an archived-charge subtotal, not the total QPU usage.
-The subsequently supplied provider job-info exports give exact creation
-times and \seqsplit{estimated\_running\_time\_seconds} for the later jobs: 147.273
-s for run 4 and 172.352 s for each of the superseded mechanism
-submission, Rep05 and Rep06; the Section 5.9 diagnostic reports 14.291
-s. These are provider execution metadata, not retained billed QPU
-charges, and are therefore not added to the 206-s subtotal. A
-five-circuit pilot is recorded only as an approximately 3-s
-provider-recorded event without an archived job record. The exact
-overall QPU total therefore cannot be reconstructed from the retained
-charge records. The two protected-twin executions of Section 5.16 (138
-circuits, 2,048 shots each) were billed 219 s each, 438 s in total, and the reduced
-test on ibm\_marrakesh (Section 5.17, 58 circuits) was billed 85 s. RQ3 is answered for the primary replicated
-characterization: three independent replicates of the full
+is inferred. The billed charge of every other job was recovered from the
+provider metrics stored inside its archived result file (field
+\seqsplit{qpu\_charge\_time\_seconds}; script
+\texttt{a10\_archive\_provenance\_recovery.py}): 50 s for the
+discrete-basis run, 9 s for the Section 5.9 diagnostic, 95 s for run 4,
+141 s for Rep06 and 158 s each for Rep09 and Rep10. The original work
+therefore used at least 758 billed seconds, and the revision experiments
+(Rep11--Rep13) a further 523 s (219 + 219 + 85), 1,281 s in total. Two
+jobs have no billed record in any archived file, the superseded
+80-circuit submission and Rep05 (provider estimate 172 s each, Table 18),
+and a five-circuit pilot is recorded only as an approximately 3-s event,
+so the overall total is a lower bound. RQ3 is answered for the primary
+replicated characterization: three independent replicates of the full
 eight-condition, ten-time comparison cost 147 billable seconds.
 
 \begin{table*}[!t]
@@ -1744,7 +1740,7 @@ Discrete-basis run & dao2lhtr85ps73fen4n0 & 2026-09-20 18:49 & Completed
 Term-resolved diagnostic (Section 5.9) & daqlb42kqcdc73aatlh0 &
 2026-09-24 16:53:36.531 & Completed & 1,024 & 9 / 14.291 \\
 Fractional run 4 (Section 5.8) & daqmjvqkqcdc73aavdf0 & 2026-09-24
-18:20:47.428 & Completed & 2,048 & not retained / 147.273 \\
+18:20:47.428 & Completed & 2,048 & 95 / 147.273 \\
 Superseded 80-circuit mechanism submission (local post-processing
 failure) & daqo9d5b46qs73a1hm5g & 2026-09-24 20:14:44.836 & Completed &
 2,048 & not retained / 172.352 \\
@@ -1752,14 +1748,11 @@ Later-execution group interleaved mechanism diagnostic (Rep05) &
 daqok4qkqcdc73ab2080 & 2026-09-24 20:37:39.215 & Completed & 2,048 & not
 retained / 172.352 \\
 Later-execution group interleaved mechanism diagnostic (Rep06) &
-dar1q9db46qs73a1vvdg & 2026-09-25 07:05:09.942 & Completed & 2,048 & not
-retained / 172.352 \\
+dar1q9db46qs73a1vvdg & 2026-09-25 07:05:09.942 & Completed & 2,048 & 141 / 172.352 \\
 T6 follow-up interleaved mechanism diagnostic (Rep09) &
-datp4sahcrkc73duim40 & 2026-09-29 & Completed & 2,048 & not retained /
---- \\
+datp4sahcrkc73duim40 & 2026-09-29 10:26:57 & Completed & 2,048 & 158 / --- \\
 T6 follow-up interleaved mechanism diagnostic (Rep10) &
-datq3hjg95ks73ehb7v0 & 2026-09-29 & Completed & 2,048 & not retained /
---- \\
+datq3hjg95ks73ehb7v0 & 2026-09-29 11:32:22 & Completed & 2,048 & 158 / --- \\
 Protected-twin test (Rep11, Section 5.16) &
 dbm2mp674qds73drf6g0 & 2026-11-05 07:08:21 & Completed & 2,048 & 219 / --- \\
 Protected-twin test (Rep12, Section 5.16) &
@@ -1768,20 +1761,21 @@ Protected-twin test, ibm\_marrakesh (Rep13, Section 5.17) &
 dbmvuel8ft8s738vkks0 & 2026-11-06 16:24:26 & Completed & 2,048 & 85 / --- \\
 Primary replicated dataset (RQ1, RQ2) & 3 fractional runs & --- & --- &
 1,024/run & 147 billed \\
-Additional jobs with archived provider-reported charge (discrete-basis
-run and Section 5.9 diagnostic) & --- & --- & --- & --- & 59 billed \\
-Archived provider-reported charge subtotal (runs 1--3, discrete-basis
-run and Section 5.9 diagnostic) & --- & --- & --- & --- & 206 billed \\
+Original work, all jobs with a billed record (runs 1--4, discrete-basis run, Section 5.9 diagnostic, Rep06, Rep09, Rep10) & --- & --- & --- & --- & 758 billed \\
+Revision experiments (Rep11, Rep12, Rep13) & --- & --- & --- & --- & 523 billed \\
+Total billed record (lower bound; superseded submission and Rep05 have no billed record) & --- & --- & --- & --- & 1,281 billed \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\emph{Note: ``billed'' denotes a retained provider-reported job charge
-used in the 206-s archived subtotal. The values after the slash are the
-provider job-info field \seqsplit{estimated\_running\_time\_seconds} and are shown
-for provenance only; they are not treated as billed QPU seconds. ``Not
-retained'' means that no provider-reported billed charge was archived
-for that job. The superseded 80-circuit mechanism submission completed
+\emph{Note: ``billed'' denotes the provider-reported job charge
+(\seqsplit{qpu\_charge\_time\_seconds}) stored in the archived result file of
+each job; for run 4, Rep06, Rep09 and Rep10 it was recovered from those
+files for this revision (the previous version reported it as not
+retained). The values after the slash are the provider job-info field
+\seqsplit{estimated\_running\_time\_seconds} and are shown for provenance only.
+``Not retained'' means that no archived file contains a billed charge for
+that job. The superseded 80-circuit mechanism submission completed
 remotely and returned 80 PUBs but was not used after a local
 post-processing failure caused by the reference-construction bug later
 corrected; it is listed for audit completeness.}
@@ -1862,10 +1856,18 @@ Hamiltonian, four-qubit chain {[}0, 1, 2, 3{]} on \emph{ibm\_fez},
 fractional-gate representation, DD phase definitions, 800 ns windows and
 fixed-step Lie--Trotter construction as the main study, with an
 identical ideal reference and the same nominal circuit depths. The
-transpiled diagnostic circuits were not serialized, so their exact
-gate-level equivalence to the main circuits cannot be proven
-retrospectively, and the device calibration at the time was not
-archived.
+transpiled diagnostic circuits were not serialized, so their gate-level
+equivalence to the main circuits cannot be proven directly. Two archived
+records support it: the diagnostic's schedule check and that of the main
+batch give identical start and end times, to the 4-ns resolution of the
+backend, for all 256 DD windows the two share, and both scripts used the
+same transpiler seed (12345). The calibration in force during the
+diagnostic was also reconstructed: IBM stamps every calibration value
+with its own measurement date, and in the earliest archived snapshot
+(captured at 19:48 UTC on 24 September) all 38 values for
+q\textsubscript{0}--q\textsubscript{3} and their couplers were measured
+before the diagnostic ran (16:53 UTC), so they were the values in force
+(script \texttt{a10\_archive\_provenance\_recovery.py}).
 
 This execution does not reproduce the energy of the main runs, and it is
 therefore not pooled with them and is not used to rank the sequences.
@@ -1897,8 +1899,16 @@ reproducibility of M\textsubscript{z} and C\textsubscript{ij}. The cause
 cannot be identified from these data. A change in the device state over
 the four days, a difference in the executed circuits or in the
 basis-change path used for the X-type terms are all possible. None is
-demonstrated, and the calibration data of the later job were not
-archived.
+demonstrated. The reconstructed calibration (above) narrows the
+question for the 24 September executions: run 4 (18:50 UTC) and Rep05
+(20:37 UTC) ran under identical reported calibration, with all 19 chain
+values (T\textsubscript{1}, T\textsubscript{2}, readout error, RX and RZZ
+errors) equal and carrying the same measurement dates, yet their Bare
+energy RMSE differed (0.343 and 0.192) while their Bare $M_z$ RMSE was
+close (0.238 and 0.203). The execution dependence of the energy is
+therefore not explained by any parameter in the reported calibration.
+For runs 1--3 (20 September) no calibration can be reconstructed,
+because they ran four days before the earliest archived snapshot.
 
 The within-run decomposition is still informative (Table 23, Appendix
 D). The coupling-term error is negative in all twelve rows, including
@@ -1919,15 +1929,14 @@ identifier: three primary fractional-gate runs, one discrete-basis run,
 the earlier 12-circuit term-resolved diagnostic, run 4, one superseded
 80-circuit mechanism submission, two later 80-circuit mechanism
 diagnostics (Rep05, Rep06), and two follow-up 90-circuit T6 mechanism
-diagnostics (Rep09, Rep10, Section 5.12). Of these, five have retained
-provider-reported job charges totaling 206 s; the charges for run 4, the
-superseded mechanism submission, Rep05, Rep06, Rep09 and Rep10 were not
-retained. The subsequently supplied provider job-info exports do
+diagnostics (Rep09, Rep10, Section 5.12). Of these, nine have a billed charge stored in their result files
+(758 s in total); the superseded mechanism submission and Rep05 do not. The subsequently supplied provider job-info exports do
 preserve creation time, completion status and estimated running time for
 run 4, the superseded submission, Rep05 and Rep06, but not for
 Rep09/Rep10, and none of these estimates are substituted for missing
-billed charge. Thus 206 s remains an archived-charge subtotal rather
-than the total QPU usage.
+billed charge. The billed charges of run 4, Rep06, Rep09 and Rep10 were
+later recovered from their result files (Section 5.7), so only the
+superseded submission and Rep05 now lack a billed record.
 
 \subsection{Cross-condition common-mode analysis}
 
@@ -2470,7 +2479,7 @@ and the partition across pulse counts. (ii) An error of $\epsilon
 measured size; this is one to two orders of magnitude below the calibrated RX
 error of the chain (2.1 $\times$ 10\textsuperscript{-4} to 2.0 $\times$
 10\textsuperscript{-3}), so such a miscalibration would not be visible
-in the reported calibration data. (iii) A quasi-static detuning alone, or
+in the reported calibration data, because average-fidelity (randomized-benchmarking) error rates understate coherent errors, which add up coherently when a gate is repeated \cite{b36,b37}. (iii) A quasi-static detuning alone, or
 a static ZZ coupling alone, does not produce the partition: the
 detuning is refocused almost equally by all four-pulse windows, and
 simultaneous $\pi$ pulses leave ZZ unchanged, so ZZ coupling alone
@@ -2507,7 +2516,7 @@ disappear. This was tested in two further executions on ibm\_fez (Rep11,
 job dbm2mp674qds73drf6g0, and Rep12, job dbm34e674qds73drg71g, both on 5
 November 2026 about 30 minutes apart, 2,048 shots, 219 s billed each), with
 the predictions fixed in the analysis script before the first job was
-submitted; Rep12 used a different interleaving seed. The job contains three parts (script
+submitted, as in a pre-registered test \cite{b38}; Rep12 used a different interleaving seed. The job contains three parts (script
 \texttt{hardware\_t2n\_protected\_twin\_v1.py}). (a) Ten conditions at
 the ten trajectory points, interleaved with a recorded seed and measured
 on the same 18 observables as Rep05--Rep10: Bare; XY4 as compiled; XY4 with
@@ -2630,7 +2639,7 @@ q\textsubscript{3} & +0.0005 / +0.0036 & +0.02\% / +0.12\% & $-$0.0000 / $-$0.00
 \end{tabular}
 \end{table*}
 
-The pulse trains measure the error directly (Table 20f). The same-sign
+The pulse trains measure the error directly (Table 20f), by the same principle as error-amplifying gate repetitions \cite{b37}. The same-sign
 trains rotate the Bloch vector in the Y--Z plane, completing a full
 turn by $N$ = 160 on q\textsubscript{0}, while the twin trains stay flat
 on every qubit in both executions (rotation $<$ 3 $\times$
@@ -2721,7 +2730,7 @@ compiled T\textsubscript{4} and T\textsubscript{8} had a \emph{lower}
 $C_{ij}$ RMSE than Bare ($-$21\% and $-$20\%) and protection did not lower
 it further (0.136 to 0.148 and 0.139 to 0.163), so both pre-registered
 $C_{ij}$ tests failed. The $C_{ij}$ part of statements (1) and (3) of
-Section 5.13 is therefore specific to the ibm\_fez chain, whereas the
+Section 5.13 is therefore specific to the ibm\_fez chain (residual ZZ coupling and crosstalk depend on the device design and the qubit pair \cite{b30,b39}), whereas the
 $M_z$ part holds on both devices. The energy reversal also transfers:
 the low energy RMSE of compiled T\textsubscript{4} (0.170, $-$47\%
 against Bare) rose to the XY4 level when protected (0.289 against
@@ -3182,10 +3191,16 @@ NumPy, SciPy and pandas for the revision analyses
 (\texttt{revision/requirements.txt}).
 
 The following items are not in the archive and are identified for
-completeness: the transpiled circuits and calibration snapshot of the
-Section 5.9 diagnostic; calibration snapshots for runs 1--4 and the
-discrete-basis run; the job record of the five-circuit pilot; and the
-provider job-info exports summarized in Table 18. The Rep07 and Rep08
+completeness: the transpiled circuits of the Section 5.9 diagnostic
+(their window timing and transpiler seed match the main batch, Section
+5.9); calibration data for runs 1--3 and the discrete-basis run, which
+ran before the earliest archived snapshot (the calibration in force
+during run 4 and the Section 5.9 diagnostic was reconstructed from the
+dated values of that snapshot); billed charges for the superseded
+submission and Rep05; the job record of the five-circuit pilot; and the
+provider job-info exports summarized in Table 18. The script
+\texttt{a10\_archive\_provenance\_recovery.py} recovers the billed charges
+and the in-force calibration from the archived files. The Rep07 and Rep08
 batches in the archive were prepared but never submitted. Job
 identifiers are listed in Table 18.
 \end{sloppypar}
@@ -3241,6 +3256,12 @@ any agency in the public, commercial or not-for-profit sectors.
 \bibitem{b32} A. M. Childs, Y. Su, M. C. Tran, N. Wiebe and S. Zhu, ``Theory of Trotter error with commutator scaling,'' \emph{Physical Review X} {\bfseries 11}, 011020 (2021). doi:10.1103/PhysRevX.11.011020.
 \bibitem{b33} S. Bravyi, S. Sheldon, A. Kandala, D. C. McKay and J. M. Gambetta, ``Mitigating measurement errors in multiqubit experiments,'' \emph{Physical Review A} {\bfseries 103}, 042605 (2021). doi:10.1103/PhysRevA.103.042605.
 \bibitem{b34} B. Efron and R. J. Tibshirani, \emph{An Introduction to the Bootstrap}. New York, NY, USA: Chapman \& Hall, 1993.
+\bibitem{b35} A. Javadi-Abhari \emph{et al.}, ``Quantum computing with Qiskit,'' arXiv:2405.08810 (2024).
+\bibitem{b36} Y. R. Sanders, J. J. Wallman and B. C. Sanders, ``Bounding quantum gate error rate based on reported average fidelity,'' \emph{New Journal of Physics} {\bfseries 18}, 012002 (2016). doi:10.1088/1367-2630/18/1/012002.
+\bibitem{b37} S. Sheldon, L. S. Bishop, E. Magesan, S. Filipp, J. M. Chow and J. M. Gambetta, ``Characterizing errors on qubit operations via iterative randomized benchmarking,'' \emph{Physical Review A} {\bfseries 93}, 012301 (2016). doi:10.1103/PhysRevA.93.012301.
+\bibitem{b38} B. A. Nosek, C. R. Ebersole, A. C. DeHaven and D. T. Mellor, ``The preregistration revolution,'' \emph{Proceedings of the National Academy of Sciences} {\bfseries 115}, 2600--2606 (2018). doi:10.1073/pnas.1708274114.
+\bibitem{b39} A. Kandala \emph{et al.}, ``Demonstration of a high-fidelity CNOT gate for fixed-frequency transmons with engineered ZZ suppression,'' \emph{Physical Review Letters} {\bfseries 127}, 130501 (2021). doi:10.1103/PhysRevLett.127.130501.
+\bibitem{b40} A. M. Souza, G. A. \'{A}lvarez and D. Suter, ``Robust dynamical decoupling,'' \emph{Philosophical Transactions of the Royal Society A} {\bfseries 370}, 4748--4769 (2012). doi:10.1098/rsta.2011.0355.
 \end{thebibliography}
 
 \IEEEauthorbio{figures/uday_pratap_singh.jpeg}{Dr. Uday Pratap Singh}{is an Associate Professor in Department of Artificial Intelligence and Data Science at Poornima Institute of Engineering \& Technology, Jaipur, India. He has more than 16 years of academic and research experience in Quantum Artificial Intelligence, Machine Learning, climate informatics, environmental modelling, and intelligent systems. His research interests include AI-driven forecasting, computer vision, explainable AI, sustainable AI, and AI applications for healthcare and environmental sustainability. He has published extensively in SCI/Scopus-indexed journals and conferences and has contributed to several funded research projects, patents, and academic initiatives.}

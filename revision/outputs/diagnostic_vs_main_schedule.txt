@@ -1,0 +1,1 @@
+Section 5.9 diagnostic vs main runs: 256/256 DD windows have identical start and end times (dt = 4 ns) in the two schedule checks; transpiler seeds {'hardware_term_resolved_diagnostic_SUBMITTED.py': '12345', 'hardware_rq1_rq2_fractional.py': '12345'}.
