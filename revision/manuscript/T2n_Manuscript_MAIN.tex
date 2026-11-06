@@ -71,29 +71,29 @@
 \corresp{Corresponding author: Rekha Jain (e-mail: rekha.jain@jaipur.manipal.edu).}
 
 \begin{abstract}
-Dynamical decoupling (DD) is usually judged on idle qubits; whether it
-helps an active algorithm can depend on the observable. We insert
-twinned DD (T2n) into the 800-ns window after every step of a four-qubit
-Trotterized Ising circuit on IBM ibm\_fez (fractional gates, no error
-mitigation) and compare it with an idle window (Bare) and XY4 in eight
-executions of the same batch. The transpiler's exact-$\pi$
-simplification turns T4 at $\delta$ = 0 into four identical RX($\pi$)
-pulses and makes T8 non-self-inverting under a pulse-area error, whereas
-XY4 and fractional-angle T4 remain self-inverting. This split predicts
-the most reproducible result: in all eight executions T4 ($\delta$ = 0)
-and T8 raised magnetization RMSE (+28\% to +58\% versus Bare) and
-pair-correlation RMSE (+18\% to +38\%), while XY4 and fractional T4,
-including $\delta$ = $\pm$0.001, lowered magnetization RMSE (40/40
-cases). A pre-registered hardware test, run twice, confirmed the mechanism:
-restoring the designed twin lowered the magnetization RMSE of T4 from
-0.36--0.38 to 0.19 and of T8 from 0.34--0.36 to 0.19--0.20 (XY4 0.163), and pulse
-trains measured per-qubit pulse-area errors of up to 1.5\% that twin
-trains cancel; a reduced repeat on ibm\_marrakesh reproduced the
-magnetization result but not the pair-correlation one. Energy effects were execution-dependent (T4: $-$45.0
-$\pm$ 4.7\% in three primary runs, $-$63\% to +64\% later), and the
-energy advantage of T4 vanished when its twin was restored. T6 gave
-intermediate Z-type errors and no energy benefit. Conclusions are
-limited to this circuit, backend and unmitigated protocol.
+Dynamical decoupling (DD) is usually judged on idle qubits; its effect
+in an active algorithm can depend on the observable. We insert twinned
+DD (T2n) into the 800-ns window after every step of a Trotterized Ising
+circuit on IBM Heron processors (fractional gates, no error mitigation)
+and compare it with an idle window (Bare) and XY4. The transpiler's
+exact-$\pi$ simplification turns T4 at $\delta$ = 0 into four identical
+RX($\pi$) pulses and makes T8 non-self-inverting under a pulse-area
+error, on every device target audited. This predicts the most
+reproducible result: in all eight executions of the same batch, T4 and
+T8 raised magnetization RMSE (+28\% to +58\% versus Bare), while XY4 and
+fractional T4 lowered it (40/40 cases). Pre-registered hardware tests
+confirmed the mechanism: restoring the designed twin, or transpiling at
+optimization level 0, brought T4 and T8 to the XY4 level on ibm\_fez and
+ibm\_marrakesh, and T4 on a six-qubit chain; deliberately injected
+pulse-area errors produced a monotonic dose--response that twin windows
+cancelled; and pulse trains measured per-qubit errors of up to 1.5\%.
+Energy effects were execution-dependent (T4: $-$45.0 $\pm$ 4.7\% in three
+primary runs, $-$63\% to +64\% later), arose partly from cancellation
+between Hamiltonian sectors, and vanished when the twin was restored; a
+programmed-detuning test and Ramsey measurements traced the energy
+variation to kHz-level qubit-frequency offsets that DD suppresses
+fivefold. Conclusions are limited to the tested circuits, devices and
+unmitigated protocol.
 \end{abstract}
 
 \begin{keywords}
@@ -1695,7 +1695,8 @@ provider metrics stored inside its archived result file (field
 discrete-basis run, 9 s for the Section 5.9 diagnostic, 95 s for run 4,
 141 s for Rep06 and 158 s each for Rep09 and Rep10. The original work
 therefore used at least 758 billed seconds, and the revision experiments
-(Rep11--Rep13) a further 523 s (219 + 219 + 85), 1,281 s in total. Two
+(Rep11--Rep15) a further 767 s (219 + 219 + 85 + 153 + 91), 1,525 s in
+total. Two
 jobs have no billed record in any archived file, the superseded
 80-circuit submission and Rep05 (provider estimate 172 s each, Table 18),
 and a five-circuit pilot is recorded only as an approximately 3-s event,
@@ -1759,11 +1760,15 @@ Protected-twin test (Rep12, Section 5.16) &
 dbm34e674qds73drg71g & 2026-11-05 07:37:28 & Completed & 2,048 & 219 / --- \\
 Protected-twin test, ibm\_marrakesh (Rep13, Section 5.17) &
 dbmvuel8ft8s738vkks0 & 2026-11-06 16:24:26 & Completed & 2,048 & 85 / --- \\
+Error injection, opt.\ level 0, six-qubit chain (Rep14, Section 5.18) &
+dbn1ao8ou4as73b3ne5g & 2026-11-06 17:58:58 & Completed & 2,048 & 153 / --- \\
+Detuning test (Rep15, Section 5.19) &
+dbn1ckk4148s73905pv0 & 2026-11-06 18:02:58 & Completed & 2,048 & 91 / --- \\
 Primary replicated dataset (RQ1, RQ2) & 3 fractional runs & --- & --- &
 1,024/run & 147 billed \\
 Original work, all jobs with a billed record (runs 1--4, discrete-basis run, Section 5.9 diagnostic, Rep06, Rep09, Rep10) & --- & --- & --- & --- & 758 billed \\
-Revision experiments (Rep11, Rep12, Rep13) & --- & --- & --- & --- & 523 billed \\
-Total billed record (lower bound; superseded submission and Rep05 have no billed record) & --- & --- & --- & --- & 1,281 billed \\
+Revision experiments (Rep11--Rep15) & --- & --- & --- & --- & 767 billed \\
+Total billed record (lower bound; superseded submission and Rep05 have no billed record) & --- & --- & --- & --- & 1,525 billed \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -2431,8 +2436,8 @@ more weakly because their pulses refocus the detuning. Offsets of a few
 kHz are below the resolution of the reported calibration, so a
 qubit-frequency drift of this size would explain both the sign changes of
 the X-sector bias and why two executions under identical reported
-calibration (run 4 and Rep05, Section 5.9) differed in energy. This is a
-hypothesis supported by simulation; it was not measured. Since the
+calibration (run 4 and Rep05, Section 5.9) differed in energy. The hardware
+test of this explanation is reported in Section 5.19. Since the
 primary runs stored only the total energy, whether the larger energy
 reductions of runs 1--3 also arise from cancellation cannot be
 determined.
@@ -2756,6 +2761,152 @@ q\textsubscript{54} and q\textsubscript{55} the response is not linear in
 $N$, so those two values are indicative. Correlated readout error was
 at most 0.75\%. This is one execution on one chain of a second device.
 
+\subsection{Controlled error injection, optimization level 0 and a six-qubit chain (Rep14)}
+
+The mechanism of Sections 4.6 and 5.16 makes three further predictions
+that do not depend on the hardware's own, unknown pulse-area error.
+First, a coherent error can be \emph{injected} by programming a
+same-sign window of four RX($\pi(1+\eta)$) pulses, which the backend
+executes as RX($-(1-\eta)\pi$) and which leaves a residual
+$R_X(4\pi(\eta-\epsilon))$; the corresponding twin window, with the same
+pulse magnitudes but signs (+,+,$-$,$-$), must cancel it for every
+$\eta$. Second, transpiling at optimization level 0, which kept the
+designed sequences in the transpiler audit (Table 1b), should protect
+T\textsubscript{4} and T\textsubscript{8} without any substitution.
+Third, the effect acts per qubit and per window, so it should appear
+unchanged on a longer chain. All three were tested in one job on
+ibm\_fez (Rep14, job dbn1ao8ou4as73b3ne5g, 6 November 2026, 2,048 shots,
+153 s billed) with the predictions fixed beforehand: the four-qubit
+chain q\textsubscript{0}--q\textsubscript{3} with eleven conditions, a
+six-qubit chain q\textsubscript{0}--q\textsubscript{5} with four
+conditions (exact noiseless reference, 33 observables), five trajectory
+points, and pulse trains in the same job (87 circuits; 1,800 windows
+verified at 800 ns; every window audited as in Section 5.16).
+
+\begin{table*}[!t]
+\centering
+\addtocounter{table}{-1}\renewcommand{\thetable}{20h}
+\caption{Hardware, Rep14 (ibm\_fez, single execution, five trajectory points): controlled injection of a coherent pulse-area error, optimization level 0, and a six-qubit chain. Excess = $M_z$ RMSE minus that of XY4 in the same register.}
+\label{tab:20h}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.3}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.06}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.16}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.13}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.13}}@{}}
+\toprule
+{\bfseries Condition} & {\bfseries $N$} & {\bfseries Window residual (ideal)} & {\bfseries $M_z$ RMSE} & {\bfseries Excess over XY4} & {\bfseries $C_{ij}$ RMSE} & {\bfseries Energy RMSE} \\
+\midrule
+Bare & 4 & --- & 0.240 & +0.096 & 0.210 & 0.323 \\
+XY4, compiled & 4 & 0 & 0.144 & --- & 0.191 & 0.414 \\
+T\textsubscript{4}($\delta$ = 0), compiled & 4 & $R_X(4\pi\epsilon)$ & 0.245 & +0.101 & 0.198 & 0.264 \\
+T\textsubscript{4}($\delta$ = 0), protected & 4 & 0 & 0.153 & +0.009 & 0.191 & 0.413 \\
+Same-sign, $\eta$ = 0.005 & 4 & $R_X(4\pi(\eta-\epsilon))$ & 0.368 & +0.224 & 0.262 & 0.767 \\
+Same-sign, $\eta$ = 0.010 & 4 & $R_X(4\pi(\eta-\epsilon))$ & 0.445 & +0.301 & 0.248 & 0.851 \\
+Same-sign, $\eta$ = 0.020 & 4 & $R_X(4\pi(\eta-\epsilon))$ & 0.501 & +0.357 & 0.230 & 0.938 \\
+Twin, $\eta$ = 0.010 & 4 & 0 & 0.163 & +0.019 & 0.191 & 0.391 \\
+Twin, $\eta$ = 0.020 & 4 & 0 & 0.166 & +0.022 & 0.186 & 0.414 \\
+T\textsubscript{4}($\delta$ = 0), optimization level 0 & 4 & 0 & 0.151 & +0.007 & 0.197 & 0.413 \\
+T\textsubscript{8}, optimization level 0 & 4 & 0 & 0.152 & +0.008 & 0.202 & 0.549 \\
+Bare & 6 & --- & 0.219 & +0.077 & 0.212 & 0.660 \\
+XY4, compiled & 6 & 0 & 0.142 & --- & 0.166 & 0.751 \\
+T\textsubscript{4}($\delta$ = 0), compiled & 6 & $R_X(4\pi\epsilon)$ & 0.248 & +0.106 & 0.165 & 0.442 \\
+T\textsubscript{4}($\delta$ = 0), protected & 6 & 0 & 0.136 & $-$0.006 & 0.162 & 0.757 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+All eleven pre-registered tests passed (Table 20h). The injected error
+produced a monotonic dose--response: the $M_z$ excess over XY4 was
++0.224, +0.301 and +0.357 for $\eta$ = 0.005, 0.010 and 0.020, larger
+than the +0.101 of the compiled T\textsubscript{4} with no injection, and
+the simulation with the pulse-area errors measured in the same job ranks
+the four same-sign conditions identically (Spearman correlation 1.0;
+largest absolute difference 0.21, the model again overestimating at the
+largest dose). The twin windows with the same injected pulse magnitudes
+stayed at the XY4 level (excess +0.019 and +0.022). Transpiling at
+optimization level 0 protected both sequences on hardware
+(T\textsubscript{4} 0.151, T\textsubscript{8} 0.152, XY4 0.144), which
+confirms the simpler mitigation found in the transpiler audit. On the
+six-qubit chain the compiled T\textsubscript{4} again showed an $M_z$
+excess (+0.106) and the protected T\textsubscript{4} did not
+($-$0.006). The pulse trains reproduced the per-qubit errors of
+Rep11--Rep12 on the same qubits ($-$1.44\%, +0.91\%, $-$0.41\% and
++0.03\% on q\textsubscript{0}--q\textsubscript{3}) with flat twin trains.
+In this execution the compiled T\textsubscript{4} at $\delta$ = 0 had an
+$M_z$ RMSE close to Bare (0.245 against 0.240), smaller than in earlier
+executions, while its excess over XY4 remained; the energy RMSE of the
+injected windows was large (0.77--0.94), because a coherent rotation
+large enough to dominate the Z-type error also displaces the X sector.
+The deliberately injected error, of known size and sign, therefore
+behaves exactly like the error the transpiler leaves in the compiled
+windows, and the twin cancels both.
+
+\subsection{Detuning test of the execution dependence of the energy (Rep15)}
+
+Section 5.14 attributed the execution dependence of the energy to a
+kHz-level frequency offset, supported by simulation only. This was
+tested in a second job directly after Rep14 (Rep15, job
+dbn1ckk4148s73905pv0, 2,048 shots, 91 s billed; 51 circuits, 960 windows
+verified). Part A added a programmed detuning $D$ to every window as an
+exact frame rotation RZ($2\pi D g\,\mathrm{dt}$) after each free gap of
+length $g$, which for instantaneous pulses is the exact unitary of a
+static detuning; Bare was run at $D$ = $-$10, $-$5, 0, +5 and +10 kHz and
+XY4 at $-$10, 0 and +10 kHz. Part B measured the intrinsic detuning of
+each qubit by Ramsey interferometry (idle 0--32 $\mu$s, X and Y read out)
+with echo controls. The sign conventions of the programmed and the
+measured detuning are the same, $U = \exp(-i\pi D t Z)$.
+
+\begin{table*}[!t]
+\centering
+\addtocounter{table}{-1}\renewcommand{\thetable}{20i}
+\caption{Hardware, Rep15 (ibm\_fez, single execution): programmed detuning $D$ added as exact frame rotations during the free gaps of every window, and the intrinsic detuning measured by Ramsey on the same chain. X-sector bias = mean of $h_x\sum_i\Delta\langle X_i\rangle$ over five trajectory points. Model: noiseless simulation of the same circuits with $D$ plus the measured intrinsic detuning.}
+\label{tab:20i}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.22}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.14}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.16}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.14}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.17}}
+  >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.17}}@{}}
+\toprule
+{\bfseries Condition} & {\bfseries $D$ (kHz)} & {\bfseries X-sector bias} & {\bfseries Model} & {\bfseries Energy RMSE} & {\bfseries $M_z$ RMSE} \\
+\midrule
+Bare & $-$10 & +0.022 & $-$0.243 & 0.189 & 0.226 \\
+Bare & $-$5 & +0.126 & $-$0.033 & 0.188 & 0.227 \\
+Bare & 0 & +0.279 & +0.172 & 0.275 & 0.239 \\
+Bare & +5 & +0.408 & +0.361 & 0.416 & 0.264 \\
+Bare & +10 & +0.497 & +0.530 & 0.495 & 0.283 \\
+XY4 & $-$10 & $-$0.194 & $-$0.019 & 0.397 & 0.156 \\
+XY4 & 0 & $-$0.124 & +0.060 & 0.340 & 0.150 \\
+XY4 & +10 & $-$0.094 & +0.137 & 0.322 & 0.149 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Three of the four pre-registered tests passed and one was inconclusive.
+(P1) The Bare X-sector bias rose monotonically with the programmed
+detuning (Table 20i), with a slope of +0.025 per kHz against +0.039 per
+kHz in the model of the same circuits (ratio 0.63, within the
+pre-registered factor of two), and over $\pm$10 kHz the Bare energy RMSE
+moved from 0.19 to 0.50, which spans most of the range found between
+executions in Section 5.13 (0.15--0.61). (P2) XY4 was five times less
+sensitive (slope +0.005 per kHz). (P4) The echo controls stayed flat
+(largest echo phase 0.16 rad). (P3) The Ramsey fits gave intrinsic
+detunings of $-$9.3, +4.1 and +19.7 kHz on q\textsubscript{1}--q\textsubscript{3},
+offsets of exactly the size the simulation requires and not visible in
+the reported calibration; on q\textsubscript{0}, whose T\textsubscript{2}
+is the shortest of the chain, the Ramsey contrast decayed below the
+pre-registered threshold, so the test of whether the programmed offset
+that nulls the Bare X-sector bias equals minus the mean intrinsic
+detuning is inconclusive. The execution dependence of the energy is
+therefore traced, with direct hardware evidence, to qubit-frequency
+offsets of a few to tens of kHz that the idle Bare windows do not
+refocus and that DD suppresses; their size on the earlier execution days
+cannot be measured retrospectively.
+
 \section{Discussion}
 
 \subsection{What reproduces and what does not}
@@ -2792,8 +2943,11 @@ detuning offset or from ZZ-induced phases, leaves $\langle$Z$\rangle$ and $\lang
 but rotates $\langle$X$\rangle$ into $\langle$Y$\rangle$. A phase that differs between execution groups
 would change the energy and leave the Z-type observables reproducible,
 and sequences that refocus that phase differently would be affected
-differently. This remains a hypothesis: no Ramsey data were taken, and
-the primary runs stored only total energy. The later term-resolved
+differently. Section 5.19 tests this directly: a programmed detuning moved the Bare
+X-sector bias monotonically, XY4 was five times less sensitive, and
+Ramsey measurements found intrinsic offsets of 4--20 kHz; the size of
+the offsets on the earlier execution days cannot be measured
+retrospectively, and the primary runs stored only total energy. The later term-resolved
 diagnostics measure $\langle$X\textsubscript{i}$\rangle$, $\langle$Y\textsubscript{i}$\rangle$,
 $\langle$Z\textsubscript{i}$\rangle$ and ZZ\textsubscript{ij}, so they show
 reproducibility of the residual but do not directly test the phase
@@ -2899,8 +3053,9 @@ cheap and should precede any hardware comparison of DD sequences.
 Where the twin structure must survive, it can be protected by
 replacing the window operations after transpilation, as in Section 5.16
 (tested on hardware), by transpiling at optimization level 0, which kept
-every designed sequence in the transpiler audit (Table 1b; not tested on
-hardware, and it disables the other optimizations of the circuit), or by
+every designed sequence in the transpiler audit (Table 1b) and protected
+T\textsubscript{4} and T\textsubscript{8} on hardware (Section 5.18),
+although it disables the other optimizations of the circuit, or by
 programmed angles that the level-1 transpiler does not simplify (our
 $\delta$ = $\pm$0.001 conditions, which levels 2 and 3 do simplify). (2) Choose the sequence for the
 observable. For Z-basis observables ($M_z$, $C_{ij}$) the
@@ -3010,7 +3165,10 @@ The non-self-inverting compiled windows cause the Z-type partition & Measured (R
 Coherent pulse-area errors exist and the twin cancels them & Measured (Rep11, Rep12 pulse trains: $\lvert\epsilon\rvert$ = 0.3--1.5\% on q\textsubscript{0}--q\textsubscript{2}, reproducible to 0.1 point) & Measurement embedded in the circuit context \\
 Lower energy RMSE of compiled T4(0)/T8 comes from the same coherent error & Measured (Rep11, Rep12) & Other days \\
 Low energy RMSE of T4($\delta$ = 0) arises partly from sector cancellation & Measured in Rep05/Rep06; unknown for runs 1--3 & Term-resolved repeat of runs 1--3 protocol \\
-Execution-dependent energy from a kHz-level frequency (detuning) offset & Supported by simulation (5--10 kHz reproduces the sign and size of the X-sector bias; DD 3.6$\times$ less sensitive) & Ramsey measurement and programmed-detuning test on the chain in the same job \\
+Execution-dependent energy from a kHz-level frequency (detuning) offset & Measured (Rep15: Bare X-sector bias monotonic in programmed detuning, XY4 5$\times$ less sensitive; Ramsey offsets 4--20 kHz; zero-crossing test inconclusive) & Repeat on several days with Ramsey on every qubit \\
+A deliberately injected coherent error behaves like the compiled one and the twin cancels it & Measured (Rep14: monotonic dose--response, twin flat; 1 execution) & More executions \\
+Optimization level 0 protects T4 and T8 on hardware & Measured (Rep14, 1 execution) & Other devices \\
+The $M_z$ effect and its removal hold on a six-qubit chain & Measured (Rep14, 1 execution) & Longer chains \\
 The compiler rewrite is not specific to ibm\_fez, the chain or the register size & Supported (transpiler audit, Table 1b: 8 device targets, 3 chains, $N$ = 4, 6, 8) & --- \\
 Protection removes the $M_z$ excess on a second device & Measured (Rep13, ibm\_marrakesh, 1 execution) & More devices and executions \\
 Compiled T4(0)/T8 raise $C_{ij}$ RMSE above Bare & Measured on ibm\_fez (10/10); not reproduced on ibm\_marrakesh (Rep13) & Chain- and device-dependence of the ZZ sector \\
@@ -3047,8 +3205,9 @@ no measured effect size is claimed to transfer to other chains, other
 backends, larger registers, other window lengths, or mitigated
 execution. The transpiler audit of Table 1b shows that the compiled
 windows, and hence the mechanism, are the same on other Heron and Eagle
-targets, chains and register sizes, and the reduced hardware test on ibm\_marrakesh (Section 5.17) reproduced
-the $M_z$ result but not the $C_{ij}$ result; beyond that single
+targets, chains and register sizes, the reduced hardware test on ibm\_marrakesh (Section 5.17) reproduced
+the $M_z$ result but not the $C_{ij}$ result, and the six-qubit test
+(Section 5.18) is a single execution on one chain; beyond that single
 execution on one chain, the size of the effect on other devices was not
 measured. The eight executions of the eight-condition batch were taken
 between 20 and 29 September 2026 on one device; they show which effects reproduce within
@@ -3133,7 +3292,10 @@ measured per-qubit pulse-area errors of up to 1.5\% that the twin
 cancels. A reduced repeat on ibm\_marrakesh reproduced the magnetization
 result and the energy reversal; the pair-correlation excess seen on
 ibm\_fez did not appear there, so that part of the result is device- or
-chain-specific. The ``rotation-angle sensitivity'' of T4 is
+chain-specific. Injecting a known coherent error produced the predicted
+dose--response, which twin windows cancelled, transpiling at
+optimization level 0 protected T4 and T8 on hardware, and the
+magnetization result held on a six-qubit chain. The ``rotation-angle sensitivity'' of T4 is
 accordingly a step between the compiled exact-$\pi$ train and the
 signed fractional trains, not a graded response to the size of $\delta$;
 the programmed $\pm\delta$ offsets are executed as under-rotations of
@@ -3147,7 +3309,10 @@ and term-resolved data show that a low energy RMSE can result from
 cancellation between Hamiltonian sectors and that the execution
 dependence is carried by the X sector. In the protected-twin test the
 energy advantage of T4 disappeared when its twin was restored, so it
-was produced by the same coherent error. No energy ranking is claimed.
+was produced by the same coherent error. A programmed-detuning test and
+Ramsey measurements traced the execution dependence to qubit-frequency
+offsets of a few to tens of kHz, which the idle Bare windows do not
+refocus and DD suppresses about fivefold. No energy ranking is claimed.
 
 Fourth, axis diversity and higher order did not by themselves improve
 performance: the two T6 replicates gave no energy benefit over Bare
@@ -3185,7 +3350,10 @@ results (CSV, JSON), audits, the driver patch \texttt{patch\_add\_t6.py},
 the family check \texttt{t2n\_family\_check\_t6.py}, the analysis scripts
 \texttt{t2n\_mechanism\_analysis\_v1\_REP09/REP10.py} and their logs,
 and an unsubmitted T6 test batch (\texttt{rept6test}); \emph{Rep11 and
-Rep12 protected-twin tests, and the reduced Rep13 test on ibm\_marrakesh}: the script \texttt{hardware\_t2n\_protected\_twin\_v1.py},
+Rep12 protected-twin tests, the reduced Rep13 test on ibm\_marrakesh, and
+the Rep14 (injection, optimization level 0, six qubits) and Rep15
+(detuning) tests}: the scripts \texttt{hardware\_t2n\_injection\_v1.py},
+\texttt{hardware\_t2n\_detuning\_v1.py} and their analyses, and the script \texttt{hardware\_t2n\_protected\_twin\_v1.py},
 its QPY circuits, window audit, schedule check, interleave order,
 calibration snapshot, results (main, pulse-train and readout CSV, JSON),
 job audit and the analysis \texttt{t2n\_protected\_twin\_analysis\_v1.py}

@@ -76,4 +76,14 @@ The results are in the manuscript as Section 5.16 (Tables 20e, 20f). The scripts
 
 Job `dbmvuel8ft8s738vkks0` ran on chain 52–55 and was billed 85 s. Restoring the twin removed the Mz excess: T4 went from 0.297 to 0.112 and T8 from 0.291 to 0.101, against 0.101 for XY4. The energy reversal reproduced, and the twin trains were flat. The Cij excess did **not** reproduce: on this chain compiled T4 and T8 are below Bare. The results are in Section 5.17 (Table 20g).
 
-Total QPU time used in this revision: 219 + 219 + 85 = 523 s. A job submitted to ibm_kingston was cancelled before it ran and was not charged.
+QPU time for Rep11–Rep13: 219 + 219 + 85 = 523 s. A job submitted to ibm_kingston was cancelled before it ran and was not charged.
+
+## Student-account experiments (Rep14, Rep15), done
+
+Both ran on ibm_fez, about 4 minutes apart.
+
+* **Rep14** (`dbn1ao8ou4as73b3ne5g`, 153 s): error injection, optimization level 0 and a 6-qubit chain. All 11 pre-registered tests passed. The injected error gave a monotonic dose–response, and the twin windows cancelled it. Level 0 protected T4 and T8. The 6-qubit chain reproduced the effect. Section 5.18, Table 20h.
+* **Rep15** (`dbn1ckk4148s73905pv0`, 91 s): programmed detuning plus Ramsey. Three tests passed and one was inconclusive. Bare's X-sector bias follows the detuning, and XY4 is 5× less sensitive. Ramsey measured offsets of 4–20 kHz. q0's Ramsey contrast was too low for the zero-crossing test. Section 5.19, Table 20i.
+
+Revision QPU time in total: 767 s. Overall billed record: 1,525 s (a lower bound). About 356 s remain on the student account.
+
