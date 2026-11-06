@@ -1,0 +1,207 @@
+[
+  {
+    "step": 8,
+    "conditions": [
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      }
+    ]
+  },
+  {
+    "step": 16,
+    "conditions": [
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      }
+    ]
+  },
+  {
+    "step": 24,
+    "conditions": [
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      }
+    ]
+  },
+  {
+    "step": 32,
+    "conditions": [
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      }
+    ]
+  },
+  {
+    "step": 40,
+    "conditions": [
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed T8 phases -> predicted drop to XY4 level"
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "idle baseline"
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0,
+        "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0,
+        "role": "as in all previous executions (self-inverting as compiled)"
+      }
+    ]
+  }
+]

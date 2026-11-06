@@ -1,0 +1,93 @@
+{
+  "experiment": "T2n protected-twin test of the compiled-window hypothesis",
+  "protocol_version": "protected_twin_v1_reduced",
+  "backend": "ibm_marrakesh",
+  "fake_backend": false,
+  "physical_chain": [
+    52,
+    53,
+    54,
+    55
+  ],
+  "rx_duration_dt": 9,
+  "design": "reduced",
+  "trajectory_steps": [
+    8,
+    16,
+    24,
+    32,
+    40
+  ],
+  "conditions": [
+    {
+      "method": "bare",
+      "variant": "compiled",
+      "delta": 0.0,
+      "role": "idle baseline"
+    },
+    {
+      "method": "xy4",
+      "variant": "compiled",
+      "delta": 0.0,
+      "role": "as in all previous executions (self-inverting as compiled)"
+    },
+    {
+      "method": "t4",
+      "variant": "compiled",
+      "delta": 0.0,
+      "role": "compiled XXXX (not self-inverting) -> predicted high Z-type error"
+    },
+    {
+      "method": "t4",
+      "variant": "protected",
+      "delta": 0.0,
+      "role": "designed twin +,+,-,- -> predicted drop to XY4 level"
+    },
+    {
+      "method": "t8",
+      "variant": "compiled",
+      "delta": 0.0,
+      "role": "compiled X-only T8 (not self-inverting) -> predicted high Z-type error"
+    },
+    {
+      "method": "t8",
+      "variant": "protected",
+      "delta": 0.0,
+      "role": "designed T8 phases -> predicted drop to XY4 level"
+    }
+  ],
+  "eps_train_N": [
+    0,
+    32,
+    64,
+    96,
+    128,
+    160
+  ],
+  "n_main": 30,
+  "n_eps": 12,
+  "n_readout": 16,
+  "n_total": 58,
+  "interleave_seed": 20261118,
+  "runtime": {
+    "shots": 2048,
+    "resilience_level": 0,
+    "runtime_dd": false,
+    "twirling_gates": false,
+    "twirling_measurement": false
+  },
+  "validation": {
+    "windows_checked": 720,
+    "max_window_error_ns": 1.1368683772161603e-13,
+    "window_audit_rows": 30
+  },
+  "provenance": {
+    "prepared_utc": "2026-11-06T16:24:10.838229+00:00",
+    "driver": "/Users/druday/TwinQ/twinq/hardware_rq1_rq2_fractional_v2.py",
+    "driver_sha256": "0e2355a59713479b64bd34c158f4dfffce339137b8737b571b85bb54aae82e43",
+    "pipeline_sha256": "9eb599fc5b4251671790fb56572fe34603df81a8c40d58879741c17781631b22",
+    "script_sha256": "a8c2f3a1267215b793155de978e49fbc7c9915af3bdaf0dbc5949c1c685c1dac",
+    "qpy_sha256": "83ef41c4e0d80e8a9028a9565d55b9a35e57f9e2bf1412d67413b2761d7cd0da"
+  },
+  "qpu_submission": false
+}

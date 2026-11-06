@@ -1,0 +1,5 @@
+job_id=dbmvuel8ft8s738vkks0
+backend=ibm_marrakesh
+status=DONE
+pubs_returned=58
+provider_usage={'usage': 85, 'metrics': {'caller': 'qiskit_ibm_runtime~estimator.py', 'qiskit_version': 'qiskit_ibm_runtime-0.49.0,qiskit-2.5.0*', 'timestamps': {'created': '2026-11-06T16:24:26.667162Z', 'finished': '2026-11-06T16:26:11.712429Z', 'running': '2026-11-06T16:24:29.280797Z'}, 'usage': {'qpu_charge_time_seconds': 85, 'value': 1.409312, 'unit': 'resource_units', 'status': 'complete', 'details': [{'value': 1.409312, 'unit': 'resource_units', 'metric': {'id': 'caffe3ca-729c-5750-8777-df63bbf8bfd9', 'value': 85}}]}, 'circuits_execution_time_ns': 82572974592}}
