@@ -10,13 +10,17 @@ Outputs in <tag>_analysis/: condition_summary.csv, eps_fit.csv, dose_response.cs
 prediction_tests.csv, summary.json; a compact report is printed.
 
 Pre-registered predictions (fixed before data):
- P1 Mz excess of the same-sign windows over XY4 grows monotonically with the net
-    per-window rotation |4*pi*(eta - eps_eff)| (compiled XXXX counts as eta = 0 with
-    residual +4*pi*eps; injected windows use -(1-eta)pi pulses, residual 4*pi*(eta - eps)).
-    eps_eff = mean pulse-area error of the N = 4 chain measured by the pulse trains of the
-    same job. Monotonic within a tolerance of 0.02 in RMSE. The model prediction (per-qubit
-    eps, 50-kHz quasi-static detuning, executed gate lists) is reported alongside (P1-model:
-    Spearman rank correlation hardware vs model >= 0.8).
+ P1a every same-sign injected window (eta = 0.005, 0.010, 0.020) has an Mz excess over
+     XY4 > 0.05 (a nonzero net rotation acts on every qubit).
+ P1b paired: at eta = 0.010 and 0.020 the same-sign window exceeds the twin window with the
+     same pulse magnitude by > 0.05 in Mz RMSE (same pulses, only the signs differ).
+ P1c the model (executed gate lists, per-qubit eps measured by the pulse trains of the same
+     job, 50-kHz quasi-static detuning) ranks the four same-sign conditions (compiled XXXX and
+     eta = 0.005, 0.010, 0.020) like the hardware: Spearman >= 0.8.
+ P1-mono (informative only, not a pass/fail criterion): monotonic ordering in the mean-field
+     dose |4*pi*(eta - eps_eff)|. This is not expected to hold when the per-qubit eps have
+     mixed signs or when the accumulated rotation over 40 windows exceeds pi; the offline
+     synthetic test fails it even on model-generated data, so it is reported, not tested.
  P2 twin-injection windows (eta = 0.010, 0.020): Mz RMSE within XY4 +/- 0.03.
  P3 optimization-level-0 T4 and T8: Mz RMSE within XY4 +/- 0.03.
  P4 N = 6: compiled T4 Mz excess over XY4 > 0.05, protected T4 within XY4 +/- 0.03.
@@ -128,6 +132,8 @@ def main():
         dose.append({"condition": f"N4:t4:inject_same:eta={eta:+.4f}", "eta": eta,
                      "net_rad": 4 * math.pi * abs(eta - eps_eff)})
     dose = pd.DataFrame(dose)
+    dose["rms_net_rad_per_qubit"] = [4 * math.pi * float(np.sqrt(np.mean((eps_q if e_ == 0 else (e_ - eps_q)) ** 2)))
+                                     for e_ in dose.eta]
     dose["Mz_excess_hw"] = [g(s4, c) - xy4 for c in dose.condition]
 
     if not a.no_model:
@@ -143,14 +149,22 @@ def main():
     dose.to_csv(out / "dose_response.csv", index=False)
 
     tests = []
+    same = [g(s4, f"N4:t4:inject_same:eta={e_:+.4f}") - xy4 for e_ in (0.005, 0.010, 0.020)]
+    tests.append(dict(test="P1a", statement="every same-sign injected window: Mz excess over XY4 > 0.05",
+                      value=" ".join(f"{x:+.3f}" for x in same), result="PASS" if min(same) > 0.05 else "FAIL"))
+    for e_ in (0.010, 0.020):
+        dpair = g(s4, f"N4:t4:inject_same:eta={e_:+.4f}") - g(s4, f"N4:t4:inject_twin:eta={e_:+.4f}")
+        tests.append(dict(test="P1b", statement=f"same-sign minus twin at eta={e_} > 0.05 (Mz RMSE)",
+                          value=f"{dpair:+.3f}", result="PASS" if dpair > 0.05 else "FAIL"))
+    if "Mz_excess_model" in dose:
+        rho = pd.Series(dose.Mz_excess_hw.values).rank().corr(pd.Series(dose.Mz_excess_model.values).rank())
+        tests.append(dict(test="P1c", statement="model ranks the 4 same-sign conditions like hardware (Spearman >= 0.8)",
+                          value=f"{rho:.2f}; max |hw-model| = {np.max(np.abs(dose.Mz_excess_hw - dose.Mz_excess_model)):.3f}",
+                          result="PASS" if rho >= 0.8 else "FAIL"))
     d = dose.sort_values("net_rad")
     mono = bool(all(b_ >= a_ - 0.02 for a_, b_ in zip(d.Mz_excess_hw, d.Mz_excess_hw.iloc[1:])))
-    tests.append(dict(test="P1", statement="Mz excess of same-sign windows monotonic in |4pi(eta-eps_eff)| (tol 0.02)",
-                      value=" ".join(f"{x:.3f}" for x in d.Mz_excess_hw), result="PASS" if mono else "FAIL"))
-    if "Mz_excess_model" in dose:
-        rho = pd.Series(dose.Mz_excess_hw).rank().corr(pd.Series(dose.Mz_excess_model).rank())
-        tests.append(dict(test="P1-model", statement="rank agreement hardware vs model (Spearman >= 0.8)",
-                          value=f"{rho:.2f}", result="PASS" if rho >= 0.8 else "FAIL"))
+    tests.append(dict(test="P1-mono", statement="(informative) monotonic in mean-field dose |4pi(eta-eps_eff)|",
+                      value=" ".join(f"{x:.3f}" for x in d.Mz_excess_hw), result="yes" if mono else "no (expected; see docstring)"))
     for eta in (0.010, 0.020):
         v = g(s4, f"N4:t4:inject_twin:eta={eta:+.4f}")
         tests.append(dict(test="P2", statement=f"twin injection eta={eta} within XY4 +/- {BAND}",
