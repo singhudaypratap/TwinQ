@@ -14,6 +14,11 @@ for f in ["MAIN", "SUPPLEMENTARY"]:
     new = (src/f"T2n_Manuscript_{f}.tex").read_text()
     fix = lambda t: t.replace("($-$$\\pi$, $\\pi${]}", "$(-\\pi, \\pi]$").replace("$$", "")  # merge touching inline math; no display $$ in these files
     old, new = fix(old), fix(new)
+    # references removed in the revision (no verified published version): drop them from deleted text
+    def dropref(m):
+        keys = [k for k in m.group(1).split(",") if k.strip() not in ("b15", "b17")]
+        return ("\\cite{" + ",".join(keys) + "}") if keys else ""
+    old = re.sub(r"~?\\cite\{([^}]*)\}", dropref, old)
     table = {}
     def sub(m):
         k = m.group(0)
