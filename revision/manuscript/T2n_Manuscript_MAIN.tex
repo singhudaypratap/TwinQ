@@ -54,7 +54,7 @@
 \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
 \doi{10.1109/ACCESS.2026.0000000}
 
-\title{Twinned Dynamical Decoupling in an Active Trotterized Ising Circuit on an IBM Heron Processor: Compilation, Observable-Dependent Effects, and the Limits of Higher-Order Sequences}
+\title{Twinned Dynamical Decoupling in Active Trotterized Ising Circuits on IBM Heron Processors: Compilation, Observable-Dependent Effects, and the Limits of Higher-Order Sequences}
 
 \author{\uppercase{Uday Pratap Singh}\authorrefmark{1},
 \uppercase{Bersha Kumari}\authorrefmark{2},
@@ -67,8 +67,8 @@
 \tfootnote{This work received no specific grant or funding from any agency in the public, commercial or not-for-profit sectors.}
 
 \markboth
-{Singh \headeretal: Twinned Dynamical Decoupling in an Active Trotterized Ising Circuit on an IBM Heron Processor}
-{Singh \headeretal: Twinned Dynamical Decoupling in an Active Trotterized Ising Circuit on an IBM Heron Processor}
+{Singh \headeretal: Twinned Dynamical Decoupling in Trotterized Ising Circuits on IBM Heron Processors}
+{Singh \headeretal: Twinned Dynamical Decoupling in Trotterized Ising Circuits on IBM Heron Processors}
 
 \corresp{Corresponding author: Rekha Jain (e-mail: rekha.jain@jaipur.manipal.edu).}
 
@@ -76,27 +76,27 @@
 Dynamical decoupling (DD) is usually judged on idle qubits; its effect
 in an active algorithm can depend on the observable. We insert twinned
 DD (T2n) into the 800-ns window after every step of a Trotterized Ising
-circuit on IBM Heron processors (fractional gates, no error mitigation)
-and compare it with an idle window (Bare) and XY4. The transpiler's
+circuit on IBM Heron processors and compare it with an idle window (Bare) and XY4. The transpiler's
 exact-$\pi$ simplification turns T4 at $\delta$ = 0 into four identical
 RX($\pi$) pulses and makes T8 non-self-inverting under a pulse-area
 error, on every device target audited. This predicts the most
 reproducible result: in all eight executions of the same batch, T4 and
 T8 raised magnetization RMSE (+28\% to +58\% versus Bare), while XY4 and
-fractional T4 lowered it (40/40 cases). Pre-registered hardware tests in
+fractional T4 lowered it (40/40 cases). A 0.1\% angle offset removed the
+excess as fully as a 20\% offset, so T4 shows no graded rotation-angle
+sensitivity. Pre-registered hardware tests in
 eleven further executions on ibm\_fez and ibm\_marrakesh confirmed the
 mechanism: restoring the designed twin, or transpiling at
 optimization level 0, brought T4 and T8 to the XY4 level, also on
-six-qubit chains; deliberately injected
-pulse-area errors produced a monotonic dose--response that twin windows
-cancelled; and pulse trains measured per-qubit errors of up to 1.5\%.
+six-qubit chains; twin windows cancelled deliberately injected
+pulse-area errors; and pulse trains measured per-qubit errors of up to 1.5\%.
 Energy effects were execution-dependent (T4: $-$45.0 $\pm$ 4.7\% in three
 primary runs, $-$63\% to +64\% later), arose partly from cancellation
 between Hamiltonian sectors, and vanished when the twin was restored; a
-programmed-detuning test with Ramsey measurements, repeated on both
-devices, traced the energy variation to kHz-level qubit-frequency
+programmed-detuning test with Ramsey measurements on both devices
+traced the energy variation to kHz-level qubit-frequency
 offsets that DD suppresses five- to sevenfold. Conclusions are limited to the tested circuits, devices and
-unmitigated protocol.
+unmitigated fractional-gate protocol.
 \end{abstract}
 
 \begin{keywords}
@@ -1830,8 +1830,8 @@ optimization level 0 protected T4 and T8 on hardware, and the
 magnetization result held on six-qubit chains. Six further executions on
 both devices replicated these results, with four narrow or informative
 test failures reported in full; across all 24 compiled T4/T8 cases the
-compiled window raised the Z- or Y-sector error above XY4. The
-``rotation-angle sensitivity'' of T4 is accordingly a step between the
+compiled window raised the Z- or Y-sector error above XY4. What the
+earlier version called the rotation-angle sensitivity of T4 is accordingly a step between the
 compiled exact-$\pi$ train and the signed fractional trains, not a
 graded response to the size of $\delta$; the programmed $\pm\delta$
 offsets are executed as under-rotations of equal magnitude.

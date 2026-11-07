@@ -12,6 +12,8 @@ names = ("dsub" + "".join(p) for p in itertools.product(string.ascii_letters, re
 for f in ["MAIN", "SUPPLEMENTARY"]:
     old = (src/f"T2n_Manuscript_{f}_v19_original.tex").read_text()
     new = (src/f"T2n_Manuscript_{f}.tex").read_text()
+    fix = lambda t: t.replace("($-$$\\pi$, $\\pi${]}", "$(-\\pi, \\pi]$").replace("$$", "")  # merge touching inline math; no display $$ in these files
+    old, new = fix(old), fix(new)
     table = {}
     def sub(m):
         k = m.group(0)
@@ -22,8 +24,9 @@ for f in ["MAIN", "SUPPLEMENTARY"]:
     old2 = old2.replace("\\begin{document}", defs + "\\begin{document}", 1)
     new2 = new2.replace("\\begin{document}", defs + "\\begin{document}", 1)
     (out/"_old.tex").write_text(old2); (out/"_new.tex").write_text(new2)
-    r = subprocess.run(["latexdiff", f"--preamble={pre}", "--math-markup=coarse", "--graphics-markup=none",
-                        "--append-safecmd=seqsplit,url,texttt,emph", str(out/"_old.tex"), str(out/"_new.tex")],
+    r = subprocess.run(["latexdiff", f"--preamble={pre}", "--math-markup=whole", "--graphics-markup=none",
+                        "--config=PICTUREENV=(?:picture|DIFnomarkup|tabular|tabularx|tabular\\*|algorithmic|algorithm|thebibliography)[\\w\\d*@]*",
+                        "--append-safecmd=seqsplit,url,texttt,emph", "--exclude-textcmd=section,subsection,subsubsection,caption,paragraph", str(out/"_old.tex"), str(out/"_new.tex")],
                        capture_output=True, text=True)
     (out/f"T2n_Manuscript_{f}_HIGHLIGHTED.tex").write_text(r.stdout)
     (out/"_old.tex").unlink(); (out/"_new.tex").unlink()
