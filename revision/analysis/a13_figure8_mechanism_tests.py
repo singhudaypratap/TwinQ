@@ -112,8 +112,8 @@ axc.axhline(0, color=INK2, lw=0.6, ls="--", zorder=1)
 axc.set_xlabel("Programmed detuning $D$ (kHz)")
 axc.set_ylabel("X-sector energy bias")
 axc.set_xticks([-10, -5, 0, 5, 10]); axc.set_ylim(-0.5, 0.55)
-axc.text(10.5, 0.53, "Bare", ha="right", va="top", fontsize=7.5, color=GRAY)
-axc.text(10.5, -0.05, "XY4", ha="right", va="top", fontsize=7.5, color=BLUE)
+axc.text(-10.5, 0.50, "Bare (no DD)", ha="left", va="top", fontsize=7.5, color=GRAY)
+axc.text(5.0, -0.40, "XY4", ha="center", va="top", fontsize=7.5, color=BLUE)
 
 # shared legend (markers / fills)
 h = [Line2D([], [], ls="", marker="o", mfc=INK2, mec=INK2, ms=5, label="ibm_fez"),
