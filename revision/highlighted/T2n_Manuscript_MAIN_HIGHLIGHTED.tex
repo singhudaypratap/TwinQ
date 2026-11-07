@@ -1,7 +1,7 @@
 \documentclass{ieeeaccess}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL highlighted/_old.tex   Sat Nov  7 00:43:03 2026
-%DIF ADD highlighted/_new.tex   Sat Nov  7 00:43:03 2026
+%DIF DEL highlighted/_old.tex   Sat Nov  7 00:49:04 2026
+%DIF ADD highlighted/_new.tex   Sat Nov  7 00:49:04 2026
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
@@ -178,7 +178,7 @@ exact-$\pi$ simplification turns }\DIFaddend T4 \DIFdelbegin \DIFdel{,
 }\DIFdelend \DIFaddbegin \DIFadd{at $\delta$ = 0 into four identical
 RX($\pi$) pulses and makes }\DIFaddend T8 \DIFdelbegin \DIFdel{or T6. Every hardware run is measured against the noiseless
 trajectory }\DIFdelend \DIFaddbegin \DIFadd{non-self-inverting under a pulse-area
-error, on every device target audited. This predicts the most
+error, on every device target audited. This accounts for the most
 reproducible result: in all eight executions }\DIFaddend of the same \DIFdelbegin \DIFdel{digital circuit. Across three primary 1,024-shot
 runs}\DIFdelend \DIFaddbegin \DIFadd{batch}\DIFaddend , T4 and
 T8 \DIFdelbegin \DIFdel{lowered energy RMSE by 45.0 }%DIFDELCMD < \ensuremath{\pm} %%%
@@ -198,12 +198,13 @@ gate-error models could not fully explain. A follow-up two-replicate
 study (Rep09}\DIFdelend \DIFaddbegin \DIFadd{lowered it (40}\DIFaddend /\DIFdelbegin \DIFdel{Rep10) tested T6 (n = 3), the next non-degenerate T2n
 family member: despite being axis-diverse and verified physically
 distinct from T4, T8 and XY4, its energy RMSE (0.601, 0.525) stayed
-close to Bare (0.613, 0.542)and worse than XY4, }\DIFdelend \DIFaddbegin \DIFadd{40 cases). A 0.1\% angle offset removed the
-excess as fully as a 20\% offset, so }\DIFaddend T4 \DIFdelbegin \DIFdel{and }\DIFdelend \DIFaddbegin \DIFadd{shows no graded rotation-angle
+close to Bare (0.613, 0.542) and worse than XY4, }\DIFdelend \DIFaddbegin \DIFadd{40 cases). A 0.1\% angle offset removed the
+excess, as a 20\% offset did, so T4 shows no graded rotation-angle
 sensitivity. Pre-registered hardware tests in
-eleven further executions on ibm\_fez and ibm\_marrakesh confirmed the
+eleven further executions on ibm\_fez and ibm\_marrakesh supported the
 mechanism: restoring the designed twin, or transpiling at
-optimization level 0, brought T4 and }\DIFaddend T8 \DIFdelbegin \DIFdel{in both
+optimization level 0, brought }\DIFaddend T4 and \DIFdelbegin \DIFdel{T8 in
+both
 replicates --- axis diversity alone does not guarantee T2n-family error
 suppression, and performance does not scale monotonically with sequence
 order. The reproducible result is therefore an observable- and
@@ -211,11 +212,12 @@ sequence-dependent residual structure rather than a
 universal ranking of
 DD sequences; replicate-level data, job identifiers and
 uncertainty
-intervals are reported in full}\DIFdelend \DIFaddbegin \DIFadd{to the XY4 level, also on
-six-qubit chains; twin windows cancelled deliberately injected
+intervals are reported in full}\DIFdelend \DIFaddbegin \DIFadd{T8 to the XY4 level, and
+protection also removed the T4 excess on six-qubit chains; twin windows cancelled deliberately injected
 pulse-area errors; and pulse trains measured per-qubit errors of up to 1.5\%.
 Energy effects were execution-dependent (T4: $-$45.0 $\pm$ 4.7\% in three
-primary runs, $-$63\% to +64\% later), arose partly from cancellation
+primary runs, $-$63\% to +2\% in five later runs, +28\% and +64\% in
+two mechanism runs), arose partly from cancellation
 between Hamiltonian sectors, and vanished when the twin was restored; a
 programmed-detuning test with Ramsey measurements on both devices
 traced the energy variation to kHz-level qubit-frequency
@@ -310,11 +312,13 @@ Their transmon experiments (ibm\_torino and an IQM device) reported
 longer measured coherence times than CPMG, UDD and XY-family sequences
 \cite{b16}. \DIFdelbegin \DIFdel{The family first appeared under the name topological dynamical
 decoupling and is called twinned dynamical decoupling in the latest
-revision; we }\DIFdelend \DIFaddbegin \DIFadd{We }\DIFaddend use \dsubaaa{} and ``twinned''. \DIFdelbegin \DIFdel{The same group has
+revision; we use \dsubaaa{} and ``twinned''. The same group has
 since inserted the sequences into the idle intervals of Grover circuits
 with three to six qubits on three Heron generations and compared them
 with CPMG and XY4 . In those studies the
-figures of merit are }\DIFdelend \DIFaddbegin \DIFadd{In that study the
+figures of merit are }\DIFdelend \DIFaddbegin \DIFadd{We follow the notation \dsubaaa{} of \mbox{%DIFAUXCMD
+\cite{b16}}\hskip0pt%DIFAUXCMD
+. In that study the
 figure of merit is }\DIFaddend a preserved population \DIFdelbegin \DIFdel{and an algorithmic success probability.
 }\DIFdelend \DIFaddbegin \DIFadd{on idle qubits.
 }
@@ -883,8 +887,8 @@ first order:
 \DIFdel{\(\Delta_{rel}(O)\  = \ 100\ \left( \frac{{RMSE}_{O}^{method}}{{RMSE}_{O}^{Bare}}\  - \ 1 \right)\ \%.\)
 }\DIFdelend \DIFaddbegin \DIFadd{$-$RX($\theta$), a programmed angle
 (1+$\delta$)$\pi$ with $\delta > 0$ is executed as
-RX($-$}\DIFaddend (\DIFdelbegin \DIFdel{10}\DIFdelend \DIFaddbegin \DIFadd{1$-\delta$)$\pi$), so both signs of $\delta$ produce pulses of
-the same magnitude (1$-\lvert\delta\rvert$}\DIFaddend )\DIFaddbegin \DIFadd{$\pi$ with the order of the
+RX($-$}\DIFaddend (\DIFdelbegin \DIFdel{10}\DIFdelend \DIFaddbegin \DIFadd{1$-\delta$}\DIFaddend )\DIFaddbegin \DIFadd{$\pi$), so both signs of $\delta$ produce pulses of
+the same magnitude (1$-\lvert\delta\rvert$)$\pi$ with the order of the
 signed pair mirrored; no over-rotation was executed in any condition,
 and the two signs are equivalent in the ideal model. (b) In the ideal
 model the T4 window is the identity for every $\delta$
@@ -1021,7 +1025,7 @@ of compilation from the effect of angle size.
 }\DIFaddend 
 
 \DIFdelbegin \DIFdel{\({RMSE}^{2}\  = \ b^{2}\  + \ \sigma^{2},\ \ \ \rho_{O}\  = \ \frac{\sum_{m = 1}^{M}{O_{HW}(t_{m})\ O_{ref}(t_{m})}}{\sum_{m = 1}^{M}{O_{ref}(t_{m})}^{2}}\)
-(12) }\DIFdelend \DIFaddbegin \subsection{Error models and testable predictions}
+(12)}\DIFdelend \DIFaddbegin \subsection{Error models and testable predictions}
 \label{sec:predictions}
 \DIFaddend 
 
@@ -1528,21 +1532,19 @@ all three step sizes. Table 2 gives the Trotter convergence. At $\Delta$t }\DIFd
 \DIFdelbegin \DIFdel{which is }\DIFdelend about a third of the smallest hardware energy RMSE reported below
 (0.24)\DIFdelbegin \DIFdel{, and so digitization is not negligible for the physical
 Ising dynamics. It }\DIFdelend \DIFaddbegin \DIFadd{; it }\DIFaddend does not enter the hardware error metrics, which are all
-measured against the Trotter circuit itself \DIFaddbegin \DIFadd{(Trotter convergence in
+measured against the Trotter circuit itself \DIFdelbegin \DIFdel{. Halving $\Delta$t reduced the
+energy error with an observed order of 1.4 and 1.1,
+consistent with a
+first-order product formula. The manuscript-defined
+mean-\dsubaam{} metric shows clean second-order convergence, with observed orders 2.06 and 2.02 over the successive halvings for this
+initial state and observable set}\DIFdelend \DIFaddbegin \DIFadd{(Trotter convergence in
 Supplementary Table~S1). Layer 2 is a density-matrix
 stress model with synthetic noise (\dsubaak{} = 120 $\mu$s,
 \dsubaal{} = 80 $\mu$s, 200-kHz detuning) fixed before any
 hardware data were taken; it simulated the designed sequences and is
 reported in Supplementary Section~S1}\DIFaddend .
-\DIFdelbegin \DIFdel{Halving $\Delta$t reduced the
-energy error with an observed order of 1.4 and 1.1,
-consistent with a
-first-order product formula. The manuscript-defined
-mean-\dsubaam{} metric shows clean second-order convergence, with observed orders 2.06 and 2.02 over the successive halvings for this
-initial state and observable set.
-}%DIFDELCMD < 
 
-%DIFDELCMD < \begin{table*}[!t]
+\DIFdelbegin %DIFDELCMD < \begin{table*}[!t]
 %DIFDELCMD < \centering
 %DIFDELCMD < \caption{Lie--Trotter convergence against the exact continuous-time evolution up to t = 10 (GPU statevector, no QPU time). \dsubaam{} RMSE uses the manuscript-defined mean over the six ZZ pair correlations before trajectory RMSE.}
 %DIFDELCMD < \label{tab:2}
@@ -1577,10 +1579,10 @@ initial state and observable set.
 %DIFDELCMD < \bottomrule
 %DIFDELCMD < \end{tabular}
 %DIFDELCMD < \end{table*}
-%DIFDELCMD < %%%
-\DIFdelend 
+%DIFDELCMD < 
 
-\DIFdelbegin \DIFdel{The zero-noise equivalence test returned identical trajectories for
+%DIFDELCMD < %%%
+\DIFdel{The zero-noise equivalence test returned identical trajectories for
 Bare, XY4, \dsubaab{} and \dsubaac{} (RMSE against Bare
 and maximum difference both 0.0).
 This is why one reference trajectory
@@ -2092,7 +2094,7 @@ structure (\dsubaac{} is axis-diverse by design).
 
 \begin{table}[!t]
 \centering
-\caption{Hardware. Range of the RMSE change against same-execution Bare (\%) over the eight executions (runs 1--4, Rep05, Rep06, Rep09, Rep10; $\pm$0.001: Rep05--Rep10, both signs), and number of cases lower / higher than Bare.}
+\caption{Hardware. Range of the RMSE change against same-execution Bare (\%) over the eight executions (runs 1--4, Rep05, Rep06, Rep09, Rep10; $\pm$0.1: runs 1--4, both signs; $\pm$0.001: Rep05--Rep10, both signs), and number of cases lower / higher than Bare.}
 \label{tab:cross}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lccc@{}}
@@ -2109,6 +2111,8 @@ T4 ($-$0.2) & $-$35.9 to +112.3 & $-$27.4 to $-$19.9 & $-$11.1 to $-$2.9 \\
  & 2 / 6 & 8 / 0 & 8 / 0 \\
 T4 (+0.2) & $-$25.0 to +120.2 & $-$34.9 to $-$23.3 & $-$12.0 to $-$2.7 \\
  & 3 / 5 & 8 / 0 & 8 / 0 \\
+T4 ($\pm$0.1) & $-$26.5 to +28.8 & $-$34.1 to $-$20.8 & $-$11.5 to $-$4.0 \\
+ & 2 / 6 & 8 / 0 & 8 / 0 \\
 T4 ($\pm$0.001) & $-$14.9 to +130.7 & $-$22.3 to $-$11.3 & $-$2.8 to +5.4 \\
  & 4 / 4 & 8 / 0 & 4 / 4 \\
 \bottomrule
@@ -2289,8 +2293,8 @@ XY4 (0.3112, $-$4.2\%) all lie below Bare (0.3250), although only the
 energy error at }\DIFdelend \DIFaddbegin \DIFadd{. Rep05, Rep06, Rep09 and Rep10, which
 contain }\DIFaddend $\delta$ = \DIFdelbegin \DIFdel{0 with higher values at all four offsets (+7.0\% at
 $-$0.1 up to +31.1\% at +0.2 relative to Bare) . Two differences matter.
-The effects are smaller, and
-with one run and shot-noise intervals of about }\DIFdelend $\pm$\DIFdelbegin \DIFdel{0.04 the \dsubaab{} improvement (difference $-$0.05,
+The effects are smaller, and with one run and
+shot-noise intervals of about }\DIFdelend $\pm$\DIFdelbegin \DIFdel{0.04 the \dsubaab{} improvement (difference $-$0.05,
 interval $-$0.106 to +0.002)does not clearly exclude zero. And XY4 does
 not degrade the energy in this basis.
 The single run therefore
@@ -2794,97 +2798,176 @@ the energy individually, the transverse-field term \dsubaao{} =
 coupling term \dsubaau{} =
 J$\Sigma\langle$\dsubaat{}\dsubaav{}$\rangle$, for the four }\DIFdelend \DIFaddbegin \DIFadd{On ibm\_marrakesh (Rep13) the magnetization result transfers, with a
 larger relative effect: as compiled, \dsubaab{}(}\DIFaddend $\delta$ = 0\DIFdelbegin \DIFdel{conditions at k = 4, 20 }\DIFdelend \DIFaddbegin \DIFadd{)
-and \dsubaac{} raised the $M_z$ RMSE to 0.297 }\DIFaddend and \DIFdelbegin \DIFdel{40 (t = 1, 5, 10}\DIFdelend \DIFaddbegin \DIFadd{0.291, +146\%
-and +141\% against Bare (0.121), and roughly doubled the Y-sector error;
-with the twin restored they fell to 0.112 and 0.101, equal to XY4
-(0.101), and both pre-registered $M_z$ tests passed. The absolute excess
-of the compiled windows over XY4 (0.196 and 0.190) is close to that on
-ibm\_fez (0.15--0.22}\DIFaddend ). \DIFdelbegin \DIFdel{It was one job
+and \dsubaac{} raised the $M_z$ RMSE to 0.297 }\DIFaddend and \DIFdelbegin \DIFdel{40 (t = 1, 5, 10).
+It was one job
 (daqlb42kqcdc73aatlh0) of 12 circuits with 1,024 shots each, created on
 24 September 2026 at 16:53:36 UTC, finished at 16:54:03 UTC and billed
 at 9 s. It is not part of the three-run RQ1/RQ2 aggregation. According
 to the
 author's audit of the submitted script, it used the same
 Hamiltonian, four-qubit chain }%DIFDELCMD < {[}%%%
-\DIFdel{0, }\DIFdelend \DIFaddbegin \DIFadd{The pair correlation does not transfer: on this
-chain the compiled \dsubaab{} and \dsubaac{} had a
-}\emph{\DIFadd{lower}} \DIFadd{$C_{ij}$ RMSE than Bare ($-$21\% and $-$20\%) and protection
-did not lower it further, so both pre-registered $C_{ij}$ tests failed.
-The $C_{ij}$ part of statements (}\DIFaddend 1\DIFdelbegin \DIFdel{, 2, }\DIFdelend \DIFaddbegin \DIFadd{) and (}\DIFaddend 3\DIFdelbegin %DIFDELCMD < {]} %%%
+\DIFdel{0, 1, 2, 3}%DIFDELCMD < {]} %%%
 \DIFdel{on }\emph{\DIFdel{ibm\_fez}}%DIFAUXCMD
 \DIFdel{,
 fractional-gate representation, DD phase definitions, 800 ns windows and fixed-step Lie--Trotter construction as the main study, with an
 identical ideal reference and the same nominal circuit depths. The transpiled diagnostic circuits were not serialized, so their exact
 gate-level equivalence to the main circuits cannot be proven
 retrospectively, and the device calibration at the time was not
-archived}\DIFdelend \DIFaddbegin \DIFadd{) is therefore specific to the
-ibm\_fez chain (residual ZZ coupling and crosstalk depend on the device
-design and the qubit pair \mbox{%DIFAUXCMD
-\cite{b30,b39}}\hskip0pt%DIFAUXCMD
-), whereas the $M_z$ part holds on
-both devices. The pulse trains again showed coherent rotation for the
-same-sign trains and flat twin trains, with smaller pulse-area errors
-($-$0.24\% to +0.49\%), and correlated readout error was at most 0.75\%}\DIFaddend .
+archived.
+}%DIFDELCMD < 
 
-\DIFdelbegin \DIFdel{This execution does not reproduce the energy of the main runs, and it is
+%DIFDELCMD < %%%
+\DIFdel{This execution does not reproduce the energy of the main runs, and it is
 therefore not pooled with them and is not used to rank the sequences. The magnetization and pair-correlation values do reproduce. Across the twelve conditions, the root-mean-square difference between the
 diagnostic value and the three-run mean is 0.035 for }\emph{\DIFdel{M}}%DIFAUXCMD
 \DIFdel{\dsubaae{} and 0.031 for }\emph{\DIFdel{C}}%DIFAUXCMD
 \DIFdel{\dsubaai{}, about twice the run-to-run standard deviation of the
 main runs (0.018
-and 0.013), whereas for the energy it is 0.251, about three times the corresponding run-to-run standard deviation (0.082}\DIFdelend \DIFaddbegin \emph{\DIFadd{Error injection, optimization level 0 and six qubits (Rep14).}}
-\DIFadd{Table~\ref{tab:inject} tests the remaining parts of P-B. All eleven
-pre-registered tests passed. The injected error produced a monotonic
-dose--response: the $M_z$ excess over XY4 was +0.224, +0.301 and +0.357
-for $\eta$ = 0.005, 0.010 and 0.020, larger than the +0.101 of the
-compiled \dsubaab{} with no injection, and the simulation with
-the pulse-area errors measured in the same job ranks the four same-sign
-conditions identically (Spearman correlation 1.0}\DIFaddend ). The \DIFdelbegin \DIFdel{diagnostic
+}\DIFdelend \DIFaddbegin \DIFadd{0.291, +146\%
+and +141\% against Bare (0.121), and roughly doubled the Y-sector error;
+with the twin restored they fell to 0.112 }\DIFaddend and \DIFdelbegin \DIFdel{0.013}\DIFdelend \DIFaddbegin \DIFadd{0.101, equal to XY4
+(0.101}\DIFaddend ), \DIFdelbegin \DIFdel{whereas for the energy it is 0.251, about three times the corresponding run-to-run standard deviation (0.082). The diagnostic
 energy is higher than the three-run mean in 11 of 12 conditions, by 0.37
 on
-average for Bare, 0.20 for XY4, 0.09 for \dsubaab{} }\DIFdelend \DIFaddbegin \DIFadd{twin windows with
-the same injected pulse magnitudes stayed at the XY4 level (+0.019 }\DIFaddend and
-\DIFdelbegin \DIFdel{0.07
-for \dsubaac{}. Its Bare energy error at t = 1 is }\DIFdelend \DIFaddbegin \DIFadd{+0.022). Transpiling at optimization level 0 protected both sequences on
-hardware (\dsubaab{} 0.151, \dsubaac{} 0.152, XY4 0.144).
-On the six-qubit chain the compiled \dsubaab{} again showed an
-$M_z$ excess (+0.106) and the protected \dsubaab{} did not
-(}\DIFaddend $-$\DIFdelbegin \DIFdel{0.11, against
-}\DIFdelend \DIFaddbegin \DIFadd{0.006). The pulse trains reproduced the per-qubit errors of
-Rep11--Rep12 on the same qubits (}\DIFaddend $-$\DIFdelbegin \DIFdel{0.79}\DIFdelend \DIFaddbegin \DIFadd{1.44\%, +0.91\%}\DIFaddend , $-$\DIFdelbegin \DIFdel{0.80 and
-$-$0.53 in the three main runs, and its three-point Bare
-energy RMSE is about 0.10 }\DIFdelend \DIFaddbegin \DIFadd{0.41\% and
-+0.03\%). In this execution the compiled \dsubaab{} had an $M_z$
-RMSE close to Bare (0.245 }\DIFaddend against \DIFdelbegin \DIFdel{0.41 to 0.56. As a consequence the
+average for Bare, 0.20 for XY4, 0.09 for \dsubaab{} }\DIFdelend and \DIFdelbegin \DIFdel{0.07
+for \dsubaac{}. Its Bare energy error at t = 1 is $-$0.11, against
+$-$0.79, }\DIFdelend \DIFaddbegin \DIFadd{both pre-registered $M_z$ tests passed. The absolute excess
+of the compiled windows over XY4 (0.196 and 0.190) is close to that on
+ibm\_fez (0.15--0.22). The pair correlation does not transfer: on this
+chain the compiled \dsubaab{} and \dsubaac{} had a
+}\emph{\DIFadd{lower}} \DIFadd{$C_{ij}$ RMSE than Bare (}\DIFaddend $-$\DIFdelbegin \DIFdel{0.80 and
+}\DIFdelend \DIFaddbegin \DIFadd{21\% and }\DIFaddend $-$\DIFdelbegin \DIFdel{0.53 in the three main runs, and its three-point Bare
+energy RMSE is about 0.10 against 0.41 to 0.56. As a consequence the
 ordering differs: Bare has the lowest three-point energy RMSE here, and
-\dsubaac{} and }\DIFdelend \DIFaddbegin \DIFadd{0.240), while its excess over }\DIFaddend XY4
-\DIFdelbegin \DIFdel{the highest (about 0.30), with
+\dsubaac{} and XY4 the highest (about 0.30), with
 \dsubaac{} overshooting the ideal energy by 0.44 at t = 1.
 }%DIFDELCMD < 
 
 %DIFDELCMD < %%%
-\DIFdel{The disagreement is therefore concentrated in the energy, the only
+\DIFdel{The disagreement is therefore concentrated in the energy,
+the only
 compared quantity that includes the transverse-field term and needs
 measurement in a second basis, and it is largest for the Bare baseline.The Bare energy is the quantity that moved most, so the size of the
 energy advantage of \dsubaab{} and \dsubaac{} over Bare
-(Section 5.2)is established for the three 20 September jobs and should
+(Section 5.2)is established for the three }\DIFdelend 20\DIFdelbegin \DIFdel{September jobs and should
 not be assumed to hold on other days.
 Run 4 (Section 5.8)
 shows the same
 dependence of energy on execution date/run group and the same cross-job
 reproducibility of \dsubaan{} and \dsubaam{}. The cause
 cannot be identified from these data. A change in the device state over the four days, a difference in the executed circuits or in the basis-change path used for the X-type terms are all possible. None is
-demonstrated, and }\DIFdelend \DIFaddbegin \DIFadd{remained. The deliberately injected error, of known size and sign,
+demonstrated, and the calibration data of the later job were not
+archived. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{\%) and protection
+did not lower it further, so both pre-registered $C_{ij}$ tests failed.
+}\DIFaddend The \DIFdelbegin \DIFdel{within-run decomposition is still informative (Table 23, Appendix
+D). The coupling-term error is negative in all twelve rows, including
+Bare. The longitudinal-term error is positive at t = 1 and t = 5 for all
+four conditions . At t = 5 the total energy error of T4 (+0.018}\DIFdelend \DIFaddbegin \DIFadd{$C_{ij}$ part of statements (1}\DIFaddend ) and \DIFdelbegin \DIFdel{T8
+}\DIFdelend (\DIFaddbegin \DIFadd{3) is therefore specific to the
+ibm\_fez chain (residual ZZ coupling and crosstalk depend on the device
+design and the qubit pair \mbox{%DIFAUXCMD
+\cite{b30,b39}}\hskip0pt%DIFAUXCMD
+), whereas the $M_z$ part holds on
+both devices. The pulse trains again showed coherent rotation for the
+same-sign trains and flat twin trains, with smaller pulse-area errors
+(}\DIFaddend $-$\DIFdelbegin \DIFdel{0.003) is close to zero,
+but it comes from cancellation between a
+positive EZ deviation (}\DIFdelend \DIFaddbegin \DIFadd{0.24\% to }\DIFaddend +\DIFdelbegin \DIFdel{0.204 }\DIFdelend \DIFaddbegin \DIFadd{0.49\%), and correlated readout error was at most 0.75\%.
+}
+
+\emph{\DIFadd{Error injection, optimization level 0 and six qubits (Rep14).}}
+\DIFadd{Table~\ref{tab:inject} tests the remaining parts of P-B. All eleven
+pre-registered tests passed. The injected error produced a monotonic
+dose--response: the $M_z$ excess over XY4 was +0.224, +0.301 and +0.357
+for $\eta$ = 0.005, 0.010 and 0.020, larger than the +0.101 of the
+compiled \dsubaab{} with no injection, and the simulation with
+the pulse-area errors measured in the same job ranks the four same-sign
+conditions identically (Spearman correlation 1.0). The twin windows with
+the same injected pulse magnitudes stayed at the XY4 level (+0.019 }\DIFaddend and
++\DIFdelbegin \DIFdel{0.170) and a negative EZZ deviation
+(}\DIFdelend \DIFaddbegin \DIFadd{0.022). Transpiling at optimization level 0 protected both sequences on
+hardware (\dsubaab{} 0.151, \dsubaac{} 0.152, XY4 0.144).
+On the six-qubit chain the compiled \dsubaab{} again showed an
+$M_z$ excess (+0.106) and the protected \dsubaab{} did not
+(}\DIFaddend $-$\DIFdelbegin \DIFdel{0.179 and }\DIFdelend \DIFaddbegin \DIFadd{0.006). The pulse trains reproduced the per-qubit errors of
+Rep11--Rep12 on the same qubits (}\DIFaddend $-$\DIFdelbegin \DIFdel{0.183), with a small EX deviation. A small scalar energy
+error therefore need not mean small errors in each Hamiltonian sector.
+This is a single execution at three times, so it is an illustration of
+the point and not a replicated estimate. It does not identify the physical cause of
+the sector errors, and the energy reconstruction from
+the three sectors agrees with the recorded energy to round-off only
+because the Hamiltonian is
+defined as their sum. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The current archive contains eleven
+submitted hardware jobs by
+identifier: three primary fractional-gate runs, one discrete-basis run,
+the earlier 12-circuit term-resolved diagnostic, run 4, one superseded
+80-circuit mechanism submission, two later 80-circuit mechanism
+diagnostics (Rep05, Rep06),
+and two follow-up 90-circuit T6 mechanism
+diagnostics (Rep09, Rep10, Section 5.12) . Of these, five have retained
+provider-reported job charges totaling 206 s; the charges for run 4, the
+superseded mechanism submission, Rep05, Rep06}\DIFdelend \DIFaddbegin \DIFadd{1.44\%, +0.91\%}\DIFaddend , \DIFdelbegin \DIFdel{Rep09 and Rep10 were not
+retained. The subsequently supplied provider job-info exports do
+preserve creation time, completion status and estimated running time for
+run 4, the superseded submission, Rep05 and Rep06, but not for
+Rep09/Rep10, and none of these estimates are substituted for missing
+billed charge. Thus 206 s remains an archived-charge subtotal rather
+than the total QPU usage.
+}%DIFDELCMD < 
+
+%DIFDELCMD < \subsection{Cross-condition common-mode analysis}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{For each observable and run, the error at each time was averaged over
+the eight conditions to give a common component, and the residual of a
+condition is its error minus that component. This is a descriptive
+decomposition of the recorded trajectories and not a statistical model.
+Because the two execution groups cannot separate execution-group effects
+from condition effects with adequate replication, no significance test
+is attached to this decomposition.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{For Mz and Cij the
+common component carries 83\% to 96\% of the summed
+squared error in every run (Table 29) and is correlated 0.85 to 0.96
+with the negative of the ideal trajectory. The time pattern shared by all conditions is therefore consistent with the ideal oscillation at reduced amplitude, error $\approx$ $-$(1 }\DIFdelend $-$\DIFdelbegin \DIFdel{$\rho$)times the reference, and is the retention-factor description of Section 5.3 rather than evidence for an
+additional hidden component. It also reproduces between execution
+groups: the correlation between the run-4 common component and the mean
+of runs 1 to 3 is 1.00 for Mz and 0.92 for Cij,
+which is consistent with
+a trajectory-linked component and argues against a purely
+execution-date-specific wall-clock pattern. The decomposition is
+descriptive in another sense as well. Applied to a subset of
+near-identical circuits, such as the four T4 conditions with nonzero $\delta$, it removes 94\% to 99\% of the error by construction, and the fraction
+removed from a single condition also depends on which conditions enter
+the mean, so the informative quantities are the
+correlation with the
+reference and the agreement between execution groups, not the
+size of the fraction removed. The negative Cij error follows for
+the same
+reason: }\DIFdelend \DIFaddbegin \DIFadd{0.41\% and
++0.03\%). In this execution the compiled \dsubaab{} had an $M_z$
+RMSE close to Bare (0.245 against 0.240), while its excess over XY4
+remained. The deliberately injected error, of known size and sign,
 therefore behaves like the error the transpiler leaves in the compiled
-windows, and }\DIFaddend the \DIFdelbegin \DIFdel{calibration data of the later job were not
-archived. }\DIFdelend \DIFaddbegin \DIFadd{twin cancels both (Fig.~\ref{fig:mech}(b); full table
+windows, and }\DIFaddend the \DIFdelbegin \DIFdel{ideal Cij is positive at every sampled time and the hardware
+value decays toward zero.
+}\DIFdelend \DIFaddbegin \DIFadd{twin cancels both (Fig.~\ref{fig:mech}(b); full table
 in Supplementary Table~S38).
 }\DIFaddend 
 
-\DIFdelbegin \DIFdel{The within-run decomposition is still informative (Table 23, Appendix
-D). The coupling-term error is negative in all twelve rows, including
-Bare. The longitudinal-term error is positive at t = 1 and t = 5 for all
-four conditions . At t = 5 the total energy error of T4 (+0.018) and }\DIFdelend \DIFaddbegin \begin{table}[!t]
+\DIFdelbegin \DIFdel{The condition-specific trajectory pattern is similar between execution
+groups. The amplitude loss 1 $-$ $\rho$ of each condition (Table 30)agrees
+between runs 1 to 3 and run 4 to within about 0.05 for Mz and 0.10 for
+Cij. Exact-}\DIFdelend \DIFaddbegin \begin{table}[!t]
 \centering
 \caption{Hardware, Rep14 (ibm\_fez, single execution, five points): $M_z$ RMSE and excess over XY4 in the same register; ideal window residual in the second column.}
 \label{tab:inject}
@@ -2917,36 +3000,31 @@ executions on both devices (Supplementary Section~S17)
 replicated these results. On ibm\_marrakesh the compiled
 \dsubaab{} and \dsubaac{} again showed an $M_z$ excess
 over XY4, protected T6 stayed in the band on both chains, the designed T8
-with deliberately under-rotated pulses (0.98$\pi$) stayed at the XY4
-level, and on the six-qubit chain the compiled }\DIFaddend T8 \DIFaddbegin \DIFadd{showed an excess in
+with deliberately under-rotated pulses (0.98}\DIFaddend $\pi$\DIFdelbegin \DIFdel{T4 and }\DIFdelend \DIFaddbegin \DIFadd{) stayed at the XY4
+level, and on the six-qubit chain the compiled }\DIFaddend T8 \DIFdelbegin \DIFdel{lose about 0.8 of the ideal Mz amplitude (0.79
+and 0.77 }\DIFdelend \DIFaddbegin \DIFadd{showed an excess in
 both runs. Two pre-registered band tests failed narrowly, one in each
-run and for different conditions }\DIFaddend (\DIFdelbegin \DIFdel{$-$0.003) is close to zero,
-but it comes from cancellation between a
-positive EZ deviation (+0.204 and +0.170) and a negative EZZ deviation
-($-$0.179 and $-$0.183)}\DIFdelend \DIFaddbegin \DIFadd{protected T8 on six qubits in Rep16,
-0.140 against 0.108; protected T4 on four qubits in Rep18}\DIFaddend , \DIFdelbegin \DIFdel{with a small EX deviation. A small scalar energy
-error therefore need not mean small errors in each Hamiltonian sector.
-This is a single execution at three times, so it is an illustration of
-the point }\DIFdelend \DIFaddbegin \DIFadd{0.116 against
+run and }\DIFaddend for \DIFaddbegin \DIFadd{different conditions (protected T8 on six qubits in Rep16,
+0.140 against 0.108; protected }\DIFaddend T4 \DIFaddbegin \DIFadd{on four qubits in Rep18}\DIFaddend , \DIFdelbegin \DIFdel{0.76 and 0.79 }\DIFdelend \DIFaddbegin \DIFadd{0.116 against
 0.081, down from 0.288 compiled). The pair-correlation behaviour of
 Rep13 was reproduced, and correcting $C_{ij}$ with the pairwise
 assignment matrices measured in the same job did not change the sign of
 any change, so the $C_{ij}$ difference between the two devices is
-reproducible }\DIFaddend and not a \DIFdelbegin \DIFdel{replicated estimate. It does not identify the
-physical cause of the sector errors}\DIFdelend \DIFaddbegin \DIFadd{readout effect. Rep20 passed nine of eleven
-tests: the model ranking failed because the dose--response saturated}\DIFaddend ,
-and the \DIFdelbegin \DIFdel{energy reconstruction from
-the three sectors agrees with the recorded energy to round-off only because the Hamiltonian is defined as their sum}\DIFdelend \DIFaddbegin \DIFadd{compiled \dsubaab{} showed only a small $M_z$ excess
+reproducible and not a readout effect. Rep20 passed nine of eleven
+tests: the model ranking failed because the dose--response saturated,
+and the compiled \dsubaab{} showed only a small $M_z$ excess
 over XY4 (+0.031 on four qubits, +0.010 on six) while its Y-sector error
-was the largest of the whole study (0.50 against 0.18 for XY4)}\DIFaddend .
+was the largest of the whole study (0.50 against 0.18 }\DIFaddend for \DIFdelbegin \DIFdel{T8), against 0.38 to 0.49 for Bare,
+}\DIFdelend XY4\DIFdelbegin \DIFdel{and T4 at any nonzero $\delta$. The
+residuals left after removing the
+common component correlate between the two execution groups at 0.81 to
+0.98 for Mz and 0.69 to 0.92 for Cij. This is the clearest
+sequence-dependent and reproducible effect supported by the two
+execution groups, and it accounts for the step in the Z-type errors
+between $\delta$ }\DIFdelend \DIFaddbegin \DIFadd{).
+}
 
-\DIFdelbegin \DIFdel{The current archive contains eleven submitted hardware jobs by
-identifier: three primary fractional-gate runs, one discrete-basis run,
-the earlier 12-circuit term-resolved diagnostic, run 4, one superseded
-80-circuit mechanism submission, two later 80-circuit mechanism
-diagnostics (Rep05, Rep06), and two follow-up 90-circuit T6 mechanism
-diagnostics (Rep09, Rep10, Section 5.12) . Of these, five have retained
-provider-reported job charges totaling 206 s; the charges for run }\DIFdelend \DIFaddbegin \begin{figure*}[!t]
+\begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{./media/figure8_mechanism_tests.pdf}
 \caption{Hardware. Mechanism tests. (a) Excess RMSE over XY4 in $M_z$ versus the Y sector, for all 24 compiled T4/T8 cases (orange) and 34 self-inverting test windows (blue: protected, twin-injected, optimization level 0, fractional T4); circles ibm\_fez, triangles ibm\_marrakesh, open $N$ = 6. (b) $M_z$ excess over XY4 versus injected pulse-area error $\eta$ for same-sign (orange) and twin (blue, open) windows; circles Rep14, squares Rep20; shaded: XY4 $\pm$ 0.03. (c) X-sector energy bias versus programmed detuning for Bare (gray) and XY4 (blue, open) in Rep15, Rep17, Rep19 and Rep21.}
@@ -2955,128 +3033,52 @@ provider-reported job charges totaling 206 s; the charges for run }\DIFdelend \D
 
 \emph{\DIFadd{The compiled-window signature across all executions.}} \DIFadd{Taking every
 execution that measured the Y sector (Rep05--Rep20, two devices, 24
-compiled \dsubaab{} or \dsubaac{} cases at $N$ = }\DIFaddend 4 \DIFdelbegin \DIFdel{, the superseded mechanism submission, Rep05, Rep06, Rep09 and Rep10 were not
-retained. The subsequently supplied provider job-info exports do
-preserve creation time, completion status and estimated running time for
-run 4, }\DIFdelend \DIFaddbegin \DIFadd{or 6;
-repository file }\texttt{\DIFadd{compiled\_signature\_all\_runs.csv}}\DIFadd{), the
+compiled \dsubaab{} or \dsubaac{} cases at $N$ }\DIFaddend = \DIFdelbegin \DIFdel{0 and nonzero $\delta$ seen in
+both execution groups (Section 6.3). }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The energy behaves differently. In runs 1 to 3 the common component
+carries 85\% to 90\% of the summed squared error , with a mean of $-$0.38
+to $-$0.45 and a correlation of 0.49 to 0.68 with the negative reference.
+In run }\DIFdelend 4 \DIFdelbegin \DIFdel{it carries 55\%, its mean is $-$0.02 and the correlation is 0.19,
+so the shared component itself changed between execution groups (its
+correlation with the earlier mean is 0.77). The amplitude-loss estimate
+for the energy ranges from about +0.5 to $-$0.3 (Table 30), with negative
+values meaning that the hardware energy exceeded the
+ideal one, and it
+is not a clean amplitude measure because the ideal energy varies only
+between 0.76 and 1.14, so a mean offset dominates it. The residuals of
+the energy correlate between the two execution groups only weakly for
+XY4 (0.25}\DIFdelend \DIFaddbegin \DIFadd{or 6;
+repository file }\texttt{\DIFadd{compiled\_signature\_all\_runs.csv}}\DIFaddend ), \DIFdelbegin \DIFdel{T4 }\DIFdelend \DIFaddbegin \DIFadd{the
 compiled window raised the $M_z$ RMSE above XY4 in 24 of 24 cases (by
-more than 0.05 in 22) and }\DIFaddend the \DIFdelbegin \DIFdel{superseded submission, }\DIFdelend \DIFaddbegin \DIFadd{Y-sector RMSE above XY4 in 24 of 24 cases
-(by at least 0.047) (Fig.~\ref{fig:mech}(a)). It raised the $M_z$ RMSE
+more than 0.05 in 22) and the Y-sector RMSE above XY4 in 24 of 24 cases
+(by }\DIFaddend at \DIFaddbegin \DIFadd{least 0.047) (Fig.~\ref{fig:mech}(a)). It raised the $M_z$ RMSE
 above Bare in 22 of 24 cases; the two exceptions are the Rep20 cases
 above, in which the coherent rotation left by the compiled window
 appeared mainly in the Y sector. How the uncancelled rotation divides
 between the Z and Y sectors depends on its size and sign on each qubit,
 which differ between days; that it is present does not. Over all of
 Rep11--Rep21 there were 76 pre-registered tests: 66 passed, 8 failed and
-2 were inconclusive (Supplementary Table~S40).
+2 were inconclusive (Supplementary Sections~S14--S17, Tables~S35 and S37--S40).
 }
 
 \subsection{The energy: sector cancellation and frequency offsets}
 \label{sec:energy}
 
 \emph{\DIFadd{Sector decomposition.}} \DIFadd{Evaluating (\ref{eq:sector}) from the
-measured terms of }\DIFaddend Rep05 and Rep06 \DIFdelbegin \DIFdel{, but not for
-Rep09/Rep10, and none of these estimates are substituted for missing
-billed charge. Thus 206 s remains an archived-charge subtotal rather
-than the total QPU usage. }%DIFDELCMD < 
-
-%DIFDELCMD < \subsection{Cross-condition common-mode analysis}
-%DIFDELCMD < 
-
-%DIFDELCMD < %%%
-\DIFdel{For each observable and run, the error at each time was averaged over
-the eight conditions to give a common component, and the residual of a
-condition is its error minus that component. This is a descriptive
-decomposition of the recorded trajectories and nota statistical model. Because the two execution groups cannot separate execution-group effects
-from condition effects with adequate replication, no significance test
-is attached to this decomposition.
-}%DIFDELCMD < 
-
-%DIFDELCMD < %%%
-\DIFdel{For Mz and Cij the
-common component carries 83\% to 96\% of the summed
-squared error in every run (Table29)
-and is correlated 0.85 to 0.96
-with the negative of the ideal trajectory. The time pattern shared by
-all conditions is therefore consistent with the ideal oscillation at reduced amplitude, error $\approx$ $-$(1 $-$ $\rho$) times the reference, and is the
-retention-factor description of Section 5.3 rather than evidence for
-an
-additional hidden component. It also reproduces between execution
-groups: the correlation between the run-4 common component and the mean
-of runs 1 to 3 }\DIFdelend \DIFaddbegin \DIFadd{(the primary runs stored only the
+measured terms of Rep05 and Rep06 (the primary runs stored only the
 total energy; full table in Supplementary Table~S31)
 gives a quantitative account of the trade-off. For
-\dsubaab{} at $\delta$ = 0 every sector error }\DIFaddend is \DIFdelbegin \DIFdel{1.00 for Mz and 0.92 for Cij, which is consistent with
-a trajectory-linked component and argues against a purely
-execution-date-specific wall-clock pattern. The decomposition is
-descriptive in another sense as well. Applied to a subset of
-near-identical circuits, such as the four T4 conditions with nonzero $\delta$,
-it removes 94\% to 99\% of the error by construction, and the fraction
-removed from a single condition also depends on which conditions enter
-the mean , so the informative quantities are the correlation with the
-reference and the agreement between execution groups, not the size of the fraction removed. The
-negative Cij error follows for the same
-reason: the ideal Cij is positive at every sampled time and the hardware
-value decays toward zero. }%DIFDELCMD < 
-
-%DIFDELCMD < %%%
-\DIFdel{The condition-specific trajectory pattern is similar between execution
-groups. The amplitude loss 1 }\DIFdelend \DIFaddbegin \DIFadd{larger than for
+\dsubaab{} at }\DIFaddend $\delta$ = 0 \DIFdelbegin \DIFdel{(0.34) and T4 at $\delta$ = }\DIFdelend \DIFaddbegin \DIFadd{every sector error is larger than for
 XY4 (X: 0.27 against 0.14 in Rep05; Z: 0.12 against 0.06; ZZ: 0.21
 against 0.17), yet its energy RMSE is smaller (0.14 against 0.25),
-because the X-sector error is positive (mean +0.18) and the ZZ-sector
-error negative (}\DIFaddend $-$\DIFdelbegin \DIFdel{$\rho$ of each condition (Table 30) agrees
-between runs 1 to 3 and run 4 to within about 0.05 for Mz and 0.10 for
-Cij. Exact-$\pi$ T4 }\DIFdelend \DIFaddbegin \DIFadd{0.20), so the cross terms remove more than three
-quarters of the summed sector MSE (cross share $-$5.5 }\DIFaddend and \DIFdelbegin \DIFdel{T8 lose about 0.8 of the
-ideal Mz amplitude (0.79
-}\DIFdelend \DIFaddbegin \DIFadd{$-$3.9). The
-low energy RMSE of \dsubaab{} at $\delta$ = 0 in Rep05/Rep06 is
-therefore a cancellation between sectors and not a smaller error in
-each Pauli term; the 12-circuit diagnostic showed the same cancellation
-at $t$ = 5 (Supplementary Section~S6). The self-inverting
-group has positive cross shares: its sector errors add. $M_z$ }\DIFaddend and
-\DIFdelbegin \DIFdel{0.77 for T4, 0.76 }\DIFdelend \DIFaddbegin \DIFadd{$C_{ij}$ have no such cancellation, so the larger Z and ZZ sector errors
-of \dsubaab{}($\delta$ = 0) }\DIFaddend and \DIFdelbegin \DIFdel{0.79 for T8),
-}\DIFdelend \DIFaddbegin \DIFadd{\dsubaac{} appear
-directly. The two exact-$\pi$ conditions also have about twice the
-Y-sector error of every other condition (0.27--0.30 }\DIFaddend against \DIFdelbegin \DIFdel{0.38 to 0.49 for Bare, }\DIFdelend \DIFaddbegin \DIFadd{0.15--0.19),
-whereas their mean-$\langle X\rangle$ RMSE exceeds that of }\DIFaddend XY4 \DIFdelbegin \DIFdel{and T4 at any nonzero $\delta$. The residuals left after removing the common component correlate between the two execution groups at 0.81 to
-0.98 for Mz and 0.69 to 0.92 for Cij. This is the clearest
-sequence-dependent and reproducible effect supported by the two
-execution groups, and it accounts for the step in the Z-type errors
-between }\DIFdelend \DIFaddbegin \DIFadd{by only
-0.01 to 0.03, the signature expected from the coherent X rotation
-(\ref{eq:residual}). In Rep09 and Rep10 the energy benefit of
-\dsubaab{}(}\DIFaddend $\delta$ = 0\DIFdelbegin \DIFdel{and nonzero $\delta$ seen in both
-execution groups (Section 6.3).
-}%DIFDELCMD < 
-
-%DIFDELCMD < %%%
-\DIFdel{The energy behaves differently. In runs 1 to 3 the common component
-carries 85\% to 90\% of the summed squared error, with a mean of $-$0.38
-to }\DIFdelend \DIFaddbegin \DIFadd{) and \dsubaac{} comes from both
-a genuinely smaller X-sector error and negative cross terms (}\DIFaddend $-$\DIFdelbegin \DIFdel{0.45 and a correlation of 0.49 }\DIFdelend \DIFaddbegin \DIFadd{0.6 }\DIFaddend to
-\DIFdelbegin \DIFdel{0.68 with the negative reference.
-In run 4 it carries 55\%, its mean is }\DIFdelend $-$\DIFdelbegin \DIFdel{0.02 and the correlation is 0.19,
-so the shared component itself changed between execution groups (its
-correlation with the earlier mean is 0.77}\DIFdelend \DIFaddbegin \DIFadd{2.0}\DIFaddend ). The \DIFdelbegin \DIFdel{amplitude-loss estimate
-for the energy ranges from about +0.5 to $-$0.3 (Table 30), with negative
-values meaning that the
-hardware energy exceeded the ideal one, and it
-is not a clean amplitude measure because the ideal energy varies only
-between 0.76 and 1.14, so a mean offset dominates it. The residuals of the energy correlate between the two execution groups only weakly for
-XY4 (0.25), T4 at }\DIFdelend \DIFaddbegin \DIFadd{protected-twin test settles the question for the
-exact-$\pi$ conditions: when the twin structure was restored, the low
-energy RMSE of compiled \dsubaab{}(}\DIFaddend $\delta$ = 0\DIFaddbegin \DIFadd{) (0.199 /
-0.197) rose to the level of XY4 (0.350 / 0.353 against 0.350 / 0.337),
-for \dsubaac{} it rose from 0.334 / 0.316 to 0.457 / 0.444, and
-on ibm\_marrakesh the low energy RMSE of compiled \dsubaab{}
-(0.170, $-$47\% against Bare) rose to the XY4 level (0.289 against
-0.294) }\DIFaddend (\DIFdelbegin \DIFdel{0.34) and T4 at $\delta$ = +0.1 (0.05),
+because the X-sector error is positive (mean }\DIFaddend +\DIFdelbegin \DIFdel{0.1 (0.05),
 and strongly
-for Bare (0.89) and T8 (0.94). The execution-group dependence of the energy is
+for Bare (0.89) and T8 (0.94). }\DIFdelend \DIFaddbegin \DIFadd{0.18) and the ZZ-sector
+error negative ($-$0.20), so the cross terms remove more than three
+quarters of the summed sector MSE (cross share $-$5.5 and $-$3.9). }\DIFaddend The
+\DIFdelbegin \DIFdel{execution-group dependence of the energy is
 thus mainly a change of a component shared by all conditions,
 together with condition-specific residuals that did not reproduce.
 }%DIFDELCMD < 
@@ -3087,12 +3089,9 @@ together with condition-specific residuals that did not reproduce.
 %DIFDELCMD < %%%
 \DIFdel{Two later 80-circuit batches were used to test candidate explanations
 for the
-step in }\DIFdelend \DIFaddbegin \DIFadd{Fig.~\ref{fig:protect}(c)). This energy result was not
-pre-registered. The lower energy RMSE of the exact-$\pi$ conditions is
-therefore produced by the same compiled coherent error that degrades the
-}\DIFaddend Z-type \DIFdelbegin \DIFdel{errors at $\delta$ = 0 (Section 6.3): Rep05 (job
+step in Z-type errors at }\DIFdelend \DIFaddbegin \DIFadd{low energy RMSE of \dsubaab{} at }\DIFaddend $\delta$ = 0 \DIFdelbegin \DIFdel{(Section 6.3): }\DIFdelend \DIFaddbegin \DIFadd{in }\DIFaddend Rep05\DIFdelbegin \DIFdel{(job
 daqok4qkqcdc73ab2080) and Rep06 (job dar1q9db46qs73a1vvdg), both on
-}\DIFdelend \DIFaddbegin \DIFadd{observables. In both }\DIFaddend ibm\_fez \DIFdelbegin \DIFdel{in the open instance with 2,048 shots per circuit. At each of
+ibm\_fez in the open instance with 2,048 shots per circuit. At each of
 ten trajectory points, the eight conditions were interleaved using a
 recorded seeded pseudorandom permutation, so the order varied from point
 to point rather than remaining fixed; the interleave order and seed were
@@ -3102,37 +3101,49 @@ and \dsubaat{} on all four qubits and all six pairwise
 Z\dsubaax{} correlations, giving 18 observables per circuit.
 For each batch, 1,760 windows were verified against the schedule before
 submission, with maximum timing error about 1 $\times$ 10\textsuperscript{-13}
-ns. For }\DIFdelend \DIFaddbegin \DIFadd{executions every DD condition had a
-higher energy RMSE than Bare (0.156 / 0.121).
-}
-
-\emph{\DIFadd{Where the execution dependence comes from.}} \DIFadd{The four term-resolved
-executions locate the execution dependence of the energy: the mean Bare
-X-sector error is +0.19 and +0.10 in Rep05/}\DIFaddend Rep06 \DIFdelbegin \DIFdel{, the completed job returned 80 PUBs and all 18 expectation
+ns. For }\DIFdelend \DIFaddbegin \DIFadd{/}\DIFaddend Rep06 \DIFdelbegin \DIFdel{, the completed job returned 80 PUBs and all 18 expectation
 values and standard errors per PUB; its corrected target and conditioned
-ideal references contain 10 $\times$ 18 and 8 $\times$ 10 $\times$ }\DIFdelend \DIFaddbegin \DIFadd{but $-$0.49 and $-$0.40
-in Rep09/Rep10, whereas the Z-sector (+0.05 to +0.06) and ZZ-sector
-($-$0.14 to $-$0.18) biases are nearly the same in all four. The X
-sector is the one sector that needs a basis change before readout. The
-reported calibration does not explain it: run 4 (}\DIFaddend 18\DIFdelbegin \DIFdel{values, respectively.
-Inspection of the compiled circuits showed that $\delta$ = $\pm$0.001 }\DIFdelend \DIFaddbegin \DIFadd{:50 UTC) and Rep05
-(20:37 UTC) on 24 September ran under identical reported calibration,
-with all 19 chain values (\dsubaak{}, \dsubaal{},
-readout error, RX and RZZ errors) equal and carrying the same
-measurement dates, yet their Bare energy RMSE differed (0.343 }\DIFaddend and \DIFdelbegin \DIFdel{$\delta$ = $\pm$0.20
-retain the signed twin structure (pulse pairs of magnitude (1 $-$
-\textbar $\delta$\textbar)$\pi$ with mirrored order, because the compiler wraps
-angles above $\pi$), while $\delta$ = 0 compiles to the same four identical RX($\pi$)
+ideal references contain 10 $\times$ 18 and 8 $\times$ 10 $\times$ 18 values, respectively.
+Inspection of the compiled circuits showed that }\DIFdelend \DIFaddbegin \DIFadd{is
+therefore a cancellation between sectors and not a smaller error in
+each Pauli term; the 12-circuit diagnostic showed the same cancellation
+at $t$ = 5 (Supplementary Section~S6). The self-inverting
+group has positive cross shares: its sector errors add. $M_z$ and
+$C_{ij}$ have no such cancellation, so the larger Z and ZZ sector errors
+of \dsubaab{}(}\DIFaddend $\delta$ = \DIFdelbegin \DIFdel{$\pm$0.001 }\DIFdelend \DIFaddbegin \DIFadd{0) and \dsubaac{} appear
+directly. The two exact-$\pi$ conditions also have about twice the
+Y-sector error of every other condition (0.27--0.30 against 0.15--0.19),
+whereas their mean-$\langle X\rangle$ RMSE exceeds that of XY4 by only
+0.01 to 0.03, the signature expected from the coherent X rotation
+(\ref{eq:residual}). In Rep09 }\DIFaddend and \DIFaddbegin \DIFadd{Rep10 the energy benefit of
+\dsubaab{}(}\DIFaddend $\delta$ = \DIFdelbegin \DIFdel{$\pm$0.20
+retain the signed twin structure (pulse pairs of magnitude (1 }\DIFdelend \DIFaddbegin \DIFadd{0) and \dsubaac{} comes from both
+a genuinely smaller X-sector error and negative cross terms (}\DIFaddend $-$\DIFdelbegin \DIFdel{\textbar $\delta$\textbar)$\pi$ with mirrored order, because the compiler wraps
+angles above }\DIFdelend \DIFaddbegin \DIFadd{0.6 to
+$-$2.0). The protected-twin test settles the question for the
+exact-}\DIFaddend $\pi$ \DIFdelbegin \DIFdel{), while }\DIFdelend \DIFaddbegin \DIFadd{conditions: when the twin structure was restored, the low
+energy RMSE of compiled \dsubaab{}(}\DIFaddend $\delta$ = 0\DIFdelbegin \DIFdel{compiles to the same four identical RX(}\DIFdelend \DIFaddbegin \DIFadd{) (0.199 /
+0.197) rose to the level of XY4 (0.350 / 0.353 against 0.350 / 0.337),
+for \dsubaac{} it rose from 0.334 / 0.316 to 0.457 / 0.444, and
+on ibm\_marrakesh the low energy RMSE of compiled \dsubaab{}
+(0.170, $-$47\% against Bare) rose to the XY4 level (0.289 against
+0.294) (Fig.~\ref{fig:protect}(c)). This energy result was not
+pre-registered. The lower energy RMSE of the exact-}\DIFaddend $\pi$ \DIFdelbegin \DIFdel{)
 pulses described in Section 5.1; the nonzero-$\delta$ \dsubaab{}
-conditions are therefore signed mirror-image conditions rather than fourindependent perturbation sizes. }%DIFDELCMD < 
+conditions are therefore signed mirror-image conditions rather than fourindependent perturbation sizes. }\DIFdelend \DIFaddbegin \DIFadd{conditions is
+therefore produced by the same compiled coherent error that degrades the
+Z-type observables. In both ibm\_fez executions every DD condition had a
+higher energy RMSE than Bare (0.156 / 0.121).
+}\DIFaddend 
 
-%DIFDELCMD < %%%
-\DIFdel{Two candidate confounds were quantified before examining a sequence-dependent residual. Independent readoutassignment error was
+\DIFdelbegin \DIFdel{Two candidate confounds were quantified before examining a sequence-dependent residual. Independent readoutassignment error was
 calculated from the contemporaneous calibration snapshot
 (backend-reported readout error 2.36\%, 1.81\%, 0.35\% and 1.98\% for
 \dsubaay{}--\dsubaaz{}) . Under an independent
 single-qubit assignment model, the conservative worst-case distortion of
-a pairwise ZZ estimate is no more than about 0.10 for
+a pairwise ZZ estimate is no more than about }\DIFdelend \DIFaddbegin \emph{\DIFadd{Where the execution dependence comes from.}} \DIFadd{The four term-resolved
+executions locate the execution dependence of the energy: the mean Bare
+X-sector error is +0.19 and +}\DIFaddend 0.10 \DIFdelbegin \DIFdel{for
 \textbar Z\textbar, \textbar ZZ\textbar{} $\leq$ 1; the actual
 trajectory-level readout model was then propagated through the
 conditioned ideal references. Correlated multi-qubit readout crosstalk
@@ -3140,11 +3151,19 @@ was not characterized. A lumped amplitude-damping model,
 using each
 qubit's calibrated \dsubaak{} (52.6, 228.7,
 283.8 and 245.6 $\mu$s
-for \dsubaay{}--\dsubaaz{}) }\DIFdelend \DIFaddbegin \DIFadd{0.192)
-while their Bare $M_z$ RMSE was close (0.238 }\DIFaddend and \DIFdelbegin \DIFdel{the cumulative
+for \dsubaay{}--\dsubaaz{}) }\DIFdelend \DIFaddbegin \DIFadd{in Rep05/Rep06 but $-$0.49 and $-$0.40
+in Rep09/Rep10, whereas the Z-sector (+0.05 to +0.06) and ZZ-sector
+($-$0.14 to $-$0.18) biases are nearly the same in all four. The X
+sector is the one sector that needs a basis change before readout. The
+reported calibration does not explain it: run 4 (18:50 UTC) and Rep05
+(20:37 UTC) on 24 September ran under identical reported calibration,
+with all 19 chain values (\dsubaak{}, \dsubaal{},
+readout error, RX and RZZ errors) equal and carrying the same
+measurement dates, yet their Bare energy RMSE differed (0.343 }\DIFaddend and \DIFdelbegin \DIFdel{the cumulative
 idle-plus-gate exposure of each qubit at each trajectory point, was
 propagated through the same readout model. The exposure at the earliest
-point (4.11 $\mu$s)gives a model-predicted maximum Z0 shift of }\DIFdelend \DIFaddbegin \DIFadd{0.203). This is
+point (4.11 $\mu$s)gives a model-predicted maximum Z0 shift of }\DIFdelend \DIFaddbegin \DIFadd{0.192)
+while their Bare $M_z$ RMSE was close (0.238 and 0.203). This is
 consistent with the known fluctuation of superconducting-qubit parameters
 on time scales of minutes to hours, which a once-per-calibration report
 cannot capture \mbox{%DIFAUXCMD
@@ -3181,9 +3200,9 @@ and \dsubaaz{} exhibited substantially larger excesses (}\DIFdelend \DIFaddbegin
 circuits (ratio 0.63, within the pre-registered factor of two), and over
 $\pm$10 kHz the Bare energy RMSE moved from 0.19 to 0.50, which spans
 most of the range found between executions (0.15--0.61). XY4 was five
-times less sensitive (slope }\DIFaddend +\DIFdelbegin \DIFdel{0.31) despite longer \dsubaak{} values (228.7 }\DIFdelend \DIFaddbegin \DIFadd{0.005 per kHz), }\DIFaddend and \DIFdelbegin \DIFdel{245.6 $\mu$s;
+times less sensitive (slope }\DIFaddend +\DIFdelbegin \DIFdel{0.31) despite longer \dsubaak{} values (228.7 and 245.6 $\mu$s;
 \dsubaaB{}, at 283.8 $\mu$s, has the longest \dsubaak{} of
-the four and an intermediate excess}\DIFdelend \DIFaddbegin \DIFadd{the echo controls
+the four and an intermediate excess}\DIFdelend \DIFaddbegin \DIFadd{0.005 per kHz), and the echo controls
 stayed flat (largest echo phase 0.16 rad}\DIFaddend ). The \DIFdelbegin \DIFdel{residual was likewise not
 ordered by static single-qubit gate-error calibration, since
 \dsubaay{} had the largest calibrated single-qubit gate error
@@ -3194,7 +3213,7 @@ each physical link; the resulting static
 exposure is highest for \dsubaaA{}(consistent with its large
 excess) but lowest for \dsubaaz{}(inconsistent with its
 comparably large excess). The static calibrated RZZ error is ordered
-(0,1) \textgreater{} (1,2) \textgreater{} (2,3) (0.0098, 0.0041}\DIFdelend \DIFaddbegin \DIFadd{Ramsey fits gave
+(0, 1) \textgreater{} (1,2) \textgreater{} (2,3) (0.0098, 0.0041}\DIFdelend \DIFaddbegin \DIFadd{Ramsey fits gave
 intrinsic detunings of $-$9.3, +4.1 and +19.7 kHz on
 \dsubaaA{}--\dsubaaz{}}\DIFaddend , \DIFdelbegin \DIFdel{0.0020), while the exact-$\pi$ residual is ordered ZZ12 \textgreater{} ZZ23
 \textgreater{} ZZ01, so the largest calibrated link error is not the
@@ -3500,8 +3519,8 @@ dependent on the execution group. }%DIFDELCMD <
 observables weight different Pauli terms. With \dsubaap{} }\DIFdelend \DIFaddbegin \DIFadd{(Supplementary Section~S8).
 }
 
-\DIFadd{The mechanism is now established for the Z-type observables in this
-dataset. The previous version argued from \dsubaac{} against an
+\DIFadd{The mechanism is now established for $M_z$ in this dataset (and for
+$C_{ij}$ on ibm\_fez). The previous version argued from \dsubaac{} against an
 axis-locking explanation, on the ground that \dsubaac{} uses
 both X and Y pulses, and stated that the compilation effect could not be
 the whole explanation because \dsubaac{} ``keeps its axis and
@@ -3586,7 +3605,7 @@ carried by a kHz-level frequency offset that Bare does not refocus.
 T4($\delta$ = 0) and T8 raise $M_z$ and $C_{ij}$ RMSE above Bare & Measured, 8/8 executions \\
 XY4 and fractional T4 lower $M_z$ RMSE below Bare & Measured, 40/40 cases \\
 Executed T4($\delta$ = 0) and T8 windows are not self-inverting under pulse-area error; XY4 and fractional T4 are & Supported (exact algebra of the archived gate lists) \\
-The non-self-inverting compiled windows cause the Z-type partition & Measured (Rep11, Rep12: protection removes the excess; 7/8 pre-registered tests passed in both) \\
+The non-self-inverting compiled windows cause the $M_z$ excess on both devices ($C_{ij}$ excess on ibm\_fez only) & Measured (Rep11, Rep12: protection removes the excess; 7/8 pre-registered tests passed in both) \\
 Protection removes the $M_z$ excess on a second device & Measured (Rep13, ibm\_marrakesh, 1 execution) \\
 A deliberately injected coherent error behaves like the compiled one and the twin cancels it & Measured (Rep14, Rep20 on ibm\_fez; designed T8 with injected under-rotation in Rep16, Rep18 on ibm\_marrakesh); dose--response saturated at 2\% in Rep20 \\
 Optimization level 0 protects T4 and T8 on hardware & Measured (Rep14, Rep20; ibm\_fez) \\
@@ -3609,7 +3628,7 @@ because the twin pulses undo the base pulses exactly (Section 3.3). If
 hardware behaved as that model, every observable of \dsubaab{}
 would be flat in $\delta$. The
 three 20 September primary jobs and Run 4
-disagree on the energy. In the three 20 September primary jobs the
+disagree on the energy . In the three 20 September primary jobs the
 energy RMSE was 0.24 at $\delta$ = 0 and 0.50--0.53 for every nonzero $\delta$, and in
 run 4 it was 0.22--0.26 at every $\delta$, which is flat as the ideal model
 predicts. The Z-type observables agree between these two execution
@@ -3749,12 +3768,14 @@ axis-degenerate T4 at $\delta$ = 0 (Section 5.10), and T6 (axis-diverse, 6
 pulses) now shows an energy-trajectory RMSE close to Bare rather than an
 intermediate improvement between T4 and T8. }\DIFdelend This is consistent with reports that \DIFdelbegin \DIFdel{dynamical decoupling }\DIFdelend \DIFaddbegin \DIFadd{DD }\DIFaddend on real
 superconducting hardware is not monotonic in pulse count: Pokharel
-\DIFdelbegin \DIFdel{et al. }\DIFdelend \DIFaddbegin \emph{\DIFadd{et al.}} \DIFaddend found an optimal sequence length beyond which additional
-pulses reduce \DIFdelbegin \DIFdel{rather than improve
-fidelity on superconducting qubits }\DIFdelend \DIFaddbegin \DIFadd{fidelity }\DIFaddend \cite{b19}, Niu and Todri-Sanial found that DD
+\DIFdelbegin \DIFdel{et al. found an optimal sequence
+length beyond which additional pulses reduce rather than improve
+fidelity on superconducting qubits }\DIFdelend \DIFaddbegin \emph{\DIFadd{et al.}} \DIFadd{found that the DD benefit depended on the sequence and
+the pulse spacing }\DIFaddend \cite{b19}, Niu and Todri-Sanial found that DD
 benefit on IBM hardware is circuit- and pulse-count-dependent \DIFdelbegin \DIFdel{rather than uniform }\DIFdelend \cite{b20},
-and Souza \DIFdelbegin \DIFdel{et al. }\DIFdelend attributed the limited benefit of decoupling on their device
-\DIFdelbegin \DIFdel{directly }\DIFdelend to pulse imperfection rather than to the sequence\DIFdelbegin \DIFdel{\textquotesingle }\DIFdelend \DIFaddbegin \DIFadd{'}\DIFaddend s ideal cancellation
+and Souza \DIFdelbegin \DIFdel{et al. }\DIFdelend attributed the limited benefit of decoupling on \DIFdelbegin \DIFdel{their device
+directly }\DIFdelend \DIFaddbegin \DIFadd{his device
+}\DIFaddend to pulse imperfection rather than to the sequence\DIFdelbegin \DIFdel{\textquotesingle }\DIFdelend \DIFaddbegin \DIFadd{'}\DIFaddend s ideal cancellation
 order \cite{b21}. \DIFdelbegin \DIFdel{Every additional pulse in a T2n block is itself an imperfect
 physical operation with its own calibration error, and the 800-ns window
 is shared between pulses and gaps (Section 4.2), so a six- or
@@ -3823,11 +3844,13 @@ backend}\DIFdelend \DIFaddbegin \DIFadd{ibm\_fez for the
 characterization, with mechanism tests on a second device and on one
 six-qubit chain per device}\DIFaddend , so it is a circuit-level validation and not a
 scaling study\DIFdelbegin \DIFdel{.
-Three complete primary jobs were submitted on }\DIFdelend \DIFaddbegin \DIFadd{; no measured effect size is claimed to transfer to other
+Three complete primary jobs were submitted on
+}\DIFdelend \DIFaddbegin \DIFadd{; no measured effect size is claimed to transfer to other
 chains, other backends, larger registers, other window lengths, or
 mitigated execution. The transpiler audit shows that the compiled
-windows, and hence the mechanism, are the same on other Heron and Eagle
-targets, chains and register sizes, and the hardware tests on
+windows are the same on the other Heron and Eagle fake-backend targets,
+chains and register sizes audited; the hardware effect was tested only
+on ibm\_fez and ibm\_marrakesh, and the tests on
 ibm\_marrakesh reproduced the $M_z$ result but not the $C_{ij}$ result,
 whose device dependence is not a readout effect but is unexplained. Of
 the 76 pre-registered tests in Rep11--Rep21, 66 passed, 8 failed and 2
@@ -3947,7 +3970,7 @@ term-resolved residual pattern can reproduce across
 independently interleaved jobs. The angle-offset response should
 therefore be interpreted in the context of }\DIFdelend \DIFaddbegin \DIFadd{$\pm$0.001) that keeps the twin signs removes
 the Z-type excess, and a simulation of the archived circuits reproduces
-the partition. A pre-registered hardware test confirmed the mechanism:
+the partition. A pre-registered hardware test supported the mechanism:
 restoring the designed twin signs and phases brought the magnetization
 error of T4 and T8 down to the XY4 level, and pulse trains measured
 per-qubit pulse-area errors of up to 1.5\% that the twin cancels. A
@@ -3995,7 +4018,7 @@ energy advantage of T4 disappeared when its twin was restored, so it was
 produced by the same coherent error. A programmed-detuning test and
 Ramsey measurements traced the execution dependence to qubit-frequency
 offsets of a few to tens of kHz, which the idle Bare windows do not
-refocus and DD suppresses about fivefold. No energy ranking is claimed}\DIFaddend .
+refocus and DD suppresses five- to sevenfold. No energy ranking is claimed}\DIFaddend .
 
 \DIFdelbegin %DIFDELCMD < \section{Data and Code Availability}
 %DIFDELCMD < %%%
@@ -4017,54 +4040,52 @@ reference and manifest files}\DIFdelend \DIFaddbegin \section{Data and Code Avai
 \begin{sloppypar}
 \DIFadd{All hardware results, transpiled circuits, references}\DIFaddend , calibration
 snapshots\DIFdelbegin \DIFdel{and }\DIFdelend \DIFaddbegin \DIFadd{, analysis scripts and the revision analyses are available in
-the public repository \url{https://github.com/singhudaypratap/TwinQ}; a
-versioned release of this repository will be deposited with a persistent
-DOI before publication. For every execution the repository holds the
-generating script, the transpiled circuits (QPY), the ideal references,
-the manifest (software versions, transpiler and Estimator options), }\DIFaddend the
-\DIFdelbegin \DIFdel{classical
+the repository \url{https://github.com/singhudaypratap/TwinQ}, which will be
+made public, with a versioned release deposited under a persistent DOI,
+before publication. For every execution the repository holds the
+generating script, the transpiled circuits (QPY), }\DIFaddend the \DIFdelbegin \DIFdel{classical
 validation logs are stored in
-the project folder that accompanies this manuscript. The three 20 September primary fractional runs are files
+the project folder that accompanies this
+manuscript. The three 20 September primary fractional runs are files
 fractional\_rep1, fractional\_rep2 and fractional\_rep3 (results.csv and
 results.json); run 4 is the recovered file
 \seqsplit{hardware\_rq1\_rq2\_fractional\_rep04\_ibm\_fez\_2048shots\_results\_recovered}
-(csv and json)with its circuits, ideal reference and recovery audit;
-the
-discrete-basis run is hardware\_rq1\_rq2\_results.csv; the earlier
+(csv and json) with its circuits,
+ideal reference and recovery audit;
+the discrete-basis run is hardware\_rq1\_rq2\_results. csv; the earlier
 12-circuit term-resolved diagnostic is
 \seqsplit{term\_resolved\_diagnostic\_results} (csv and json) with its as-submitted
-script and audit; }\DIFdelend \DIFaddbegin \DIFadd{schedule check, the calibration snapshot where available, the results
-(CSV, JSON; expectation values and Estimator standard errors) }\DIFaddend and \DIFdelbegin \DIFdel{the two later 80-circuit mechanism diagnostics are
+scriptand audit; and the two later 80-circuit mechanism diagnostics are
 archived for Rep05 (job daqok4qkqcdc73ab2080) and Rep06 (job
-dar1q9db46qs73a1vvdg), each with its manifest, QPY circuits,
-target and
-conditioned ideal references,
-recorded interleave order and
-seed,
-schedule check, contemporaneous calibration snapshot and completed-job
+dar1q9db46qs73a1vvdg), each with its manifest, QPYcircuits, target and
+conditioned }\DIFdelend ideal references,
+\DIFdelbegin \DIFdel{recorded interleave order and seed, }\DIFdelend \DIFaddbegin \DIFadd{the manifest (software versions, transpiler and Estimator options), the
+}\DIFaddend schedule check, \DIFdelbegin \DIFdel{contemporaneous calibration snapshot and completed-job
 recovery output. The Rep06 recovered raw result is
 \seqsplit{hardware\_t2n\_rep06\_ibm\_fez\_2048shots\_mechdiag\_v3\_job\_dar1q9db46qs73a1vvdg\_raw\_recovered.json}.
 Job identifiers are listed in Table 18. Provider job-info and result
 exports for Section 5.9, run 4, the superseded mechanism submission,
-Rep05 }\DIFdelend \DIFaddbegin \DIFadd{the
-analysis outputs; folder }\texttt{\DIFadd{twin}} \DIFadd{holds runs 1--3 and the classical
-layers, folder }\texttt{\DIFadd{twinq}} \DIFadd{the later executions and the scripts
-}\texttt{\DIFadd{hardware\_t2n\_protected\_twin\_v1.py}}\DIFadd{,
-}\texttt{\DIFadd{hardware\_t2n\_injection\_v1.py}}\DIFadd{,
-}\texttt{\DIFadd{hardware\_t2n\_detuning\_v1.py}} \DIFadd{and
-}\texttt{\DIFadd{t2n\_protected\_twin\_analysis\_v1.py}}\DIFadd{, }\DIFaddend and \DIFdelbegin \DIFdel{Rep06 are retained with the hardware auditmaterials; Table 18
+Rep05 and
+Rep06 are retained with the hardware auditmaterials; Table 18
 records their identifiers, creation times and the retained or
 unavailable charge metadata. The T6 follow-up mechanism diagnostics are
 archived as Rep09 (job datp4sahcrkc73duim40) and Rep10 (job
 datq3hjg95ks73ehb7v0), each with its manifest,
-QPY circuits, target and conditioned ideal references, interleave order, calibration snapshot and results (CSV/JSON)}\DIFdelend \DIFaddbegin \DIFadd{folder
-}\texttt{\DIFadd{revision}} \DIFadd{the scripts }\texttt{\DIFadd{a1\_compiled\_window\_table.py}} \DIFadd{to
-}\texttt{\DIFadd{a11\_detuning\_energy\_sim.py}} \DIFadd{that produce the audit}\DIFaddend , \DIFdelbegin \DIFdel{together with the driver/pipeline patch
+QPY circuits, target and conditioned ideal references, interleave order, calibration snapshot and results (CSV/JSON)}\DIFdelend \DIFaddbegin \DIFadd{the calibration snapshot where available, the results
+(CSV, JSON; expectation values and Estimator standard errors) and the
+analysis outputs; folder }\texttt{\DIFadd{twin}} \DIFadd{holds runs 1--3 and the classical
+layers, folder }\texttt{\DIFadd{twinq}} \DIFadd{the later executions and the scripts
+}\texttt{\DIFadd{hardware\_t2n\_protected\_twin\_v1.py}}\DIFadd{,
+}\texttt{\DIFadd{hardware\_t2n\_injection\_v1.py}}\DIFaddend ,
+\DIFdelbegin \DIFdel{together with the driver/pipeline patch
 (patch\_add\_t6.py) and the analysis script
 (\seqsplit{t2n\_mechanism\_analysis\_v1\_REP09.py} / \_REP10.
 py) used to produce
 Table 20.
-}\DIFdelend \DIFaddbegin \DIFadd{simulation
+}\DIFdelend \DIFaddbegin \texttt{\DIFadd{hardware\_t2n\_detuning\_v1.py}} \DIFadd{and
+}\texttt{\DIFadd{t2n\_protected\_twin\_analysis\_v1.py}}\DIFadd{, and folder
+}\texttt{\DIFadd{revision}} \DIFadd{the scripts }\texttt{\DIFadd{a1\_compiled\_window\_table.py}} \DIFadd{to
+}\texttt{\DIFadd{a11\_detuning\_energy\_sim.py}} \DIFadd{that produce the audit, simulation
 and cross-execution tables from the archived files without hardware
 access. The software environment is Python 3.12.3, Qiskit 2.5.0,
 qiskit-ibm-runtime 0.49.0, mthree 3.0.0 and qiskit-aer-gpu 0.17.2 for

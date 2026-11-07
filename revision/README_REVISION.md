@@ -12,14 +12,25 @@ and `twinq/`.
 | Highlighted PDF | Compile `highlighted/T2n_Manuscript_MAIN_HIGHLIGHTED.tex` and `highlighted/T2n_Manuscript_SUPPLEMENTARY_HIGHLIGHTED.tex` with the **official** IEEE Access template. Added text is highlighted yellow; deleted text is red and struck through. |
 | Main Manuscript (LaTeX + PDF) | `manuscript/T2n_Manuscript_MAIN.tex`, `manuscript/T2n_Manuscript_SUPPLEMENTARY.tex`, plus `media/` and `figures/`, compiled with the official template |
 
-`preview_pdf/` holds PDFs compiled with `tools/ieeeaccess_PREVIEW_SHIM.cls`. That is
-a small stand-in class built on IEEEtran and is **not** the IEEE class. These PDFs
-are only for checking content. Fonts, the header and table numbering style (Roman
-vs Arabic) will differ from the official template. To build the files you submit:
+`preview_pdf/` holds the four PDFs compiled with the official IEEE Access class
+(template ACCESS_latex_template_20260513): main 20 pages, supplement 26 pages,
+plus the two highlighted versions. To rebuild them, copy the official template
+files (`ieeeaccess.cls`, fonts, logos) into `manuscript/` and `highlighted/` and
+run `pdflatex` three times on each `.tex` file.
 
-1. Copy the official IEEE Access template files (`ieeeaccess.cls`, fonts, logos)
-   into `manuscript/` and `highlighted/`.
-2. Run `pdflatex` three times on each `.tex` file.
+Title of the revision: "Twinned Dynamical Decoupling in Active Trotterized Ising
+Circuits on IBM Heron Processors: Compilation, Observable-Dependent Effects, and the
+Limits of Higher-Order Sequences". The earlier claim of rotation-angle sensitivity
+is withdrawn: a 0.1% offset gives nearly the same step as a 20% offset.
+
+References: only peer-reviewed or official sources are cited (42 entries, numbered
+by first citation). Two preprints without a verifiable published version were
+removed; the surface-code study is cited in its Nature Communications version.
+Please open each DOI once before submission (the build environment could not
+reach doi.org).
+
+The highlighted diff treats tables, algorithms, section titles and captions as
+whole blocks, because the manuscript was restructured.
 
 To rebuild the highlighted `.tex` after you edit the clean files, run:
 `python3 tools/make_highlighted.py manuscript highlighted tools/latexdiff_highlight_preamble.tex`
@@ -54,9 +65,10 @@ simulation with a pulse-area error of about 0.25% reproduces the split. It does
 ## Items the authors must complete before resubmission
 
 1. ~~Add the Rep09/Rep10 (T6) files~~ Done (commit e0fd6c1). Table 20 was re-derived from them, which corrected the Rep09 Bare row and one T6 sentence; Rep09/Rep10 are now executions 7 and 8 in Table 20a.
-2. **Make the repository public** and **mint a DOI** (e.g. a GitHub release archived on Zenodo). Section 9 promises a DOI-backed release. Add the DOI to Section 9 once you have it.
+2. **Make the repository public** and **mint a DOI** (e.g. a GitHub release archived on Zenodo). Section IX promises a DOI-backed release. Add the DOI to Section IX once you have it.
 3. **Compile with the official IEEE Access template** and check the table placement.
 4. **Proof-read the scientific claims.** In particular, check the withdrawn T8 statement and the new interpretation of the δ-sweep.
+5. **Do not upload** the backup copies `manuscript/*_v19_original.tex` and `manuscript/*_pre_restructure.tex`; they exist only to build the highlighted diff.
 
 ## Protected-twin hardware test (Rep11 + Rep12), done
 

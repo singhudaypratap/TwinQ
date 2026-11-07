@@ -1,7 +1,7 @@
 \documentclass{ieeeaccess}
 %DIF LATEXDIFF DIFFERENCE FILE
-%DIF DEL highlighted/_old.tex   Sat Nov  7 00:43:05 2026
-%DIF ADD highlighted/_new.tex   Sat Nov  7 00:43:05 2026
+%DIF DEL highlighted/_old.tex   Sat Nov  7 00:49:06 2026
+%DIF ADD highlighted/_new.tex   Sat Nov  7 00:49:06 2026
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
@@ -348,7 +348,7 @@ given in Section~\ref{ssec:simexec}.
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=6.14583in,height=2.13542in]{./media/figure6_classical_validation.png}
-\caption{Classical validation. (a) Trotter digitization error against $\Delta$\emph{t} (noiseless simulation). (b) Energy RMSE change against Bare at $\delta$ = 0, hardware (solid) and synthetic-noise simulation (hatched; not hardware). (c) \dsubaaO{} energy RMSE relative to Bare against $\delta$, hardware and synthetic-noise simulation.}
+\caption{Simulation (not hardware). Classical validation. (a) Trotter digitization error against $\Delta$\emph{t} (noiseless simulation). (b) Energy RMSE change against Bare at $\delta$ = 0, hardware (solid) and synthetic-noise simulation (hatched; not hardware). (c) \dsubaaO{} energy RMSE relative to Bare against $\delta$, hardware and synthetic-noise simulation.}
 \label{sfig:classical}
 \end{figure*}
 \DIFaddend 
@@ -939,7 +939,7 @@ XY4 & +0.00 & 1840 & 0.3112 {[}0.2726, 0.3495{]} & 0.2662 {[}0.2570,
 
 \begin{table*}[!t]
 \centering
-\caption{Discrete-basis single run: trajectory MAE.}
+\caption{Hardware. Discrete-basis single run: trajectory MAE.}
 \label{stab:d15}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.1994}}
@@ -1015,7 +1015,7 @@ $-$0.0201{]} & +0.0074 {[}$-$0.0035, 0.0180{]} \\
 
 \begin{table*}[!t]
 \centering
-\caption{Transpiled circuit depth at k = 40 in the discrete and fractional bases.}
+\caption{Transpiler only (no hardware). Transpiled circuit depth at k = 40 in the discrete and fractional bases.}
 \label{stab:d17}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 6\tabcolsep) * \real{0.2437}}
@@ -1112,7 +1112,7 @@ that in mind.
 
 \begin{table*}[!t]
 \centering
-\caption{Run 4 trajectory RMSE and change against Bare in the same run (single execution).}
+\caption{Hardware. Run 4 trajectory RMSE and change against Bare in the same run (single execution).}
 \label{stab:run4rmse}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 14\tabcolsep) * \real{0.1440}}
@@ -1162,7 +1162,7 @@ $-$4.3\% \\
 
 \begin{table*}[!t]
 \centering
-\caption{Run 4 trajectory MAE.}
+\caption{Hardware. Run 4 trajectory MAE.}
 \label{stab:run4mae}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.2216}}
@@ -1197,7 +1197,7 @@ XY4 & +0.00 & 0.172 & 0.123 & 0.194 \\
 
 \begin{table*}[!t]
 \centering
-\caption{Mean signed energy error (hardware minus ideal, averaged over the ten times) in runs 1 to 3 and run 4.}
+\caption{Hardware. Mean signed energy error (hardware minus ideal, averaged over the ten times) in runs 1 to 3 and run 4.}
 \label{stab:run4bias}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.2216}}
@@ -1278,7 +1278,7 @@ XY4 & +0.00 & 0.196 {[}0.169, 0.223{]} & 0.157 {[}0.151, 0.164{]} &
 
 \begin{table*}[!t]
 \centering
-\caption{Run 4 pairwise RMSE difference against Bare, with 95\% shot-noise interval (same construction as Table~\ref{stab:run4shot}).}
+\caption{Hardware. Run 4 pairwise RMSE difference against Bare, with 95\% shot-noise interval (same construction as Table~\ref{stab:run4shot}).}
 \label{stab:run4pair}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.1440}}
@@ -1380,7 +1380,9 @@ reproducibility of \dsubaaK{} and \dsubaaL{}. The cause
 cannot be identified from these data. A change in the device state over
 the four days, a difference in the executed circuits or in the
 basis-change path used for the X-type terms are all possible. None is
-demonstrated. The reconstructed calibration (above) narrows the
+demonstrated from these data alone; the later detuning and Ramsey tests
+(main text, Section~V-D) trace the execution dependence to kHz-level
+qubit-frequency offsets. The reconstructed calibration (above) narrows the
 question for the 24 September executions: run 4 (18:50 UTC) and Rep05
 (20:37 UTC) ran under identical reported calibration, with all 19 chain
 values (\dsubaaM{}, \dsubaaN{}, readout error, RX and RZZ
@@ -1423,7 +1425,7 @@ superseded submission and Rep05 now lack a billed record.
 
 \begin{table*}[!t]
 \centering
-\caption{Error (hardware minus ideal) of each energy sector at the three sampled times, $\delta$ = 0. The last column is the sum of the three sector errors, which equals the total energy error by construction.}
+\caption{Hardware. Error (hardware minus ideal) of each energy sector at the three sampled times, $\delta$ = 0. The last column is the sum of the three sector errors, which equals the total energy error by construction.}
 \label{stab:diag}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.2216}}
@@ -1535,7 +1537,7 @@ together with condition-specific residuals that did not reproduce.
 
 \begin{table*}[!t]
 \centering
-\caption{Common-mode analysis of each run: share of the summed squared error carried by the component common to all eight conditions, its correlation with the negative of the ideal trajectory, and its mean.}
+\caption{Hardware. Common-mode analysis of each run: share of the summed squared error carried by the component common to all eight conditions, its correlation with the negative of the ideal trajectory, and its mean.}
 \label{stab:common}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.1773}}
@@ -2861,8 +2863,8 @@ lumped-\dsubaaM{} and static calibration-error models are not
 sufficient. The protected-twin test of Section~V-C then tested the
 hypothesis directly: restoring the twin removed the Z-type excess, and
 the pulse trains measured the uncancelled error. The compilation
-mechanism is therefore established for the Z-type observables in this
-dataset, with two executions of the decisive test in one session
+mechanism is therefore established for $M_z$ in this dataset (and for
+$C_{ij}$ on ibm\_fez), with two executions of the decisive test in one session
 (Section~VI-A).
 }
 
@@ -2876,12 +2878,11 @@ axis-degenerate T4 at $\delta$ = 0 (Section~\ref{ssec:common}), and T6 (axis-div
 pulses) now shows an energy-trajectory RMSE close to Bare rather than an
 intermediate improvement between T4 and T8. This is consistent with
 reports that dynamical decoupling on real superconducting hardware is
-not monotonic in pulse count: Pokharel et al. found an optimal sequence
-length beyond which additional pulses reduce rather than improve
-fidelity on superconducting qubits }[\DIFadd{40}]\DIFadd{, Niu and Todri-Sanial found
+not monotonic in pulse count: Pokharel et al. found that the DD benefit on superconducting qubits
+depended on the sequence and the pulse spacing }[\DIFadd{40}]\DIFadd{, Niu and Todri-Sanial found
 that DD benefit on IBM hardware is circuit- and pulse-count-dependent
 rather than uniform }[\DIFadd{41}]\DIFadd{, and Souza attributed the limited
-benefit of decoupling on their device directly to pulse imperfection
+benefit of decoupling on his device directly to pulse imperfection
 rather than to the sequence\textquotesingle s ideal cancellation order
 }[\DIFadd{42}]\DIFadd{. Every additional pulse in a T2n block is itself an imperfect
 physical operation with its own calibration error, and the 800-ns window
@@ -2900,9 +2901,8 @@ of the Z-type errors therefore follows the size of the compiled residual,
 but the T6 excess is smaller than the simulation predicts (Section~\ref{ssec:simexec}).
 }
 
-\emph{\DIFadd{Limitations as stated in the previous version.}} \DIFadd{The following
-paragraph is retained verbatim; the condensed version is
-Section~VII.
+\emph{\DIFadd{Limitations (extended version).}} \DIFadd{The following paragraph extends
+the condensed version in Section~VII of the main text.
 }
 
 
@@ -2911,15 +2911,16 @@ backend, so it is a circuit-level validation and not a scaling study;
 no measured effect size is claimed to transfer to other chains, other
 backends, larger registers, other window lengths, or mitigated
 execution. The transpiler audit of Table~\ref{stab:audit} shows that the compiled
-windows, and hence the mechanism, are the same on other Heron and Eagle
-targets, chains and register sizes, the hardware tests on ibm\_marrakesh (Sections~V-C)
+windows are the same on the other Heron and Eagle fake-backend targets,
+chains and register sizes audited (the hardware effect was tested only on
+ibm\_fez and ibm\_marrakesh), the hardware tests on ibm\_marrakesh (Sections~V-C)
 reproduced the $M_z$ result but not the $C_{ij}$ result, whose
 device dependence is not a readout effect but is unexplained, and the
 six-qubit tests used one chain per device; of the 76 pre-registered
 tests in Rep11--Rep21, 66 passed, 8 failed and 2 were inconclusive
-(Sections~V-C; Table~\ref{stab:gapfill} for Rep16--Rep21); beyond that single
-execution on one chain, the size of the effect on other devices was not
-measured. The eight executions of the eight-condition batch were taken
+(Sections~V-C and V-D; Table~\ref{stab:gapfill} for Rep16--Rep21); the
+size of the effect on devices other than ibm\_fez and ibm\_marrakesh was
+not measured. The eight executions of the eight-condition batch were taken
 between 20 and 29 September 2026 on one device; they show which effects reproduce within
 this dataset, but they are not a sample from which the distribution of
 device states can be estimated. The compilation hypothesis of Sections~III-C and \ref{ssec:simexec} rests on the exact algebra of the archived gate lists and on
@@ -3043,11 +3044,11 @@ dbn1ao8ou4as73b3ne5g & 2026-11-06 17:58:58 & Completed & 2,048 & 153 / n/a \\
 Detuning test (Rep15, Section~V-D) &
 dbn1ckk4148s73905pv0 & 2026-11-06 18:02:58 & Completed & 2,048 & 91 / n/a \\
 Gap-fill, ibm\_marrakesh (Rep16, Section~V-C) & dbn1psgqtr0c73ac7rag & 2026-11-06 & Completed & 2,048 & 168 / n/a \\
-Detuning, ibm\_marrakesh (Rep17, Section~V-C) & dbn1sjs4148s73906f10 & 2026-11-06 & Completed & 2,048 & 93 / n/a \\
+Detuning, ibm\_marrakesh (Rep17, Section~V-D) & dbn1sjs4148s73906f10 & 2026-11-06 & Completed & 2,048 & 93 / n/a \\
 Gap-fill, ibm\_marrakesh (Rep18, Section~V-C) & dbn295dt7fqc73aiqorg & 2026-11-06 & Completed & 2,048 & 168 / n/a \\
-Detuning, ibm\_marrakesh (Rep19, Section~V-C) & dbn2dugqtr0c73ac8odg & 2026-11-06 & Completed & 2,048 & 93 / n/a \\
+Detuning, ibm\_marrakesh (Rep19, Section~V-D) & dbn2dugqtr0c73ac8odg & 2026-11-06 & Completed & 2,048 & 93 / n/a \\
 Injection replicate, ibm\_fez (Rep20, Section~V-C) & dbn22e0ou4as73b3odlg & 2026-11-06 & Completed & 2,048 & 153 / n/a \\
-Detuning replicate, ibm\_fez (Rep21, Section~V-C) & dbn25l0ou4as73b3ohlg & 2026-11-06 & Completed & 2,048 & 90 / n/a \\
+Detuning replicate, ibm\_fez (Rep21, Section~V-D) & dbn25l0ou4as73b3ohlg & 2026-11-06 & Completed & 2,048 & 90 / n/a \\
 Primary replicated dataset (RQ1, RQ2) & 3 fractional runs & n/a & n/a &
 1,024/run & 147 billed \\
 Original work, all jobs with a billed record (runs 1--4, discrete-basis run, Section~\ref{ssec:diag} diagnostic, Rep06, Rep09, Rep10) & n/a & n/a & n/a & n/a & 758 billed \\
@@ -3152,9 +3153,9 @@ circuits and ideal reference. GPU: NVIDIA Quadro RTX 8000, 48 GB.
 %DIFDELCMD < %%%
 \DIFdelend \DIFaddbegin \DIFadd{All hardware results, transpiled circuits, references, calibration
 snapshots, analysis scripts and the revision analyses are available in
-the public repository \url{https://github.com/singhudaypratap/TwinQ}; a
-versioned release of this repository will be deposited with a
-persistent DOI before publication. The repository contains, by dataset:
+the repository \url{https://github.com/singhudaypratap/TwinQ}, which will
+be made public, with a versioned release deposited under a persistent
+DOI, before publication. The repository contains, by dataset:
 }\emph{\DIFadd{runs 1--3}} \DIFadd{(folder }\texttt{\DIFadd{twin}}\DIFadd{): }\texttt{\DIFadd{fractional\_rep1..3\_results}}
 \DIFadd{(CSV, JSON; expectation values, Estimator standard errors, references,
 transpiled depth), the shared transpiled circuits
@@ -3642,8 +3643,9 @@ points (Table~\ref{stab:perrun}).
 \emph{\DIFadd{Sample size.}} \DIFadd{The principal comparison rests on three primary
 executions taken within 20 minutes, plus three later executions of the
 same batch (run 4, Rep05, Rep06) with a different shot count or
-measurement set (eight with Rep09 and Rep10; Section~V-B). Six executions are enough to report sign consistency
-(e.g., ``higher than Bare in 6 of 6 executions'') and ranges, but not to
+measurement set, and Rep09 and Rep10 (eight executions; Section~V-B).
+Eight executions are enough to report sign consistency
+(e.g., ``higher than Bare in 8 of 8 executions'') and ranges, but not to
 estimate a population distribution of device states or to test
 day-to-day drift. We therefore report replicate-level values, treat
 statements that hold in every execution as reproducible within this

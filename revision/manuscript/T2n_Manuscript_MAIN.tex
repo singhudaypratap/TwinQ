@@ -79,19 +79,20 @@ DD (T2n) into the 800-ns window after every step of a Trotterized Ising
 circuit on IBM Heron processors and compare it with an idle window (Bare) and XY4. The transpiler's
 exact-$\pi$ simplification turns T4 at $\delta$ = 0 into four identical
 RX($\pi$) pulses and makes T8 non-self-inverting under a pulse-area
-error, on every device target audited. This predicts the most
+error, on every device target audited. This accounts for the most
 reproducible result: in all eight executions of the same batch, T4 and
 T8 raised magnetization RMSE (+28\% to +58\% versus Bare), while XY4 and
 fractional T4 lowered it (40/40 cases). A 0.1\% angle offset removed the
-excess as fully as a 20\% offset, so T4 shows no graded rotation-angle
+excess, as a 20\% offset did, so T4 shows no graded rotation-angle
 sensitivity. Pre-registered hardware tests in
-eleven further executions on ibm\_fez and ibm\_marrakesh confirmed the
+eleven further executions on ibm\_fez and ibm\_marrakesh supported the
 mechanism: restoring the designed twin, or transpiling at
-optimization level 0, brought T4 and T8 to the XY4 level, also on
-six-qubit chains; twin windows cancelled deliberately injected
+optimization level 0, brought T4 and T8 to the XY4 level, and
+protection also removed the T4 excess on six-qubit chains; twin windows cancelled deliberately injected
 pulse-area errors; and pulse trains measured per-qubit errors of up to 1.5\%.
 Energy effects were execution-dependent (T4: $-$45.0 $\pm$ 4.7\% in three
-primary runs, $-$63\% to +64\% later), arose partly from cancellation
+primary runs, $-$63\% to +2\% in five later runs, +28\% and +64\% in
+two mechanism runs), arose partly from cancellation
 between Hamiltonian sectors, and vanished when the twin was restored; a
 programmed-detuning test with Ramsey measurements on both devices
 traced the energy variation to kHz-level qubit-frequency
@@ -139,7 +140,7 @@ form. On exact resonance the construction cancels common-mode pulse-area
 errors to all orders, and detuning errors are suppressed to high order.
 Their transmon experiments (ibm\_torino and an IQM device) reported
 longer measured coherence times than CPMG, UDD and XY-family sequences
-\cite{b16}. We use T\textsubscript{2n} and ``twinned''. In that study the
+\cite{b16}. We follow the notation T\textsubscript{2n} of \cite{b16}. In that study the
 figure of merit is a preserved population on idle qubits.
 
 \emph{Research gap.} How the sequences behave when inserted after every
@@ -1072,7 +1073,7 @@ structure (T\textsubscript{8} is axis-diverse by design).
 
 \begin{table}[!t]
 \centering
-\caption{Hardware. Range of the RMSE change against same-execution Bare (\%) over the eight executions (runs 1--4, Rep05, Rep06, Rep09, Rep10; $\pm$0.001: Rep05--Rep10, both signs), and number of cases lower / higher than Bare.}
+\caption{Hardware. Range of the RMSE change against same-execution Bare (\%) over the eight executions (runs 1--4, Rep05, Rep06, Rep09, Rep10; $\pm$0.1: runs 1--4, both signs; $\pm$0.001: Rep05--Rep10, both signs), and number of cases lower / higher than Bare.}
 \label{tab:cross}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lccc@{}}
@@ -1089,6 +1090,8 @@ T4 ($-$0.2) & $-$35.9 to +112.3 & $-$27.4 to $-$19.9 & $-$11.1 to $-$2.9 \\
  & 2 / 6 & 8 / 0 & 8 / 0 \\
 T4 (+0.2) & $-$25.0 to +120.2 & $-$34.9 to $-$23.3 & $-$12.0 to $-$2.7 \\
  & 3 / 5 & 8 / 0 & 8 / 0 \\
+T4 ($\pm$0.1) & $-$26.5 to +28.8 & $-$34.1 to $-$20.8 & $-$11.5 to $-$4.0 \\
+ & 2 / 6 & 8 / 0 & 8 / 0 \\
 T4 ($\pm$0.001) & $-$14.9 to +130.7 & $-$22.3 to $-$11.3 & $-$2.8 to +5.4 \\
  & 4 / 4 & 8 / 0 & 4 / 4 \\
 \bottomrule
@@ -1375,7 +1378,7 @@ appeared mainly in the Y sector. How the uncancelled rotation divides
 between the Z and Y sectors depends on its size and sign on each qubit,
 which differ between days; that it is present does not. Over all of
 Rep11--Rep21 there were 76 pre-registered tests: 66 passed, 8 failed and
-2 were inconclusive (Supplementary Table~S40).
+2 were inconclusive (Supplementary Sections~S14--S17, Tables~S35 and S37--S40).
 
 \subsection{The energy: sector cancellation and frequency offsets}
 \label{sec:energy}
@@ -1577,8 +1580,8 @@ term level: the two later term-resolved diagnostics add a direct cross-job repli
 condition, and 54/56 focused Z and nearest-neighbour ZZ bias signs agree
 between Rep05 and Rep06 (Supplementary Section~S8).
 
-The mechanism is now established for the Z-type observables in this
-dataset. The previous version argued from T\textsubscript{8} against an
+The mechanism is now established for $M_z$ in this dataset (and for
+$C_{ij}$ on ibm\_fez). The previous version argued from T\textsubscript{8} against an
 axis-locking explanation, on the ground that T\textsubscript{8} uses
 both X and Y pulses, and stated that the compilation effect could not be
 the whole explanation because T\textsubscript{8} ``keeps its axis and
@@ -1630,7 +1633,7 @@ carried by a kHz-level frequency offset that Bare does not refocus.
 T4($\delta$ = 0) and T8 raise $M_z$ and $C_{ij}$ RMSE above Bare & Measured, 8/8 executions \\
 XY4 and fractional T4 lower $M_z$ RMSE below Bare & Measured, 40/40 cases \\
 Executed T4($\delta$ = 0) and T8 windows are not self-inverting under pulse-area error; XY4 and fractional T4 are & Supported (exact algebra of the archived gate lists) \\
-The non-self-inverting compiled windows cause the Z-type partition & Measured (Rep11, Rep12: protection removes the excess; 7/8 pre-registered tests passed in both) \\
+The non-self-inverting compiled windows cause the $M_z$ excess on both devices ($C_{ij}$ excess on ibm\_fez only) & Measured (Rep11, Rep12: protection removes the excess; 7/8 pre-registered tests passed in both) \\
 Protection removes the $M_z$ excess on a second device & Measured (Rep13, ibm\_marrakesh, 1 execution) \\
 A deliberately injected coherent error behaves like the compiled one and the twin cancels it & Measured (Rep14, Rep20 on ibm\_fez; designed T8 with injected under-rotation in Rep16, Rep18 on ibm\_marrakesh); dose--response saturated at 2\% in Rep20 \\
 Optimization level 0 protects T4 and T8 on hardware & Measured (Rep14, Rep20; ibm\_fez) \\
@@ -1690,10 +1693,10 @@ twin, once restored, performed at the XY4 level. The T6 result argues
 against a simple story in which more distinct pulse axes, by themselves,
 give better protection. This is consistent with reports that DD on real
 superconducting hardware is not monotonic in pulse count: Pokharel
-\emph{et al.} found an optimal sequence length beyond which additional
-pulses reduce fidelity \cite{b19}, Niu and Todri-Sanial found that DD
+\emph{et al.} found that the DD benefit depended on the sequence and
+the pulse spacing \cite{b19}, Niu and Todri-Sanial found that DD
 benefit on IBM hardware is circuit- and pulse-count-dependent \cite{b20},
-and Souza attributed the limited benefit of decoupling on their device
+and Souza attributed the limited benefit of decoupling on his device
 to pulse imperfection rather than to the sequence's ideal cancellation
 order \cite{b21}. The present data cannot separate this pulse-count
 effect from the window-sharing effect; a controlled sweep of $n$ at fixed
@@ -1755,8 +1758,9 @@ six-qubit chain per device, so it is a circuit-level validation and not a
 scaling study; no measured effect size is claimed to transfer to other
 chains, other backends, larger registers, other window lengths, or
 mitigated execution. The transpiler audit shows that the compiled
-windows, and hence the mechanism, are the same on other Heron and Eagle
-targets, chains and register sizes, and the hardware tests on
+windows are the same on the other Heron and Eagle fake-backend targets,
+chains and register sizes audited; the hardware effect was tested only
+on ibm\_fez and ibm\_marrakesh, and the tests on
 ibm\_marrakesh reproduced the $M_z$ result but not the $C_{ij}$ result,
 whose device dependence is not a readout effect but is unexplained. Of
 the 76 pre-registered tests in Rep11--Rep21, 66 passed, 8 failed and 2
@@ -1817,7 +1821,7 @@ T\textsubscript{4} at $\delta$ = 0 and of T\textsubscript{8}, while XY4
 and fractional-angle T\textsubscript{4} remain self-inverting. A 0.1\%
 angle change ($\delta$ = $\pm$0.001) that keeps the twin signs removes
 the Z-type excess, and a simulation of the archived circuits reproduces
-the partition. A pre-registered hardware test confirmed the mechanism:
+the partition. A pre-registered hardware test supported the mechanism:
 restoring the designed twin signs and phases brought the magnetization
 error of T4 and T8 down to the XY4 level, and pulse trains measured
 per-qubit pulse-area errors of up to 1.5\% that the twin cancels. A
@@ -1847,7 +1851,7 @@ energy advantage of T4 disappeared when its twin was restored, so it was
 produced by the same coherent error. A programmed-detuning test and
 Ramsey measurements traced the execution dependence to qubit-frequency
 offsets of a few to tens of kHz, which the idle Bare windows do not
-refocus and DD suppresses about fivefold. No energy ranking is claimed.
+refocus and DD suppresses five- to sevenfold. No energy ranking is claimed.
 
 Fourth, axis diversity and higher order did not by themselves improve
 performance: the two T6 replicates gave no energy benefit over Bare and
@@ -1863,9 +1867,9 @@ execution.
 \begin{sloppypar}
 All hardware results, transpiled circuits, references, calibration
 snapshots, analysis scripts and the revision analyses are available in
-the public repository \url{https://github.com/singhudaypratap/TwinQ}; a
-versioned release of this repository will be deposited with a persistent
-DOI before publication. For every execution the repository holds the
+the repository \url{https://github.com/singhudaypratap/TwinQ}, which will be
+made public, with a versioned release deposited under a persistent DOI,
+before publication. For every execution the repository holds the
 generating script, the transpiled circuits (QPY), the ideal references,
 the manifest (software versions, transpiler and Estimator options), the
 schedule check, the calibration snapshot where available, the results
