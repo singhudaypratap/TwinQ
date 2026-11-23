@@ -119,3 +119,17 @@ Main conclusions:
 
 The results are in Section 5.20 and Table 20j.
 
+
+## IEEE TQE preparation: Reviewer 2 (Access-2026-57965) points
+
+Branch `tqe-revision`. No new hardware runs; all changes come from archived files.
+
+| R2 point | Change | Script / output |
+|---|---|---|
+| 1. Separate $M_z$ and $C_{ij}$; name the baseline | Abstract, recommendation (2), Conclusion: magnetization result (both devices; protection baseline XY4) stated apart from the pair-correlation excess over Bare (ibm_fez only, reversed on ibm_marrakesh) | — |
+| 2. Qualify the frequency-offset attribution; explain sector cancellation | Energy section: new paragraph and Table 8 (energy RMSE vs sector sum, Rep05/06/09/10); detuning conclusion, Discussion and Conclusion now say "supported explanation, not a measured cause" for the earlier runs | `a16_energy_cancellation.py` → `outputs/energy_cancellation.csv`, `outputs/table_energy_cancellation.tex` |
+| 3. Fixed archive, dated predictions, regenerable items | Data and Code Availability rewritten (Zenodo DOI placeholder `XXXXXXX`), Table 11 maps every main table/figure to its offline script; Methods defines pre-registration and lists the three amendments; Supplementary Table S43 is the dated record | `a14_figures2to5_table4.py` (Table 4: 21/21 entries match; Figs 2–5 now regenerated as PDF), `a15_preregistration_record.py` → `outputs/preregistration_record.csv`, `outputs/table_preregistration_record.tex` |
+
+Disclosed in S43 and Methods: after Rep15, the Ramsey grid was shortened for Rep17/19/21 and the P4 echo delays moved from 16/32 µs to 8/16 µs (committed 18:23 UTC, before those jobs; pass condition unchanged). The previous manuscript did not state this.
+
+To do before submission: mint the Zenodo DOI from a GitHub release and replace `XXXXXXX` in the Data and Code Availability section.
