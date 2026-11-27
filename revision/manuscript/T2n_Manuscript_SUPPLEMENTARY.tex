@@ -1895,7 +1895,7 @@ and the partition across pulse counts. (ii) An error of $\epsilon
 measured size; this is one to two orders of magnitude below the calibrated RX
 error of the chain (2.1 $\times$ 10\textsuperscript{-4} to 2.0 $\times$
 10\textsuperscript{-3}), so such a miscalibration would not be visible
-in the reported calibration data, because average-fidelity (randomized-benchmarking) error rates understate coherent errors, which add up coherently when a gate is repeated [34], [35]. (iii) A quasi-static detuning alone, or
+in the reported calibration data, because average-fidelity (randomized-benchmarking) error rates understate coherent errors, which add up coherently when a gate is repeated [43], [44]. (iii) A quasi-static detuning alone, or
 a static ZZ coupling alone, does not produce the partition: the
 detuning is refocused almost equally by all four-pulse windows, and
 simultaneous $\pi$ pulses leave ZZ unchanged, so ZZ coupling alone
@@ -2057,8 +2057,9 @@ and T6 are restored in the executed circuit, their Z-type excess should
 disappear. This was tested in two further executions on ibm\_fez (Rep11,
 job dbm2mp674qds73drf6g0, and Rep12, job dbm34e674qds73drg71g, both on 5
 November 2026 about 30 minutes apart, 2,048 shots, 219 s billed each), with
-the predictions fixed in the analysis script before the first job was
-submitted, as in a pre-registered test [32]; Rep12 used a different interleaving seed. The job contains three parts (script
+the predictions and pass conditions fixed in the analysis script and
+committed to the repository before the first job was submitted
+(pre-specified tests; dated record in Table~\ref{stab:prereg}); Rep12 used a different interleaving seed. The job contains three parts (script
 \texttt{hardware\_t2n\_protected\_twin\_v1.py}). (a) Ten conditions at
 the ten trajectory points, interleaved with a recorded seed and measured
 on the same 18 observables as Rep05--Rep10: Bare; XY4 as compiled; XY4 with
@@ -2081,7 +2082,7 @@ circuits that give the full $2^4 \times 2^4$ assignment matrix.
 
 \begin{table*}[!t]
 \centering
-\caption{Hardware, Rep11 / Rep12 (two executions, one value each): trajectory RMSE of compiled and protected windows, and $M_z$ change against same-execution Bare. Pre-registered band for the self-inverting group: range of XY4 compiled, XY4 designed and T4(+0.001) $\pm$0.03, i.e. [0.133, 0.196] in Rep11 and [0.133, 0.210] in Rep12.}
+\caption{Hardware, Rep11 / Rep12 (two executions, one value each): trajectory RMSE of compiled and protected windows, and $M_z$ change against same-execution Bare. Pre-specified band for the self-inverting group: range of XY4 compiled, XY4 designed and T4(+0.001) $\pm$0.03, i.e. [0.133, 0.196] in Rep11 and [0.133, 0.210] in Rep12.}
 \label{stab:protect}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 12\tabcolsep) * \real{0.22}}
@@ -2110,7 +2111,7 @@ T6, \textbf{protected} & 0.062 / 0.061 & 0.172 / 0.172 & 0.175 / 0.178 & 0.243 /
 
 \begin{table*}[!t]
 \centering
-\caption{Hardware, Rep11 / Rep12: rotation per pulse from the RX($\pi$)$^N$ trains (slope of the Bloch-vector angle in the Y--Z plane, $N \le$ 160) and from the twin trains, with the implied pulse-area error $\epsilon$ and the calibrated RX error (Rep11 snapshot; reported values for fractional gates are taken from the standard gates [16] and are indicative only).}
+\caption{Hardware, Rep11 / Rep12: rotation per pulse from the RX($\pi$)$^N$ trains (slope of the Bloch-vector angle in the Y--Z plane, $N \le$ 160) and from the twin trains, with the implied pulse-area error $\epsilon$ and the calibrated RX error (Rep11 snapshot; reported values for fractional gates are taken from the standard gates [21] and are indicative only).}
 \label{stab:eps}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.10}}
@@ -2130,7 +2131,7 @@ q\textsubscript{3} & +0.0005 / +0.0036 & +0.02\% / +0.12\% & $-$0.0000 / $-$0.00
 \end{tabular}
 \end{table*}
 
-The pulse trains measure the error directly (Table~\ref{stab:eps}), by the same principle as error-amplifying gate repetitions [35]. The same-sign
+The pulse trains measure the error directly (Table~\ref{stab:eps}), by the same principle as error-amplifying gate repetitions [44]. The same-sign
 trains rotate the Bloch vector in the Y--Z plane, completing a full
 turn by $N$ = 160 on q\textsubscript{0}, while the twin trains stay flat
 on every qubit in both executions (rotation $<$ 3 $\times$
@@ -2158,7 +2159,7 @@ single-qubit marginals is 0.011 (Rep12: 0.009), so
 correlated readout error is at most about 1\% on this chain and cannot
 produce the condition-specific partition.
 
-The two executions agree on every pre-registered outcome, including the
+The two executions agree on every pre-specified outcome, including the
 one failure, and on the size of the measured pulse-area errors. They were
 taken in one session about 30 minutes apart, so they establish
 short-term reproducibility of the test, not day-to-day stability.
@@ -2177,7 +2178,7 @@ Bare, XY4, and T\textsubscript{4}($\delta$ = 0) and T\textsubscript{8} each
 compiled and protected, at five trajectory points ($k$ = 8, 16, \ldots,
 40), twelve pulse-train circuits ($N$ = 0, 32, \ldots, 160) and the sixteen
 readout circuits (58 circuits; 720 windows verified, maximum error 1.1
-$\times$ 10\textsuperscript{-13} ns). The same pre-registered tests were
+$\times$ 10\textsuperscript{-13} ns). The same pre-specified tests were
 applied, with the band defined by XY4 $\pm$0.03. A job first submitted to
 ibm\_kingston was cancelled before execution because that device was
 paused; it consumed no QPU time.
@@ -2267,7 +2268,7 @@ T\textsubscript{4}($\delta$ = 0), protected & 6 & 0 & 0.136 & $-$0.006 & 0.162 &
 \end{tabular}
 \end{table*}
 
-All eleven pre-registered tests passed (Table~\ref{stab:inject}). The injected error
+All eleven pre-specified tests passed (Table~\ref{stab:inject}). The injected error
 produced a monotonic dose--response: the $M_z$ excess over XY4 was
 +0.224, +0.301 and +0.357 for $\eta$ = 0.005, 0.010 and 0.020, larger
 than the +0.101 of the compiled T\textsubscript{4} with no injection, and
@@ -2336,11 +2337,11 @@ XY4 & +10 & $-$0.094 & +0.137 & 0.322 & 0.149 \\
 \end{tabular}
 \end{table*}
 
-Three of the four pre-registered tests passed and one was inconclusive.
+Three of the four pre-specified tests passed and one was inconclusive.
 (P1) The Bare X-sector bias rose monotonically with the programmed
 detuning (Table~\ref{stab:detune}), with a slope of +0.025 per kHz against +0.039 per
 kHz in the model of the same circuits (ratio 0.63, within the
-pre-registered factor of two), and over $\pm$10 kHz the Bare energy RMSE
+pre-specified factor of two), and over $\pm$10 kHz the Bare energy RMSE
 moved from 0.19 to 0.50, which spans most of the range found between
 executions in Section~V-B (0.15--0.61). (P2) XY4 was five times less
 sensitive (slope +0.005 per kHz). (P4) The echo controls stayed flat
@@ -2349,7 +2350,7 @@ detunings of $-$9.3, +4.1 and +19.7 kHz on q\textsubscript{1}--q\textsubscript{3
 offsets of exactly the size the simulation requires and not visible in
 the reported calibration; on q\textsubscript{0}, whose T\textsubscript{2}
 is the shortest of the chain, the Ramsey contrast decayed below the
-pre-registered threshold, so the test of whether the programmed offset
+pre-specified threshold, so the test of whether the programmed offset
 that nulls the Bare X-sector bias equals minus the mean intrinsic
 detuning is inconclusive. The execution dependence of the energy is
 therefore traced, with direct hardware evidence, to qubit-frequency
@@ -2366,7 +2367,7 @@ T8 had not been tested with an injected error, the
 pair-correlation behaviour of ibm\_marrakesh was unexplained, the
 zero-crossing test of Section~V-D was inconclusive, and Rep14 and Rep15
 were single executions. Six further executions addressed these gaps
-with the same pre-registered tests (Table~\ref{stab:gapfill}; 765 s billed in total).
+with the same pre-specified tests (Table~\ref{stab:gapfill}; 765 s billed in total).
 Four ran on ibm\_marrakesh, on the four-qubit chain
 q\textsubscript{52}--q\textsubscript{55} and the six-qubit chain
 q\textsubscript{32}, q\textsubscript{33}, q\textsubscript{39},
@@ -2380,7 +2381,7 @@ qubits keep their contrast.
 
 \begin{table*}[!t]
 \centering
-\caption{Hardware, replication and gap-filling executions (Rep16--Rep21): pre-registered outcomes. Each row is one execution (2,048 shots). Band = XY4 $\pm$0.03 in the same execution and register.}
+\caption{Hardware, replication and gap-filling executions (Rep16--Rep21): pre-specified outcomes. Each row is one execution (2,048 shots). Band = XY4 $\pm$0.03 in the same execution and register.}
 \label{stab:gapfill}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.25}}
@@ -2409,7 +2410,7 @@ deliberately under-rotated pulses (0.98$\pi$) but the designed twin
 phases stayed at the XY4 level in both runs (0.089 and 0.091 against
 0.088 and 0.081), so the designed T8 cancels an injected pulse-area
 error as T4 does. On the six-qubit chain the compiled T8 showed an
-excess in both runs (+0.056 and +0.074). Two pre-registered band tests
+excess in both runs (+0.056 and +0.074). Two pre-specified band tests
 failed narrowly, one in each run and for different conditions: protected
 T8 on six qubits in Rep16 (0.140 against 0.108) and protected T4 on
 four qubits in Rep18 (0.116 against 0.081, down from 0.288 compiled). The
@@ -2423,7 +2424,7 @@ did not change the sign of any of these changes; correlated readout
 error was again at most 1.3\%. The $C_{ij}$ difference between the two
 devices is therefore reproducible and not a readout effect.
 
-\emph{Detuning test.} On ibm\_marrakesh all four pre-registered tests
+\emph{Detuning test.} On ibm\_marrakesh all four pre-specified tests
 passed in both executions, including the zero-crossing test that was
 inconclusive in Rep15: the programmed detuning that nulls the Bare
 X-sector bias was +1.06 and $-$0.21 kHz, against $-$0.86 and $-$0.55 kHz
@@ -2434,7 +2435,7 @@ slope and suppression tests passed again (slope 0.67 of the model, XY4
 6 times less sensitive), and the zero-crossing test was again
 inconclusive because q\textsubscript{0} lost its Ramsey contrast even
 within 16 $\mu$s (0.03); the crossing (+6.0 kHz) lay within the
-pre-registered $\pm$5 kHz of the prediction (+3.7 kHz), but the test is
+pre-specified $\pm$5 kHz of the prediction (+3.7 kHz), but the test is
 reported as inconclusive, as pre-specified.
 
 \emph{Replicate of the injection test.} Rep20 passed nine of eleven
@@ -2463,10 +2464,9 @@ days; that it is present does not.
 \section{Evidence levels and further discussion}
 \label{ssec:evidence}
 
-The full evidence table (condensed in Table~9), with
+The full evidence table (condensed in Table~10), with
 the additional validation each open point would need, followed by the
-discussion of alternative explanations and of the angle sweep from the
-previous version of the manuscript.
+discussion of alternative explanations and of the angle sweep.
 
 \begin{table*}[!t]
 \centering
@@ -2486,7 +2486,7 @@ T4/T8 lower energy RMSE than Bare & Measured in 7/10 and 6/10 executions (7/8 an
 T6 Z-type errors intermediate, ordered by compiled residual & Measured order (2/2); size smaller than simulated & Protected-twin and finer $n$ comparison \\
 Execution dependence of the energy is carried by the X sector & Measured in 4 term-resolved executions & Interleaved Ramsey/echo; basis-change calibration \\
 Executed T4($\delta$ = 0) and T8 windows are not self-inverting under pulse-area error; XY4 and fractional T4 are & Supported (exact algebra of the archived gate lists) & n/a \\
-The non-self-inverting compiled windows cause the Z-type partition & Measured (Rep11, Rep12: protection removes the excess; 7/8 pre-registered tests passed in both) & Protected-twin test on other days and backends \\
+The non-self-inverting compiled windows cause the Z-type partition & Measured (Rep11, Rep12: protection removes the excess; 7/8 pre-specified tests passed in both) & Protected-twin test on other days and backends \\
 Coherent pulse-area errors exist and the twin cancels them & Measured (Rep11, Rep12 pulse trains: $\lvert\epsilon\rvert$ = 0.3--1.5\% on q\textsubscript{0}--q\textsubscript{2}, reproducible to 0.1 point) & Measurement embedded in the circuit context \\
 Lower energy RMSE of compiled T4(0)/T8 comes from the same coherent error & Measured (Rep11, Rep12) & Other days \\
 Low energy RMSE of T4($\delta$ = 0) arises partly from sector cancellation & Measured in Rep05/Rep06; unknown for runs 1--3 & Term-resolved repeat of runs 1--3 protocol \\
@@ -2499,7 +2499,7 @@ The $C_{ij}$ reversal on ibm\_marrakesh is not a readout effect & Measured (Rep1
 The compiler rewrite is not specific to ibm\_fez, the chain or the register size & Supported (transpiler audit, Table~\ref{stab:audit}: 8 device targets, 3 chains, $N$ = 4, 6, 8) & n/a \\
 Protection removes the $M_z$ excess on a second device & Measured (Rep13, ibm\_marrakesh, 1 execution) & More devices and executions \\
 Compiled T4(0)/T8 raise $C_{ij}$ RMSE above Bare & Measured on ibm\_fez (10/10); not reproduced on ibm\_marrakesh (Rep13) & Chain- and device-dependence of the ZZ sector \\
-Correlated readout error contributes to the partition & Excluded as a cause (Rep11, Rep12: $\le$1.1\% deviation from independent readout) [36] & n/a \\
+Correlated readout error contributes to the partition & Excluded as a cause (Rep11, Rep12: $\le$1.1\% deviation from independent readout) [45] & n/a \\
 Time-dependent crosstalk contributes & Hypothesis, not excluded & Repeated interleaved batches \\
 \bottomrule
 \end{tabular}
@@ -2528,9 +2528,8 @@ physical mechanism, and is used here only in that sense.
 Section~V-D makes the observable dependence quantitative: the energy
 is dominated by the X sector and can show a low RMSE through
 cancellation between sectors, whereas $M_z$ and $C_{ij}$ inherit the Z
-and ZZ sector errors directly. The paragraph that follows, retained from
-the previous version, describes an additional hypothesis for the
-execution dependence of the energy. One plausible reason for the difference between classes is that the
+and ZZ sector errors directly. The paragraph that follows describes an
+additional hypothesis for the execution dependence of the energy. One plausible reason for the difference between classes is that the
 observables weight different Pauli terms. With h\textsubscript{x} = 1
 the transverse-field term has the largest coefficient in H, so the
 energy is dominated by the sum of $\langle$X\textsubscript{i}$\rangle$, while
@@ -2548,10 +2547,10 @@ retrospectively, and the primary runs stored only total energy. The later term-r
 diagnostics measure $\langle$X\textsubscript{i}$\rangle$, $\langle$Y\textsubscript{i}$\rangle$,
 $\langle$Z\textsubscript{i}$\rangle$ and ZZ\textsubscript{ij}, so they show
 reproducibility of the residual but do not directly test the phase
-hypothesis. The previous version argued from T\textsubscript{8} against an
-axis-locking explanation, on the ground that T\textsubscript{8} uses
-both X and Y pulses. The gate audit of Section~III-C shows that this
-argument does not hold for the executed circuits: the compiled
+hypothesis. Judged by its designed form, T\textsubscript{8} would seem to
+rule out an axis-locking explanation, because it uses both X and Y
+pulses. The gate audit of Section~III-C shows that this argument does
+not hold for the executed circuits: the compiled
 T\textsubscript{8} window consists of X-axis pulses and frame changes
 and has the same residual $R_X(4\pi\epsilon)$ as the compiled
 T\textsubscript{4} at $\delta$ = 0, which is consistent with their
@@ -2586,18 +2585,15 @@ the exact-$\pi$ sequence and the signed nonzero-$\delta$ family, while the energ
 plateau seen in the three 20 September primary jobs is not established
 as a property of the sequence.
 
-Several explanations were considered in the previous version, and the
-gate audit (Section~III-C), the $\delta$ = $\pm$0.001 control and the
+Several explanations were considered, and the gate audit (Section~III-C), the $\delta$ = $\pm$0.001 control and the
 simulation of the executed circuits (Section~\ref{ssec:simexec}) now discriminate
 between them for the Z-type observables. The first is a compilation
 effect. The serialized circuits show that T\textsubscript{4} at $\delta$
 = 0 compiles to XXXX and that the compiled T\textsubscript{8} also loses
 its pulse-area self-inversion; both then accumulate a residual X
 rotation $R_X(4\pi\epsilon)$ per window for any pulse-area
-miscalibration $\epsilon$. The previous version stated that this could
-not be the whole explanation because T\textsubscript{8} ``keeps its
-axis and frame structure''. That statement was incorrect for the
-executed circuits and is withdrawn: T\textsubscript{8} shares the
+miscalibration $\epsilon$. T\textsubscript{8} does not keep its designed
+axis and frame structure in the executed circuits; it shares the
 residual, and the compilation hypothesis is the only one examined that
 accounts at once for the near-identical Z-type errors of
 T\textsubscript{4}($\delta$ = 0) and T\textsubscript{8}, for the full
@@ -2636,12 +2632,12 @@ pulses) now shows an energy-trajectory RMSE close to Bare rather than an
 intermediate improvement between T4 and T8. This is consistent with
 reports that dynamical decoupling on real superconducting hardware is
 not monotonic in pulse count: Pokharel et al. found that the DD benefit on superconducting qubits
-depended on the sequence and the pulse spacing [40], Niu and Todri-Sanial found
-that DD benefit on IBM hardware is circuit- and pulse-count-dependent
-rather than uniform [41], and Souza attributed the limited
-benefit of decoupling on his device directly to pulse imperfection
+depended on the sequence and the pulse spacing [50], Niu and Todri-Sanial found
+that DD benefited only some algorithm classes on IBM hardware
+[31], and Souza attributed the limited
+benefit of decoupling on a Rigetti device directly to pulse imperfection
 rather than to the sequence\textquotesingle s ideal cancellation order
-[42]. Every additional pulse in a T2n block is itself an imperfect
+[51]. Every additional pulse in a T2n block is itself an imperfect
 physical operation with its own calibration error, and the 800-ns window
 is shared between pulses and gaps (Section~IV-B), so a six- or
 eight-pulse block leaves less idle time per pulse and more opportunities
@@ -2661,17 +2657,18 @@ but the T6 excess is smaller than the simulation predicts (Section~\ref{ssec:sim
 the condensed version in Section~VII of the main text.
 
 
-The benchmark has four qubits on one connected chain of one Heron
-backend, so it is a circuit-level validation and not a scaling study;
+The characterization uses four qubits on one connected chain of ibm\_fez,
+with mechanism tests on ibm\_marrakesh and on one six-qubit chain per
+device, so it is a circuit-level validation and not a scaling study;
 no measured effect size is claimed to transfer to other chains, other
 backends, larger registers, other window lengths, or mitigated
 execution. The transpiler audit of Table~\ref{stab:audit} shows that the compiled
 windows are the same on the other Heron and Eagle fake-backend targets,
 chains and register sizes audited (the hardware effect was tested only on
-ibm\_fez and ibm\_marrakesh), the hardware tests on ibm\_marrakesh (Sections~V-C)
+ibm\_fez and ibm\_marrakesh), the hardware tests on ibm\_marrakesh (Section~V-C)
 reproduced the $M_z$ result but not the $C_{ij}$ result, whose
 device dependence is not a readout effect but is unexplained, and the
-six-qubit tests used one chain per device; of the 76 pre-registered
+six-qubit tests used one chain per device; of the 76 pre-specified
 tests in Rep11--Rep21, 66 passed, 8 failed and 2 were inconclusive
 (Sections~V-C and V-D; Table~\ref{stab:gapfill} for Rep16--Rep21); the
 size of the effect on devices other than ibm\_fez and ibm\_marrakesh was
@@ -2712,7 +2709,7 @@ cannot be completely excluded. All windows are applied to all four
 qubits simultaneously, so the results do not speak to staggered or
 qubit-specific timing. Fractional gates are documented by IBM as an
 experimental feature and cannot be combined with several standard
-mitigation methods [16], so the results say nothing about
+mitigation methods [21], so the results say nothing about
 combinations with those methods. Runtime DD, twirling and
 resilience-based mitigation were disabled by design, and the conclusions
 concern the unmitigated configuration only. The discrete-basis run is a
@@ -2804,14 +2801,14 @@ Injection replicate, ibm\_fez (Rep20, Section~V-C) & dbn22e0ou4as73b3odlg & 2026
 Detuning replicate, ibm\_fez (Rep21, Section~V-D) & dbn25l0ou4as73b3ohlg & 2026-11-06 & Completed & 2,048 & 90 / n/a \\
 Primary replicated dataset (RQ1, RQ2) & 3 fractional runs & n/a & n/a &
 1,024/run & 147 billed \\
-Original work, all jobs with a billed record (runs 1--4, discrete-basis run, Section~\ref{ssec:diag} diagnostic, Rep06, Rep09, Rep10) & n/a & n/a & n/a & n/a & 758 billed \\
-Revision experiments (Rep11--Rep21) & n/a & n/a & n/a & n/a & 1,532 billed \\
+Study A and diagnostics, all jobs with a billed record (runs 1--4, discrete-basis run, Section~\ref{ssec:diag} diagnostic, Rep06, Rep09, Rep10) & n/a & n/a & n/a & n/a & 758 billed \\
+Studies B and C (Rep11--Rep21) & n/a & n/a & n/a & n/a & 1,532 billed \\
 Total billed record (lower bound; superseded submission and Rep05 have no billed record) & n/a & n/a & n/a & n/a & 2,290 billed \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\emph{Pre-registration record.} Table~\ref{stab:prereg} documents, for every execution with pre-registered
+\emph{Record of pre-specified tests.} Table~\ref{stab:prereg} documents, for every execution with pre-specified
 tests, that the test statements and thresholds were committed before the provider job was created and were not
 changed afterwards. The record is regenerated from the git history of the repository and the archived result files by
 \texttt{\seqsplit{revision/analysis/a15\_preregistration\_record.py}}; the three amendments listed in the caption were
@@ -2819,7 +2816,7 @@ committed before the jobs they apply to.
 
 \begin{table*}[!t]
 \centering
-\caption{Dated pre-registration record for Rep11--Rep21 (generated by \texttt{a15\_preregistration\_record.py}). Job creation times are provider-recorded; commit times are those recorded in the repository for the commit that fixed the test statements and thresholds. ``Lead'' is job creation minus commit time. In every row the commit precedes the job and no test statement or threshold of that commit changed afterwards. Amendments (a)--(c), each committed before the jobs it applies to: (a) reduced condition set for the second device, tests on conditions not run are N/A; (b) new gap-filling tests G1--G5; (c) after Rep15 lost Ramsey contrast on q\textsubscript{0}, shorter Ramsey grid, echo-control delays of P4 changed from 16/32~$\mu$s to 8/16~$\mu$s, pass condition unchanged. Tests: passed/failed/inconclusive; N/A and informative reporting rows are not counted.}
+\caption{Dated record of the pre-specified tests for Rep11--Rep21 (generated by \texttt{a15\_preregistration\_record.py}). Job creation times are provider-recorded; commit times are those recorded in the repository for the commit that fixed the test statements and thresholds. ``Lead'' is job creation minus commit time. In every row the commit precedes the job and no test statement or threshold of that commit changed afterwards. Amendments (a)--(c), each committed before the jobs it applies to: (a) reduced condition set for the second device, tests on conditions not run are N/A; (b) new gap-filling tests G1--G5; (c) after Rep15 lost Ramsey contrast on q\textsubscript{0}, shorter Ramsey grid, echo-control delays of P4 changed from 16/32~$\mu$s to 8/16~$\mu$s, pass condition unchanged. Tests: passed/failed/inconclusive; N/A and informative reporting rows are not counted.}
 \label{stab:prereg}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -2827,16 +2824,16 @@ committed before the jobs they apply to.
 \toprule
 {\bfseries Exec.} & {\bfseries Device} & {\bfseries Job ID} & {\bfseries Job created (UTC)} & {\bfseries Commit} & {\bfseries Commit time (UTC)} & {\bfseries Amend.} & {\bfseries Lead (min)} & {\bfseries Tests P/F/I} \\
 \midrule
-Rep11 & fez & \texttt{dbm2mp674qds73drf6g0} & 2026-11-05 07:08 & \texttt{f0fd721} & 2026-11-05 06:50 & --- & 17.7 & 7/1/0 \\
-Rep12 & fez & \texttt{dbm34e674qds73drg71g} & 2026-11-05 07:37 & \texttt{f0fd721} & 2026-11-05 06:50 & --- & 46.8 & 7/1/0 \\
+Rep11 & fez & \texttt{dbm2mp674qds73drf6g0} & 2026-11-05 07:08 & \texttt{f0fd721} & 2026-11-05 06:50 & none & 17.7 & 7/1/0 \\
+Rep12 & fez & \texttt{dbm34e674qds73drg71g} & 2026-11-05 07:37 & \texttt{f0fd721} & 2026-11-05 06:50 & none & 46.8 & 7/1/0 \\
 Rep13 & marr. & \texttt{dbmvuel8ft8s738vkks0} & 2026-11-06 16:24 & \texttt{1ab640f} & 2026-11-05 07:57 & (a) & 1947.3 & 2/2/0 \\
-Rep14 & fez & \texttt{dbn1ao8ou4as73b3ne5g} & 2026-11-06 17:58 & \texttt{f07b2c1} & 2026-11-06 17:45 & --- & 13.5 & 11/0/0 \\
-Rep15 & fez & \texttt{dbn1ckk4148s73905pv0} & 2026-11-06 18:02 & \texttt{0e8ede0} & 2026-11-06 17:52 & --- & 10.6 & 3/0/1 \\
+Rep14 & fez & \texttt{dbn1ao8ou4as73b3ne5g} & 2026-11-06 17:58 & \texttt{f07b2c1} & 2026-11-06 17:45 & none & 13.5 & 11/0/0 \\
+Rep15 & fez & \texttt{dbn1ckk4148s73905pv0} & 2026-11-06 18:02 & \texttt{0e8ede0} & 2026-11-06 17:52 & none & 10.6 & 3/0/1 \\
 Rep16 & marr. & \texttt{dbn1psgqtr0c73ac7rag} & 2026-11-06 18:31 & \texttt{234b49b} & 2026-11-06 18:23 & (b) & 7.7 & 8/1/0 \\
 Rep17 & marr. & \texttt{dbn1sjs4148s73906f10} & 2026-11-06 18:37 & \texttt{234b49b} & 2026-11-06 18:23 & (c) & 13.5 & 4/0/0 \\
 Rep18 & marr. & \texttt{dbn295dt7fqc73aiqorg} & 2026-11-06 19:03 & \texttt{234b49b} & 2026-11-06 18:23 & (b) & 40.3 & 8/1/0 \\
 Rep19 & marr. & \texttt{dbn2dugqtr0c73ac8odg} & 2026-11-06 19:14 & \texttt{234b49b} & 2026-11-06 18:23 & (c) & 50.5 & 4/0/0 \\
-Rep20 & fez & \texttt{dbn22e0ou4as73b3odlg} & 2026-11-06 18:49 & \texttt{f07b2c1} & 2026-11-06 17:45 & --- & 64.0 & 9/2/0 \\
+Rep20 & fez & \texttt{dbn22e0ou4as73b3odlg} & 2026-11-06 18:49 & \texttt{f07b2c1} & 2026-11-06 17:45 & none & 64.0 & 9/2/0 \\
 Rep21 & fez & \texttt{dbn25l0ou4as73b3ohlg} & 2026-11-06 18:56 & \texttt{234b49b} & 2026-11-06 18:23 & (c) & 32.8 & 3/0/1 \\
 \midrule
 Total & & & & & & & & 66/8/2 \\
@@ -2848,8 +2845,7 @@ Total & & & & & & & & 66/8/2 \\
 \emph{Note: ``billed'' denotes the provider-reported job charge
 (\seqsplit{qpu\_charge\_time\_seconds}) stored in the archived result file of
 each job; for run 4, Rep06, Rep09 and Rep10 it was recovered from those
-files for this revision (the previous version reported it as not
-retained). The values after the slash are the provider job-info field
+files. The values after the slash are the provider job-info field
 \seqsplit{estimated\_running\_time\_seconds} and are shown for provenance only.
 ``Not retained'' means that no archived file contains a billed charge for
 that job. The superseded 80-circuit mechanism submission completed
@@ -2860,7 +2856,7 @@ corrected; it is listed for audit completeness.}
 \emph{Reproducibility record.}
 
 Backend: ibm\_fez (Heron r2, 156 qubits), chain {[}0, 1, 2, 3{]}.
-Repository: https://github.com/singhudaypratap/TwinQ (revision analyses in folder revision). Software: Python 3.12.3, Qiskit 2.5.0, qiskit-ibm-runtime 0.49.0, mthree
+Repository: https://github.com/singhudaypratap/TwinQ (analysis scripts in folder \texttt{revision}). Software: Python 3.12.3, Qiskit 2.5.0, qiskit-ibm-runtime 0.49.0, mthree
 3.0.0, qiskit-aer 0.17.2 (GPU). Primitive: EstimatorV2, open instance,
 1,024 shots, resilience level 0, no twirling, no Runtime DD.
 Transpilation: optimization level 1, ALAP scheduling. Hamiltonian: J =
@@ -2890,10 +2886,10 @@ circuits and ideal reference. GPU: NVIDIA Quadro RTX 8000, 48 GB.
 \begin{sloppypar}
 
 All hardware results, transpiled circuits, references, calibration
-snapshots, analysis scripts and the revision analyses are available in
-the repository \url{https://github.com/singhudaypratap/TwinQ}, which will
-be made public, with a versioned release deposited under a persistent
-DOI, before publication. The repository contains, by dataset:
+snapshots and analysis scripts are available in
+the repository \url{https://github.com/singhudaypratap/TwinQ}, archived
+at Zenodo (\url{https://doi.org/10.5281/zenodo.24454819}, release
+\texttt{v1.0-tqe}). The repository contains, by dataset:
 \emph{runs 1--3} (folder \texttt{twin}): \texttt{fractional\_rep1..3\_results}
 (CSV, JSON; expectation values, Estimator standard errors, references,
 transpiled depth), the shared transpiled circuits
@@ -2922,7 +2918,7 @@ calibration snapshot, results (main, pulse-train and readout CSV, JSON),
 job audit and the analysis \texttt{t2n\_protected\_twin\_analysis\_v1.py}
 with its outputs; \emph{classical layers} (folder \texttt{twin}): GPU scripts,
 logs and results of the Trotter convergence, zero-noise equivalence and
-synthetic-noise simulations; \emph{revision analyses} (folder
+synthetic-noise simulations; \emph{analysis scripts} (folder
 \texttt{revision}): the scripts \texttt{a1\_compiled\_window\_table.py},
 \texttt{a2\_sequence\_algebra.py}, \texttt{a3\_window\_error\_model\_sim.py},
 \texttt{a3b\_eps\_scan.py}, \texttt{a4\_cross\_\allowbreak execution\_stats.py},
@@ -2930,8 +2926,8 @@ synthetic-noise simulations; \emph{revision analyses} (folder
 \texttt{a7\_cross\_backend\_transpile\_audit.py} that produce Tables~2, \ref{stab:audit}, \ref{stab:fair}, \ref{stab:cross}, \ref{stab:sector}, \ref{stab:simexec}, \ref{stab:perrun}, \ref{stab:simscen}, \ref{stab:twogroup} and \ref{stab:simt6} from the archived files
 without hardware access, with their outputs. The software environment
 is Python 3.12.3, Qiskit 2.5.0, qiskit-ibm-runtime 0.49.0, mthree 3.0.0
-and qiskit-aer-gpu 0.17.2 for the original work, and Qiskit 2.5.0,
-NumPy, SciPy and pandas for the revision analyses
+and qiskit-aer-gpu 0.17.2 for the hardware and simulation work, and Qiskit 2.5.0,
+NumPy, SciPy and pandas for the analysis scripts
 (\texttt{revision/requirements.txt}).
 
 The following items are not in the archive and are identified for
@@ -2948,13 +2944,12 @@ batches in the archive were prepared but never submitted. Job
 identifiers are listed in Table~\ref{stab:prov}.
 \end{sloppypar}
 
-\section{Methods details from the previous version}
+\section{Additional methods details}
 \label{ssec:methods}
 \label{ssec:last}
 
-The following method paragraphs of the previous version are retained
-verbatim for completeness; their content is summarized in
-Sections~IV-A--IV-G.
+The following paragraphs give further details of the methods summarized
+in Sections~IV-A--IV-G.
 
 \subsection{Experimental conditions}
 
@@ -3054,7 +3049,7 @@ three primary runs, and ``[95\% time]'' an interval from resampling the
 ten trajectory points; every table caption states which is used.
 Simulated quantities are labelled ``simulation'' in captions.
 
-\emph{Bootstrap assumptions.} The shot-noise bootstrap [33] assumes that each
+\emph{Bootstrap assumptions.} The shot-noise bootstrap [42] assumes that each
 reported expectation value is unbiased, approximately normal (justified
 by the central limit theorem at 1,024--2,048 shots and Estimator
 standard errors of 0.009--0.063) and independent of the values at other
