@@ -271,8 +271,15 @@ def submit(args, recover_id=None):
     backend, svc = get_backend(args, M, PT)
     W.NQ = NQ
     pubs, obsn = W.make_pubs(circuits, NQ)
+    # Runtime ran out of memory with all 30 PUBs in one resilience-level-2 job (error 1336), so
+    # every mode is executed as chunks of --chunk PUBs (one job each); results are concatenated
+    # in the original PUB order. Options are unchanged.
+    chunks = [list(range(i, min(i + args.chunk, len(pubs)))) for i in range(0, len(pubs), args.chunk)]
     if recover_id:
-        job = svc.job(recover_id)
+        ids = [x for x in recover_id.split(",") if x]
+        if len(ids) != len(chunks):
+            raise SystemExit(f"--recover needs {len(chunks)} comma-separated job ids (chunk {args.chunk})")
+        jobs = [svc.job(x) for x in ids]
     else:
         from qiskit_ibm_runtime import EstimatorV2
         est = EstimatorV2(mode=backend)
@@ -284,11 +291,24 @@ def submit(args, recover_id=None):
             est.options.twirling.enable_measure = False
         else:
             est.options.resilience_level = 2
-        print(f"Submitting {len(pubs)} PUBs, mode {args.mode}, to {backend.name} ...")
-        job = est.run(pubs)
-        nm["job_id"].write_text(job.job_id() + "\n")
-        print("JOB ID", job.job_id())
-    W.write_results(PT, nm, man, circuits, obsn, job.result(), job, man["backend"], job.job_id())
+        jobs = []
+        for ch in chunks:
+            j = est.run([pubs[i] for i in ch]); jobs.append(j)
+            print(f"chunk PUBs {ch[0]}-{ch[-1]}: JOB ID {j.job_id()}", flush=True)
+        nm["job_id"].write_text(",".join(j.job_id() for j in jobs) + "\n")
+        print(f"Submitted {len(pubs)} PUBs in {len(jobs)} jobs, mode {args.mode}; waiting ...", flush=True)
+    results = []
+    for j in jobs:
+        results += list(j.result())
+
+    class _Combined:
+        def __init__(self, js): self.js = js
+        def status(self): return ",".join(str(j.status()) for j in self.js)
+        def usage(self): return [j.usage() for j in self.js]
+        def metrics(self): return [j.metrics() for j in self.js]
+
+    W.write_results(PT, nm, man, circuits, obsn, results, _Combined(jobs), man["backend"],
+                    ",".join(j.job_id() for j in jobs))
 
 
 def main():
@@ -298,6 +318,7 @@ def main():
     g.add_argument("--submit", action="store_true")
     g.add_argument("--recover", metavar="JOB_ID")
     ap.add_argument("--mode", choices=["raw", "zne"], default=None)
+    ap.add_argument("--chunk", type=int, default=6, help="PUBs per Runtime job (6 = one trajectory step)")
     ap.add_argument("--replicate", required=True)
     ap.add_argument("--backend", default="ibm_fez")
     ap.add_argument("--shots", type=int, default=2048)
