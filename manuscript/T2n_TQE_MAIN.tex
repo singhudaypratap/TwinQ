@@ -56,7 +56,7 @@ and~Rekha~Jain%
 \begin{abstract}
 Dynamical decoupling is usually tested on idle qubits; in an active
 algorithm its effect can depend on the observable. We insert twinned
-dynamical decoupling, which on resonance cancels common pulse-area errors to all orders,
+dynamical decoupling, which on resonance cancels common systematic pulse-area errors to all orders,
 into the 800-ns window after every step of a four-qubit Trotterized
 Ising circuit on two IBM Heron processors and compare it with an idle
 window and XY4. On every target audited, the transpiler's
@@ -68,8 +68,7 @@ idle window, while XY4 and fractional-angle T4 lowered it in 40 of
 40 cases; a 0.1\% angle offset removed the excess as fully as a 20\%
 offset. In eleven further executions with tests specified before each
 job, restoring the twin or compiling at optimization level 0
-brought the magnetization error to the XY4 level on ibm\_fez and
-ibm\_marrakesh, and twin windows cancelled injected pulse-area errors.
+brought the magnetization error to the XY4 level on both devices, and twin windows cancelled injected pulse-area errors.
 The pair-correlation excess appeared on ibm\_fez only. Energy effects
 were execution-dependent: T4 lowered the energy error by 45.0 $\pm$
 4.7\% in three primary runs but changed it by $-$63\% to +2\% in five
@@ -94,7 +93,7 @@ quantum processor, because the result depends on many single- and
 two-qubit operations acting in sequence \cite{b1,b2}. The observables such
 a circuit produces, for example energies, magnetizations and
 correlations, need not respond to noise in the same way. Trotterized
-evolution is now run routinely on IBM Heron hardware \cite{b3,b4}, and in
+evolution has recently been run at scale on IBM Heron processors \cite{b3,b4}, and in
 such experiments the useful evolution time is set by how quickly errors
 accumulate along the trajectory.
 
@@ -114,8 +113,8 @@ work therefore treats DD as part of the algorithm-plus-hardware system
 Twinned dynamical decoupling, T\textsubscript{2n}, adds a different
 property to this toolbox. Nedev and Vitanov construct each sequence from
 a base block and its $\pi$-phase-shifted twin, with phases given in closed
-form. On exact resonance the construction cancels common-mode pulse-area
-errors to all orders, and detuning errors are suppressed to high order.
+form. On exact resonance, and with the twin phase relation kept, the
+construction cancels common-mode systematic pulse-area errors to all orders, and detuning errors are suppressed to high order.
 Their single-qubit transmon experiments (ibm\_torino and IQM Garnet)
 showed wider population plateaus under pulse-area and detuning errors
 than CPMG, UDD \cite{b46}, KDD and XY4, and longer fitted coherence times
@@ -263,10 +262,12 @@ In application circuits the benefit is less uniform. On IBM hardware DD
 helped only some algorithm classes \cite{b20}; ADAPT selects the qubits
 to decouple per circuit \cite{b47}; and an automated error-suppression
 workflow combines DD with compilation for algorithm benchmarks
-\cite{b48}. On graph-state stabilizers, standard DD cancels detuning
-(frame) errors on IBM devices while stabilizers that share a strongly
-coupled edge decay differently \cite{b50}, an early sign that the
-measured quantity matters.
+\cite{b48}. In graph-state stabilizer experiments on an IBM Eagle device, Shirizly
+\emph{et al.} modelled detuning (frame) errors and charge-parity
+frequency shifts, which standard single-qubit DD sequences cancel, and
+needed tailored, staggered sequences to treat ZZ crosstalk \cite{b50};
+which error a sequence removes depends on how it is arranged across the
+device.
 
 \subsection{Twinned dynamical decoupling}
 
@@ -300,16 +301,17 @@ coherent errors accumulate \cite{b41}. Coherent errors are usually
 tailored by randomized compiling or twirling \cite{b29}, and DD has also
 been used specifically against crosstalk on superconducting devices
 \cite{b30}. Two facts make the problem sharper on Heron today: the
-fractional-gate path cannot be combined with twirling \cite{b18}, and
+fractional-gate path currently cannot be combined with Pauli twirling
+\cite{b18}, and
 pulse-level control is no longer offered \cite{b53}. The executed gate
 list, and not only the designed sequence, therefore has to be audited.
 
 \subsection{Trotterized dynamics on Heron-class hardware}
 
 Trotterized evolution is now a standard hardware benchmark. Krylov
-diagonalization on a 133-qubit Heron processor used Trotterized unitary
-evolutions together with Pauli twirling, DD and error mitigation
-\cite{b3}. Digitized counterdiabatic dynamics of one- and
+diagonalization on subsets of up to 57 qubits of a 133-qubit Heron
+processor used Trotterized unitary evolutions together with Pauli
+twirling, DD and error mitigation \cite{b3}. Digitized counterdiabatic dynamics of one- and
 two-dimensional Ising models was run on up to 156 Heron qubits; in that
 work, DD on ibm\_fez and ibm\_marrakesh did not reduce the noise
 significantly \cite{b4}. Large-scale Trotterized Ising dynamics on a
@@ -1345,7 +1347,8 @@ excesses and does not reproduce the energy. The readout calibration
 gives assignment fidelities of 0.958--0.997, and the largest difference
 between the measured $16 \times 16$ assignment matrix and the product of
 its single-qubit marginals is 0.011 (Rep12: 0.009), so correlated
-readout error is at most about 1\% on this chain \cite{b33} and cannot
+readout error, assessed against the independent-readout model of
+\cite{b33}, is at most about 1\% on this chain and cannot
 produce the condition-specific partition.
 
 On ibm\_marrakesh (Rep13) the magnetization result transfers, with a
@@ -1360,9 +1363,10 @@ chain the compiled T\textsubscript{4} and T\textsubscript{8} had a
 \emph{lower} $C_{ij}$ RMSE than Bare ($-$21\% and $-$20\%) and protection
 did not lower it further, so both pre-specified $C_{ij}$ tests failed.
 The $C_{ij}$ part of statements (1) and (3) is therefore specific to the
-ibm\_fez chain (residual ZZ coupling and crosstalk depend on the device
-design and the qubit pair \cite{b30,b39}), whereas the $M_z$ part holds on
-both devices. The pulse trains again showed coherent rotation for the
+ibm\_fez chain, whereas the $M_z$ part holds on
+both devices. Residual ZZ coupling and crosstalk depend on the device
+design and the qubit pair \cite{b30,b39}, so a difference between the
+two chains is a possible reason for this; it was not tested here. The pulse trains again showed coherent rotation for the
 same-sign trains and flat twin trains, with smaller pulse-area errors
 ($-$0.24\% to +0.49\%), and correlated readout error was at most 0.75\%.
 
@@ -1517,8 +1521,10 @@ while their Bare $M_z$ RMSE was close (0.238 and 0.203). This is
 consistent with known fluctuations of superconducting-qubit relaxation
 times \cite{b43,b44} and transition frequencies \cite{b51} on time
 scales of minutes to hours, which a once-per-calibration report cannot
-capture, and with detuning (frame) errors on IBM devices that standard
-DD cancels \cite{b50}. A simulation of
+capture; frequency shifts of this kind act as detuning (frame) errors,
+which standard DD sequences are expected to cancel \cite{b50}. These
+reports show that such drift occurs; they do not measure it for the
+runs here. A simulation of
 the archived Rep05 circuits with a static detuning common to the four
 qubits (simulation, not hardware) showed that a small frequency offset
 suffices: the Bare X-sector bias is odd in the detuning, about +0.045
@@ -1953,7 +1959,7 @@ from cancellation cannot be determined. A superseded 80-circuit
 submission was excluded after a local post-processing failure, and
 residual drift within a job cannot be completely excluded. All windows are applied to all qubits simultaneously, so the
 results do not speak to staggered or qubit-specific timing. Fractional
-gates are documented by IBM as an experimental feature and cannot be
+gates are documented by IBM as an experimental feature that currently cannot be
 combined with several standard mitigation methods \cite{b18}; Runtime
 DD, twirling and resilience-based mitigation were disabled by design,
 and the conclusions concern the unmitigated configuration only. An
