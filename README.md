@@ -3,8 +3,8 @@
 Data, transpiled circuits and analysis code for the article
 
 > U. P. Singh, B. Kumari, E. A. Siddiqui and R. Jain, "Twinned Dynamical Decoupling in Active
-> Trotterized Ising Circuits on IBM Heron Processors: Compilation, Observable-Dependent Effects,
-> and the Limits of Higher-Order Sequences."
+> Trotterized Ising Circuits on IBM Heron Processors: Compilation Effects and
+> Observable-Dependent Performance."
 
 Archived on Zenodo: release v1.1-tqe [doi:10.5281/zenodo.24614904](https://doi.org/10.5281/zenodo.24614904); all versions [doi:10.5281/zenodo.24454818](https://doi.org/10.5281/zenodo.24454818).
 
