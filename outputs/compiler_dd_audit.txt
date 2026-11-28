@@ -1,0 +1,28 @@
+Qiskit 2.5.0, fake ibm_fez; common pulse-area error, dev at eps=1e-2
+sequence    designed | frac L0 | frac L1 | frac L2 | frac L3 | stan L0 | stan L1 | stan L2 | stan L3
+CPMG (XX)        1.0 |  1.0  |  1.0  |  1.0  |  1.0  | exact  |  1.0  |  1.0  |  1.0  |
+X Xbar         exact | exact  |  1.0* |  1.0* |  1.0* |  1.0* |  1.0* |  1.0* |  1.0* |
+XY4              2.0 |  2.0  | exact  | exact  | exact  |  2.0  | exact  | exact  | exact  |
+XY8              3.0 |  3.0  | exact  | exact  | exact  | exact  | exact  | exact  | exact  |
+KDD              5.9 |  6.0  |  2.0* |  2.0* |  2.0* |  3.7* |  2.0* |  2.0* |  2.0* |
+UR6              3.0 |  3.0  |  1.0* |  1.0* |  1.0* | exact  |  1.0* |  1.0* |  1.0* |
+UR8            exact | exact  |  1.0* |  1.0* |  1.0* | exact  |  1.0* |  1.0* |  1.0* |
+UR10             5.0 |  5.0  |  1.0* |  1.0* |  1.0* | exact  |  1.0* |  1.0* |  1.0* |
+T4             exact | exact  |  1.0* |  1.0* |  1.0* | exact  |  1.0* |  1.0* |  1.0* |
+T6             exact | exact  |  1.0* |  1.0* |  1.0* |  3.0* |  1.0* |  1.0* |  1.0* |
+T8             exact | exact  |  1.0* |  1.0* |  1.0* | exact  |  1.0* |  1.0* |  1.0* |
+T10            exact | exact  |  1.0* |  1.0* |  1.0* |  5.0* |  1.0* |  1.0* |  1.0* |
+
+Qiskit PadDynamicalDecoupling (inserted after optimization), fractional target, level 1:
+  CPMG (XX)  PadDynamicalDecoupling failed: TranspilerError: 'circuit-238 in dd_sequence is not supported in the target'
+  X Xbar     PadDynamicalDecoupling failed: TranspilerError: 'circuit-250 in dd_sequence is not supported in the target'
+  XY4        PadDynamicalDecoupling failed: TranspilerError: 'circuit-262 in dd_sequence is not supported in the target'
+  XY8        PadDynamicalDecoupling failed: TranspilerError: 'circuit-284 in dd_sequence is not supported in the target'
+  KDD        PadDynamicalDecoupling failed: TranspilerError: 'circuit-326 in dd_sequence is not supported in the target'
+  UR6        PadDynamicalDecoupling failed: TranspilerError: 'circuit-428 in dd_sequence is not supported in the target'
+  UR8        PadDynamicalDecoupling failed: TranspilerError: 'circuit-460 in dd_sequence is not supported in the target'
+  UR10       PadDynamicalDecoupling failed: TranspilerError: 'circuit-502 in dd_sequence is not supported in the target'
+  T4         PadDynamicalDecoupling failed: TranspilerError: 'circuit-554 in dd_sequence is not supported in the target'
+  T6         PadDynamicalDecoupling failed: TranspilerError: 'circuit-576 in dd_sequence is not supported in the target'
+  T8         PadDynamicalDecoupling failed: TranspilerError: 'circuit-608 in dd_sequence is not supported in the target'
+  T10        PadDynamicalDecoupling failed: TranspilerError: 'circuit-650 in dd_sequence is not supported in the target'

@@ -1,0 +1,97 @@
+sequence,n_designed,basis,opt_level,n_executed_pulses,ideal_op_kept,designed_order,executed_order,designed_dev_1e2,executed_dev_1e2,broken
+CPMG (XX),2,fractional,0,2,True,1.0,1.0,3.14e-02,3.14e-02,False
+CPMG (XX),2,fractional,1,2,True,1.0,1.0,3.14e-02,3.14e-02,False
+CPMG (XX),2,fractional,2,2,True,1.0,1.0,3.14e-02,3.14e-02,False
+CPMG (XX),2,fractional,3,2,True,1.0,1.0,3.14e-02,3.14e-02,False
+CPMG (XX),2,standard,0,4,True,1.0,exact,3.14e-02,7.72e-17,False
+CPMG (XX),2,standard,1,2,True,1.0,1.0,3.14e-02,3.14e-02,False
+CPMG (XX),2,standard,2,2,True,1.0,1.0,3.14e-02,3.14e-02,False
+CPMG (XX),2,standard,3,2,True,1.0,1.0,3.14e-02,3.14e-02,False
+X Xbar,2,fractional,0,2,True,exact,exact,1.96e-18,1.96e-18,False
+X Xbar,2,fractional,1,2,True,exact,1.0,1.96e-18,3.14e-02,True
+X Xbar,2,fractional,2,2,True,exact,1.0,1.96e-18,3.14e-02,True
+X Xbar,2,fractional,3,2,True,exact,1.0,1.96e-18,3.14e-02,True
+X Xbar,2,standard,0,4,True,exact,1.0,1.96e-18,3.14e-02,True
+X Xbar,2,standard,1,2,True,exact,1.0,1.96e-18,3.14e-02,True
+X Xbar,2,standard,2,2,True,exact,1.0,1.96e-18,3.14e-02,True
+X Xbar,2,standard,3,2,True,exact,1.0,1.96e-18,3.14e-02,True
+XY4,4,fractional,0,4,True,2.0,2.0,4.93e-04,4.93e-04,False
+XY4,4,fractional,1,4,True,2.0,exact,4.93e-04,3.84e-19,False
+XY4,4,fractional,2,4,True,2.0,exact,4.93e-04,3.84e-19,False
+XY4,4,fractional,3,4,True,2.0,exact,4.93e-04,3.84e-19,False
+XY4,4,standard,0,8,True,2.0,2.0,4.93e-04,4.93e-04,False
+XY4,4,standard,1,4,True,2.0,exact,4.93e-04,3.89e-19,False
+XY4,4,standard,2,4,True,2.0,exact,4.93e-04,3.89e-19,False
+XY4,4,standard,3,4,True,2.0,exact,4.93e-04,3.89e-19,False
+XY8,8,fractional,0,8,True,3.0,3.0,2.19e-05,2.19e-05,False
+XY8,8,fractional,1,8,True,3.0,exact,2.19e-05,3.87e-18,False
+XY8,8,fractional,2,8,True,3.0,exact,2.19e-05,3.87e-18,False
+XY8,8,fractional,3,8,True,3.0,exact,2.19e-05,3.87e-18,False
+XY8,8,standard,0,16,True,3.0,exact,2.19e-05,9.75e-16,False
+XY8,8,standard,1,8,True,3.0,exact,2.19e-05,3.86e-18,False
+XY8,8,standard,2,8,True,3.0,exact,2.19e-05,3.86e-18,False
+XY8,8,standard,3,8,True,3.0,exact,2.19e-05,3.86e-18,False
+KDD,20,fractional,0,20,True,5.9,6.0,1.25e-09,1.25e-09,False
+KDD,20,fractional,1,20,True,5.9,2.0,1.25e-09,4.27e-04,True
+KDD,20,fractional,2,20,True,5.9,2.0,1.25e-09,4.27e-04,True
+KDD,20,fractional,3,20,True,5.9,2.0,1.25e-09,4.27e-04,True
+KDD,20,standard,0,40,True,5.9,3.7,1.25e-09,6.47e-12,True
+KDD,20,standard,1,20,True,5.9,2.0,1.25e-09,4.27e-04,True
+KDD,20,standard,2,20,True,5.9,2.0,1.25e-09,4.27e-04,True
+KDD,20,standard,3,20,True,5.9,2.0,1.25e-09,4.27e-04,True
+UR6,6,fractional,0,6,True,3.0,3.0,7.75e-06,7.75e-06,False
+UR6,6,fractional,1,6,True,3.0,1.0,7.75e-06,4.71e-02,True
+UR6,6,fractional,2,6,True,3.0,1.0,7.75e-06,4.71e-02,True
+UR6,6,fractional,3,6,True,3.0,1.0,7.75e-06,4.71e-02,True
+UR6,6,standard,0,12,True,3.0,exact,7.75e-06,4.88e-16,False
+UR6,6,standard,1,6,True,3.0,1.0,7.75e-06,4.71e-02,True
+UR6,6,standard,2,6,True,3.0,1.0,7.75e-06,4.71e-02,True
+UR6,6,standard,3,6,True,3.0,1.0,7.75e-06,4.71e-02,True
+UR8,8,fractional,0,8,True,exact,exact,8.19e-17,1.69e-16,False
+UR8,8,fractional,1,8,True,exact,1.0,8.19e-17,6.28e-02,True
+UR8,8,fractional,2,8,True,exact,1.0,8.19e-17,6.28e-02,True
+UR8,8,fractional,3,8,True,exact,1.0,8.19e-17,6.28e-02,True
+UR8,8,standard,0,16,True,exact,exact,8.19e-17,1.02e-15,False
+UR8,8,standard,1,8,True,exact,1.0,8.19e-17,6.28e-02,True
+UR8,8,standard,2,8,True,exact,1.0,8.19e-17,6.28e-02,True
+UR8,8,standard,3,8,True,exact,1.0,8.19e-17,6.28e-02,True
+UR10,10,fractional,0,10,True,5.0,5.0,1.91e-09,1.91e-09,False
+UR10,10,fractional,1,10,True,5.0,1.0,1.91e-09,5.68e-02,True
+UR10,10,fractional,2,10,True,5.0,1.0,1.91e-09,5.68e-02,True
+UR10,10,fractional,3,10,True,5.0,1.0,1.91e-09,5.68e-02,True
+UR10,10,standard,0,20,True,5.0,exact,1.91e-09,7.33e-16,False
+UR10,10,standard,1,10,True,5.0,1.0,1.91e-09,5.68e-02,True
+UR10,10,standard,2,10,True,5.0,1.0,1.91e-09,5.68e-02,True
+UR10,10,standard,3,10,True,5.0,1.0,1.91e-09,5.68e-02,True
+T4,4,fractional,0,4,True,exact,exact,3.87e-18,3.87e-18,False
+T4,4,fractional,1,4,True,exact,1.0,3.87e-18,6.28e-02,True
+T4,4,fractional,2,4,True,exact,1.0,3.87e-18,6.28e-02,True
+T4,4,fractional,3,4,True,exact,1.0,3.87e-18,6.28e-02,True
+T4,4,standard,0,8,True,exact,exact,3.87e-18,5.45e-16,False
+T4,4,standard,1,4,True,exact,1.0,3.87e-18,6.28e-02,True
+T4,4,standard,2,4,True,exact,1.0,3.87e-18,6.28e-02,True
+T4,4,standard,3,4,True,exact,1.0,3.87e-18,6.28e-02,True
+T6,6,fractional,0,6,True,exact,exact,1.12e-16,1.61e-16,False
+T6,6,fractional,1,6,True,exact,1.0,1.12e-16,4.71e-02,True
+T6,6,fractional,2,6,True,exact,1.0,1.12e-16,4.71e-02,True
+T6,6,fractional,3,6,True,exact,1.0,1.12e-16,4.71e-02,True
+T6,6,standard,0,12,True,exact,3.0,1.12e-16,7.75e-06,True
+T6,6,standard,1,6,True,exact,1.0,1.12e-16,4.71e-02,True
+T6,6,standard,2,6,True,exact,1.0,1.12e-16,4.71e-02,True
+T6,6,standard,3,6,True,exact,1.0,1.12e-16,4.71e-02,True
+T8,8,fractional,0,8,True,exact,exact,1.11e-16,1.89e-16,False
+T8,8,fractional,1,8,True,exact,1.0,1.11e-16,6.28e-02,True
+T8,8,fractional,2,8,True,exact,1.0,1.11e-16,6.28e-02,True
+T8,8,fractional,3,8,True,exact,1.0,1.11e-16,6.28e-02,True
+T8,8,standard,0,16,True,exact,exact,1.11e-16,7.81e-16,False
+T8,8,standard,1,8,True,exact,1.0,1.11e-16,6.28e-02,True
+T8,8,standard,2,8,True,exact,1.0,1.11e-16,6.28e-02,True
+T8,8,standard,3,8,True,exact,1.0,1.11e-16,6.28e-02,True
+T10,10,fractional,0,10,True,exact,exact,3.99e-17,1.05e-16,False
+T10,10,fractional,1,10,True,exact,1.0,3.99e-17,2.17e-02,True
+T10,10,fractional,2,10,True,exact,1.0,3.99e-17,2.17e-02,True
+T10,10,fractional,3,10,True,exact,1.0,3.99e-17,2.17e-02,True
+T10,10,standard,0,20,True,exact,5.0,3.99e-17,1.91e-09,True
+T10,10,standard,1,10,True,exact,1.0,3.99e-17,2.17e-02,True
+T10,10,standard,2,10,True,exact,1.0,3.99e-17,2.17e-02,True
+T10,10,standard,3,10,True,exact,1.0,3.99e-17,2.17e-02,True
