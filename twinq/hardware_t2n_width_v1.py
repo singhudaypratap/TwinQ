@@ -439,6 +439,8 @@ def write_results(PT, nm, man, circuits, obsn, result, job, backend_name, job_id
         rows.append(row)
     for kind in ("main", "eps", "readout"):
         sub = [r for r in rows if r["kind"] == kind]
+        if not sub:                      # the mitigated arm has main circuits only
+            continue
         path = Path(str(nm["result_csv"]).replace("results.csv", f"results_{kind}.csv"))
         with path.open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(sub[0].keys())); w.writeheader(); w.writerows(sub)
