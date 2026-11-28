@@ -1,0 +1,13 @@
+{
+  "title": "Data and code for: Twinned Dynamical Decoupling in Active Trotterized Ising Circuits on IBM Heron Processors",
+  "upload_type": "software",
+  "description": "Hardware results, transpiled circuits (QPY), calibration snapshots, analysis scripts and the dated record of the pre-specified tests for the study of twinned dynamical decoupling (T2n) in Trotterized Ising circuits on IBM Heron processors (ibm_fez, ibm_marrakesh). All main-text tables and figures can be regenerated offline from the archived files; see README.md.",
+  "creators": [
+    {"name": "Singh, Uday Pratap", "affiliation": "Poornima Institute of Engineering and Technology", "orcid": "0000-0001-7573-8550"},
+    {"name": "Kumari, Bersha", "affiliation": "Poornima Institute of Engineering and Technology"},
+    {"name": "Siddiqui, Ebtasam Ahmad", "affiliation": "Poornima Institute of Engineering and Technology"},
+    {"name": "Jain, Rekha", "affiliation": "Manipal University Jaipur"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["dynamical decoupling", "quantum circuit compilation", "coherent errors", "superconducting qubits", "quantum simulation"]
+}

@@ -6,7 +6,7 @@ Data, transpiled circuits and analysis code for the article
 > Trotterized Ising Circuits on IBM Heron Processors: Compilation, Observable-Dependent Effects,
 > and the Limits of Higher-Order Sequences."
 
-Archived on Zenodo: [doi:10.5281/zenodo.24454818](https://doi.org/10.5281/zenodo.24454818) (all versions).
+Archived on Zenodo: release v1.1-tqe [doi:10.5281/zenodo.24614904](https://doi.org/10.5281/zenodo.24614904); all versions [doi:10.5281/zenodo.24454818](https://doi.org/10.5281/zenodo.24454818).
 
 ## Layout
 
