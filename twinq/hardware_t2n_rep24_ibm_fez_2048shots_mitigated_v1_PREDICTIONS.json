@@ -1,0 +1,11 @@
+{
+  "protocol": "mitigated_v1",
+  "written_utc": "2026-11-28T08:03:21.700452+00:00",
+  "rule": "commit before --submit",
+  "predictions": {
+    "M1": "raw: Mz_RMSE(t4 compiled) - Mz_RMSE(xy4 compiled) >= 0.05",
+    "M2": "zne: Mz_RMSE(t4 compiled) - Mz_RMSE(xy4 compiled) >= 0.05",
+    "M3": "zne: |Mz_RMSE(t4 protected) - Mz_RMSE(xy4 compiled)| <= 0.03",
+    "M4": "zne: Mz_RMSE(t8 compiled) - Mz_RMSE(t8 protected) >= 0.05"
+  }
+}

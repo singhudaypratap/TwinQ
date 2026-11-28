@@ -1,0 +1,36 @@
+Width test: N = 12; readout a in [0.926, 0.994], crosstalk check max dev 0.015
+
+[raw] trajectory RMSE (mean of blocks A, B; |A-B| in brackets)
+  condition                      Mz            Cij              E
+  bare:compiled      0.232 [0.002] 0.174 [0.005] 3.803 [0.022]
+  t4:compiled        0.198 [0.005] 0.140 [0.004] 3.010 [0.105]
+  t4:protected       0.182 [0.005] 0.145 [0.002] 3.207 [0.007]
+  t8:compiled        0.203 [0.006] 0.142 [0.001] 2.859 [0.023]
+  t8:protected       0.156 [0.001] 0.122 [0.001] 2.807 [0.054]
+  ur6:compiled       0.167 [0.009] 0.136 [0.003] 2.966 [0.040]
+  ur6:protected      0.160 [0.002] 0.128 [0.004] 3.070 [0.001]
+  xy4:compiled       0.195 [0.005] 0.152 [0.002] 3.199 [0.011]
+
+[readout-corrected] trajectory RMSE (mean of blocks A, B; |A-B| in brackets)
+  condition                      Mz            Cij              E
+  bare:compiled      0.229 [0.002] 0.172 [0.006] 3.855 [0.021]
+  t4:compiled        0.195 [0.005] 0.136 [0.005] 3.042 [0.108]
+  t4:protected       0.178 [0.005] 0.141 [0.003] 3.240 [0.008]
+  t8:compiled        0.201 [0.006] 0.138 [0.002] 2.888 [0.023]
+  t8:protected       0.153 [0.001] 0.117 [0.001] 2.831 [0.056]
+  ur6:compiled       0.164 [0.009] 0.132 [0.003] 2.998 [0.042]
+  ur6:protected      0.156 [0.002] 0.124 [0.004] 3.101 [0.002]
+  xy4:compiled       0.192 [0.005] 0.149 [0.002] 3.233 [0.011]
+
+Pulse-train angle (rad): same K=64 [0.32  0.776 1.51  1.438 0.835 1.307 0.284 1.058 0.733 1.547 0.121 0.183] 
+  same K=128 [0.039 2.111 2.41  2.052 1.051 2.758 0.76  2.869 0.841 2.435 0.367 1.223] 
+  twin K=128 [0.051 0.039 0.023 0.098 0.031 0.09  0.078 0.004 0.1   0.079 0.016 0.059]
+
+Pre-specified tests (raw, block mean):
+  W1a: FAIL  (value +0.003)
+  W1b: FAIL  (value +0.008)
+  W2a: PASS  (value -0.013)
+  W2b: FAIL  (value -0.039)
+  W3: FAIL  (value +0.007)
+  W5: FAIL
+wrote hardware_t2n_rep22_ibm_fez_2048shots_N12_width_v1_analysis

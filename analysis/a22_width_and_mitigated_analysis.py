@@ -124,6 +124,30 @@ def width(stem):
     print("\nPre-specified tests (raw, block mean):")
     for k, ok in tests.items():
         print(f"  {k}: {'PASS' if ok else 'FAIL'}" + (f"  (value {vals[k]:+.3f})" if k in vals else ""))
+    stmt = {"W1a": "Mz: t4 compiled - xy4 compiled >= 0.05", "W1b": "Mz: t8 compiled - xy4 compiled >= 0.05",
+            "W2a": "Mz: |t4 protected - xy4 compiled| <= 0.03", "W2b": "Mz: |t8 protected - xy4 compiled| <= 0.03",
+            "W3": "Mz: ur6 compiled - ur6 protected >= 0.02",
+            "W5": "trains: same-sign > 0.1 rad (K=64 or 128) on >= half; twin < 0.1 rad at K=128 on all"}
+    ad = Path(f"{stem}_analysis"); ad.mkdir(exist_ok=True)
+    with (ad / "prediction_tests.csv").open("w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["test", "statement", "value", "result"])
+        for k, ok in tests.items():
+            v = vals.get(k, max(ang["twin"]))
+            w.writerow([k, stmt[k], f"{v:+.4f}", "PASS" if ok else "FAIL"])
+    with (ad / "condition_summary.csv").open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["condition", "correction", "Mz_RMSE", "Cij_RMSE", "energy_RMSE",
+                    "Mz_absdiff_AB", "Cij_absdiff_AB", "energy_absdiff_AB"])
+        for label, (pb, avg) in out.items():
+            for k in sorted(avg):
+                m_, v_ = k.split(":")
+                d = np.abs(pb[(m_, v_, "A")] - pb[(m_, v_, "B")])
+                w.writerow([k, label, *[f"{x:.6f}" for x in avg[k]], *[f"{x:.6f}" for x in d]])
+    with (ad / "pulse_trains.csv").open("w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["qubit_index", "same_K64_rad", "same_K128_rad", "twin_K128_rad"])
+        for i in range(n):
+            w.writerow([i, f"{ang['same64'][i]:.4f}", f"{ang['same'][i]:.4f}", f"{ang['twin'][i]:.4f}"])
+    print("wrote", ad)
     return out, tests
 
 
@@ -148,8 +172,31 @@ def mitigated(stem):
         t["M2"] = z["t4:compiled"][0] - z["xy4:compiled"][0] >= 0.05
         t["M3"] = abs(z["t4:protected"][0] - z["xy4:compiled"][0]) <= 0.03
         t["M4"] = z["t8:compiled"][0] - z["t8:protected"][0] >= 0.05
+    stmt = {"M1": "raw: Mz t4 compiled - xy4 compiled >= 0.05", "M2": "zne: Mz t4 compiled - xy4 compiled >= 0.05",
+            "M3": "zne: |Mz t4 protected - xy4 compiled| <= 0.03", "M4": "zne: Mz t8 compiled - t8 protected >= 0.05"}
+    val = {}
+    if "raw" in res:
+        val["M1"] = res["raw"]["t4:compiled"][0] - res["raw"]["xy4:compiled"][0]
+    if "zne" in res:
+        z = res["zne"]
+        val["M2"] = z["t4:compiled"][0] - z["xy4:compiled"][0]
+        val["M3"] = z["t4:protected"][0] - z["xy4:compiled"][0]
+        val["M4"] = z["t8:compiled"][0] - z["t8:protected"][0]
     for k, ok in t.items():
-        print(f"  {k}: {'PASS' if ok else 'FAIL'}")
+        print(f"  {k}: {'PASS' if ok else 'FAIL'}  (value {val[k]:+.3f})")
+    for mode, keys in (("raw", ["M1"]), ("zne", ["M2", "M3", "M4"])):
+        if mode not in res:
+            continue
+        ad = Path(f"{stem}_{mode}_analysis"); ad.mkdir(exist_ok=True)
+        with (ad / "prediction_tests.csv").open("w", newline="") as fh:
+            w = csv.writer(fh); w.writerow(["test", "statement", "value", "result"])
+            for k in keys:
+                w.writerow([k, stmt[k], f"{val[k]:+.4f}", "PASS" if t[k] else "FAIL"])
+        with (ad / "condition_summary.csv").open("w", newline="") as fh:
+            w = csv.writer(fh); w.writerow(["condition", "Mz_RMSE", "Cij_RMSE", "energy_RMSE"])
+            for k in sorted(res[mode]):
+                w.writerow([k, *[f"{x:.6f}" for x in res[mode][k]]])
+        print("wrote", ad)
     return res, t
 
 

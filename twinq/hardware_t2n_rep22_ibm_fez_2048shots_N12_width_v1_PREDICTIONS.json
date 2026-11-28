@@ -1,0 +1,14 @@
+{
+  "protocol": "width_v1",
+  "written_utc": "2026-11-28T08:03:41.224405+00:00",
+  "rule": "commit this file to git before --submit; the commit time must precede the job creation time",
+  "predictions": {
+    "W1a": "Mz_RMSE(t4 compiled) - Mz_RMSE(xy4 compiled) >= 0.05",
+    "W1b": "Mz_RMSE(t8 compiled) - Mz_RMSE(xy4 compiled) >= 0.05",
+    "W2a": "|Mz_RMSE(t4 protected) - Mz_RMSE(xy4 compiled)| <= 0.03",
+    "W2b": "|Mz_RMSE(t8 protected) - Mz_RMSE(xy4 compiled)| <= 0.03",
+    "W3": "Mz_RMSE(ur6 compiled) - Mz_RMSE(ur6 protected) >= 0.02",
+    "W4": "descriptive: |block A - block B| per condition and observable, reported in full",
+    "W5": "pulse trains (readout-corrected |atan2(-<Y>,<Z>)|): the same-sign train rotates by more than 0.1 rad at K = 64 or K = 128 on at least half of the qubits; the twin train rotates by less than 0.1 rad at K = 128 on every qubit"
+  }
+}

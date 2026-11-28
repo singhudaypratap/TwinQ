@@ -1,0 +1,177 @@
+[
+  {
+    "step": 4,
+    "conditions": [
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0
+      }
+    ]
+  },
+  {
+    "step": 8,
+    "conditions": [
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0
+      }
+    ]
+  },
+  {
+    "step": 12,
+    "conditions": [
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0
+      }
+    ]
+  },
+  {
+    "step": 16,
+    "conditions": [
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0
+      }
+    ]
+  },
+  {
+    "step": 20,
+    "conditions": [
+      {
+        "method": "t8",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "t8",
+        "variant": "protected",
+        "delta": 0.0
+      },
+      {
+        "method": "t4",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "xy4",
+        "variant": "compiled",
+        "delta": 0.0
+      },
+      {
+        "method": "t4",
+        "variant": "protected",
+        "delta": 0.0
+      },
+      {
+        "method": "bare",
+        "variant": "compiled",
+        "delta": 0.0
+      }
+    ]
+  }
+]

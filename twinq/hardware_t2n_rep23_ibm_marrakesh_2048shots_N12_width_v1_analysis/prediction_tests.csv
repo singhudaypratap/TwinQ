@@ -1,0 +1,7 @@
+test,statement,value,result
+W1a,Mz: t4 compiled - xy4 compiled >= 0.05,+0.0701,PASS
+W1b,Mz: t8 compiled - xy4 compiled >= 0.05,+0.0627,PASS
+W2a,Mz: |t4 protected - xy4 compiled| <= 0.03,-0.0129,PASS
+W2b,Mz: |t8 protected - xy4 compiled| <= 0.03,-0.0112,PASS
+W3,Mz: ur6 compiled - ur6 protected >= 0.02,+0.0234,PASS
+W5,trains: same-sign > 0.1 rad (K=64 or 128) on >= half; twin < 0.1 rad at K=128 on all,+0.0875,PASS

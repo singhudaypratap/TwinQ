@@ -1,0 +1,7 @@
+condition,Mz_RMSE,Cij_RMSE,energy_RMSE
+bare:compiled,0.217544,0.204234,0.650921
+t4:compiled,0.183153,0.195724,0.319606
+t4:protected,0.216002,0.218242,0.458941
+t8:compiled,0.234867,0.218976,0.400131
+t8:protected,0.196828,0.197929,0.334339
+xy4:compiled,0.223118,0.213776,0.391382

@@ -1,0 +1,61 @@
+{
+  "experiment": "T2n compiled-window effect with standard gates and Runtime mitigation",
+  "protocol_version": "mitigated_v1",
+  "backend": "ibm_fez",
+  "fake_backend": false,
+  "physical_chain": [
+    24,
+    23,
+    22,
+    21
+  ],
+  "x_duration_dt": 6,
+  "steps": [
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "conditions": [
+    {
+      "method": "bare",
+      "variant": "compiled",
+      "delta": 0.0
+    },
+    {
+      "method": "xy4",
+      "variant": "compiled",
+      "delta": 0.0
+    },
+    {
+      "method": "t4",
+      "variant": "compiled",
+      "delta": 0.0
+    },
+    {
+      "method": "t4",
+      "variant": "protected",
+      "delta": 0.0
+    },
+    {
+      "method": "t8",
+      "variant": "compiled",
+      "delta": 0.0
+    },
+    {
+      "method": "t8",
+      "variant": "protected",
+      "delta": 0.0
+    }
+  ],
+  "n_total": 30,
+  "interleave_seed": 20261226,
+  "shots": 2048,
+  "provenance": {
+    "prepared_utc": "2026-11-28T08:03:21.700582+00:00",
+    "script_sha256": "1da791c27bb50fc8522ae96bae0c1a7ef2cf635b2dff455768d7c523854b2007",
+    "qpy_sha256": "832f29467c0e9b975dd9f5b82200e33abfd4d8bc4ba7ed561ed8f63b47118f83",
+    "predictions_sha256": "5748c7b8540382394ac7afa0d92dc4d307939ece3250f9d038ee1ec7f6843df9"
+  }
+}

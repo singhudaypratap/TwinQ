@@ -1,0 +1,106 @@
+{
+  "experiment": "T2n width test of the compiled-window effect",
+  "protocol_version": "width_v1",
+  "backend": "ibm_fez",
+  "fake_backend": false,
+  "nq": 12,
+  "physical_chain": [
+    58,
+    71,
+    70,
+    69,
+    78,
+    89,
+    90,
+    91,
+    98,
+    111,
+    110,
+    109
+  ],
+  "chain_error_score": 0.13257147711159487,
+  "rx_duration_dt": 6,
+  "trajectory_steps": [
+    8,
+    16,
+    24,
+    32,
+    40
+  ],
+  "conditions": [
+    {
+      "method": "bare",
+      "variant": "compiled",
+      "delta": 0.0
+    },
+    {
+      "method": "xy4",
+      "variant": "compiled",
+      "delta": 0.0
+    },
+    {
+      "method": "t4",
+      "variant": "compiled",
+      "delta": 0.0
+    },
+    {
+      "method": "t4",
+      "variant": "protected",
+      "delta": 0.0
+    },
+    {
+      "method": "t8",
+      "variant": "compiled",
+      "delta": 0.0
+    },
+    {
+      "method": "t8",
+      "variant": "protected",
+      "delta": 0.0
+    },
+    {
+      "method": "ur6",
+      "variant": "compiled",
+      "delta": 0.0
+    },
+    {
+      "method": "ur6",
+      "variant": "protected",
+      "delta": 0.0
+    }
+  ],
+  "blocks": [
+    "A",
+    "B"
+  ],
+  "eps_train_K": [
+    0,
+    64,
+    128
+  ],
+  "n_main": 80,
+  "n_eps": 6,
+  "n_readout": 4,
+  "n_total": 90,
+  "interleave_seed": 20261223,
+  "runtime": {
+    "shots": 2048,
+    "resilience_level": 0,
+    "runtime_dd": false,
+    "twirling_gates": false,
+    "twirling_measurement": false
+  },
+  "validation": {
+    "windows_checked": 960,
+    "max_window_error_ns": 1.1368683772161603e-13
+  },
+  "provenance": {
+    "prepared_utc": "2026-11-28T08:03:41.941845+00:00",
+    "script_sha256": "ba39cf6e4b2b06328fbf77ccb9574a23cd9ad461c3f4a6c664ca12ecfc4062c3",
+    "driver_sha256": "0e2355a59713479b64bd34c158f4dfffce339137b8737b571b85bb54aae82e43",
+    "protected_sha256": "564003c7af2c0630a82509bf805a7e9ac60ad6a6410896877c408c9bb9eecdcc",
+    "predictions_sha256": "59c9f2b629de5347d7ed5f27288dd7d933e63860db1b94695f6968a850a7b3e7",
+    "qpy_sha256": "63b9a39abbe1adaea674db5d676e5b107c25dc7e8941d8278786e8729bd9fcc1"
+  },
+  "qpu_submission": false
+}

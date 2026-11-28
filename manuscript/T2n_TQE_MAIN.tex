@@ -55,28 +55,29 @@ and~Rekha~Jain%
 
 \begin{abstract}
 Dynamical decoupling is usually tested on idle qubits; in an active
-algorithm its effect can depend on the observable. We insert twinned
-dynamical decoupling, which on resonance cancels common systematic pulse-area errors to all orders,
-into the 800-ns window after every step of a four-qubit Trotterized
-Ising circuit on two IBM Heron processors and compare it with an idle
-window and XY4. On every target audited, the transpiler's
-exact-$\pi$ simplification keeps each window's ideal operation but
-removes the twin's self-inversion under a pulse-area error for T4 at
-zero angle offset and for T8. In all eight executions on ibm\_fez, these
-two sequences raised the magnetization error by 28\% to 58\% over the
-idle window, while XY4 and fractional-angle T4 lowered it in 40 of
-40 cases; a 0.1\% angle offset removed the excess as fully as a 20\%
-offset. In eleven further executions with tests specified before each
-job, restoring the twin or compiling at optimization level 0
-brought the magnetization error to the XY4 level on both devices, and twin windows cancelled injected pulse-area errors.
-The pair-correlation excess appeared on ibm\_fez only. Energy effects
-were execution-dependent: T4 lowered the energy error by 45.0 $\pm$
-4.7\% in three primary runs but changed it by $-$63\% to +2\% in five
-later runs, and its advantage vanished when the twin was restored. A
-programmed-detuning test showed that kilohertz-level frequency offsets,
-which decoupling suppresses five- to sevenfold, can cause variation of
-this size; for the primary runs this explanation is supported, not
-measured.
+algorithm its effect can depend on the observable and on what the
+compiler executes. We insert twinned dynamical decoupling, which on
+resonance cancels common systematic pulse-area errors to all orders,
+into the 800-ns window after every step of a Trotterized Ising circuit
+on two IBM Heron processors and compare it with an idle window and XY4.
+The transpiler's exact-$\pi$ simplification keeps each window's ideal
+operation but removes the twin's self-inversion for T4 at zero angle
+offset and for T8. An offline audit of twelve robust sequences shows
+that this is general: at optimization levels 1--3, in Qiskit 1.4 to 2.5
+and with or without fractional gates, every UR, KDD and twinned
+sequence written into the circuit loses its designed robustness, XY4
+and XY8 become self-inverting, and insertion after optimization keeps
+every design. On four qubits the compiled windows raised the
+magnetization error in all eight executions on ibm\_fez; in tests
+specified before each job, restoring the twin (both devices) or
+compiling at level 0 (ibm\_fez) removed the excess, also after
+correlated readout correction. On a twelve-qubit chain of ibm\_marrakesh all six
+pre-specified tests passed, including an excess for compiled UR6; on a
+twelve-qubit chain of ibm\_fez the chain-averaged excess was not
+resolved and five of six tests failed. With standard X gates no excess
+appeared, unmitigated or with zero-noise extrapolation. Energy effects
+were execution-dependent and consistent with kilohertz-level frequency
+offsets.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -178,9 +179,14 @@ T\textsubscript{4} respond when every decoupling rotation is given a
 systematic programmed fractional angle offset $\delta$? RQ3: what
 provider-reported QPU time does the replicated characterization consume?
 RQ4: does the next non-degenerate family member, T6 ($n$ = 3), improve
-on T4, T8 and XY4 under the same protocol? A four-qubit chain keeps the
-ideal digital trajectory exactly computable, so hardware error can be
-separated from digitization error.
+on T4, T8 and XY4 under the same protocol? RQ5: is the compiled-window
+effect specific to one sequence family, one register size and one gate
+set, or does it extend to other robust sequences, to a twelve-qubit
+chain, and to standard gates with Runtime error mitigation? A
+four-qubit chain keeps the ideal digital trajectory exactly computable,
+so hardware error can be separated from digitization error; the
+twelve-qubit reference is still computed exactly by statevector
+simulation.
 
 We do not propose a new sequence. The contributions of this work
 are:
@@ -210,11 +216,20 @@ cancellation between Hamiltonian sectors, is the least reproducible of
 the three observables, and a programmed-detuning test shows that
 kHz-level qubit-frequency offsets can produce execution dependence of
 the observed size
-(Section~\ref{sec:energy}).
+(Section~\ref{sec:energy});
+\item an audit of twelve robust DD sequences across four Qiskit releases,
+four optimization levels and two gate sets, which shows that default
+compilation removes the designed pulse-area robustness of every UR, KDD
+and twinned sequence written into a circuit while insertion after
+optimization keeps it, with pre-specified hardware tests on
+twelve-qubit chains of both devices, a readout-corrected re-analysis of
+all executions with a full readout calibration, and a standard-gate run
+with zero-noise extrapolation (Section~\ref{sec:rq5}).
 \end{enumerate}
-The evidence comes from a small register without error mitigation, and
-we separate measured effects from model-based support and from
-hypotheses (Table~\ref{tab:evidence}).
+Most of the evidence comes from four- and six-qubit registers without
+error mitigation; the twelve-qubit and mitigated runs mark where the
+effect does and does not reach. We separate measured effects from
+model-based support and from hypotheses (Table~\ref{tab:evidence}).
 
 The rest of the paper is organized as follows. Section~\ref{sec:related}
 places the work in the literature. Section~\ref{sec:theory} gives the
@@ -330,7 +345,9 @@ observables of one Trotter circuit, of its response to a controlled
 rotation-angle offset in that setting, or of which compiler rewrite
 removes its pulse-area self-inversion and with what consequences for
 each observable. Nor are we aware of causal hardware tests of such a
-compiler effect, with pass conditions fixed before the runs. The present
+compiler effect, with pass conditions fixed before the runs, or of a
+check of whether the same rewrite affects other robust sequence families
+across compiler releases. The present
 work does not introduce a new T\textsubscript{2n} sequence. It examines a
 workload class in which the protected interval recurs after every fixed
 Trotter step, and evaluates the outcome through several physical
@@ -790,14 +807,55 @@ $-$10, 0 and +10 kHz. A Ramsey experiment with echo controls measured the
 intrinsic detuning of each qubit. Rep17 and Rep19 (ibm\_marrakesh) and
 Rep21 (ibm\_fez) replicated it with a Ramsey window of 0--16 $\mu$s.
 
-For every job of Studies B and C the predictions and pass conditions
-were fixed in the analysis script and committed to the repository before
-the job was submitted (Section~\ref{sec:stats}). This follows the logic
+\subsubsection{Study D: generality (RQ5)}
+Offline, script \texttt{a18\_compiler\_dd\_audit.py} wrote one window of
+each of twelve sequences into a circuit as phase-shifted $\pi$ pulses
+$R_\varphi(\pi)$: CPMG \cite{b22,b23}, X$\bar{\text{X}}$, XY4, XY8
+\cite{b25}, KDD \cite{b7}, UR6, UR8 and UR10 \cite{b26} (phases
+$\varphi_k = (k-1)(k-2)\Phi/2$ with $\varphi_2 = 0$), and T4, T6, T8 and
+T10. Each window was transpiled for the fake ibm\_fez target with and
+without native fractional RX, at optimization levels 0--3, under
+Qiskit 1.4.3, 2.0.3, 2.2.3 and 2.5.0. The executed gate list was then
+evaluated under a common pulse-area error (every physical RX, X or
+$\sqrt{\text{X}}$ pulse scaled by $1+\epsilon$, RZ exact); the order of
+the residual is the slope of $\log\lVert U(\epsilon)-U(0)\rVert$ against
+$\log\epsilon$ between $\epsilon = 10^{-3}$ and $10^{-2}$, and ``exact''
+means no residual at round-off. The same pulse lists were also inserted
+after optimization with Qiskit's scheduling-stage
+\texttt{PadDynamicalDecoupling} pass \cite{b35}.
+
+On hardware, Rep22 (ibm\_fez) and Rep23 (ibm\_marrakesh) ran the same
+model on a twelve-qubit chain, chosen at preparation as the connected
+path with the lowest summed readout, single-qubit and two-qubit error
+in the current calibration (the score did not include T\textsubscript{2}).
+Each job held eight conditions (Bare; XY4 compiled; T4 at $\delta$ = 0,
+T8 and UR6, each compiled and protected) at steps 8, 16, 24, 32 and 40,
+every condition twice in two independently interleaved blocks (A and B),
+pulse trains of 0, 64 and 128 pulses on all qubits, and four readout
+patterns (all 0, all 1, alternating) for a tensored per-qubit readout
+correction. Rep24 (ibm\_fez, four qubits) used the backend without
+fractional gates, so that RZZ became CZ plus single-qubit gates and the
+DD pulses became X gates with virtual-Z frames. Bare, XY4 and T4 and T8,
+compiled and protected, were run at steps 4--20, once unmitigated and
+once with Runtime resilience level 2 (measurement twirling with readout
+mitigation, gate twirling and zero-noise extrapolation by gate folding).
+The single mitigated job ran out of memory in Runtime (error 1336, not
+billed) and was resubmitted unchanged as five jobs of one trajectory
+point each. Circuits for Rep22--Rep24 were prepared with the same
+software as Rep11--Rep21.
+
+For every job of Studies B, C and D the predictions and pass conditions
+were fixed in the analysis or driver script and committed to the
+repository before the job was submitted (Section~\ref{sec:stats}). This follows the logic
 of preregistration \cite{b38}, but the record is a dated commit history,
 not an entry in a public registry. The scripts are
 \texttt{hardware\_t2n\_protected\_twin\_v1.py},
 \texttt{hardware\_t2n\_injection\_v1.py} and
-\texttt{hardware\_t2n\_detuning\_v1.py} with their analyses. The
+\texttt{hardware\_t2n\_detuning\_v1.py} with their analyses, and, for
+Study D, \texttt{hardware\_t2n\_width\_v1.py} (tests W1--W5) and
+\texttt{hardware\_t2n\_mitigated\_v1.py} (tests M1--M4), whose thresholds
+were set from the four-qubit results and from an offline width
+simulation (\texttt{a20\_width\_scaling\_sim.py}). The
 pre-specified band for the self-inverting group is the range of the
 self-inverting reference conditions in the same execution $\pm$0.03
 (XY4 compiled, XY4 designed and T4(+0.001) in Rep11/Rep12; XY4 alone in
@@ -805,7 +863,7 @@ the reduced designs).
 
 \begin{table*}[!t]
 \centering
-\caption{Experimental program. All jobs on IBM Heron r2 with fractional RX/RZZ, 800-ns windows, no error mitigation; ``billed'' is the provider-reported job charge. Full job identifiers and provenance in Supplementary Table~S42.}
+\caption{Experimental program. All jobs on IBM Heron r2 with 800-ns windows, fractional RX/RZZ and no error mitigation, except Rep24 (standard gates; unmitigated and with zero-noise extrapolation); ``billed'' is the provider-reported job charge. Full job identifiers and provenance in Supplementary Table~S42.}
 \label{tab:program}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 8\tabcolsep) * \real{0.15}}
@@ -829,6 +887,10 @@ Rep16, Rep18 & marrakesh, 6 Nov, 2,048 & $N$ = 4 and 6; T4/T6/T8 compiled and pr
 \multicolumn{5}{@{}l}{\emph{Study C: energy origin}} \\
 Rep15, Rep21 & fez, 6 Nov, 2,048 & programmed detuning $D$; Ramsey and echo & P-C & 91 / 90 \\
 Rep17, Rep19 & marrakesh, 6 Nov, 2,048 & as Rep15, Ramsey 0--16 $\mu$s & P-C, 2nd device & 93 each \\
+\multicolumn{5}{@{}l}{\emph{Study D: generality}} \\
+Rep22 & fez, 28 Nov, 2,048 & $N$ = 12; Bare, XY4, T4/T8/UR6 compiled and protected; blocks A, B; pulse trains; readout; 90 circuits & RQ5 & 160 \\
+Rep23 & marrakesh, 28 Nov, 2,048 & as Rep22 & RQ5, 2nd device & 166 \\
+Rep24 & fez, 28 Nov, 2,048 & $N$ = 4, standard gates; Bare, XY4, T4/T8 compiled and protected; unmitigated / ZNE & RQ5 & 53 / 237 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -964,16 +1026,16 @@ consistency (e.g., ``higher than Bare in 8 of 8 executions'') and
 ranges, but not to estimate a population distribution of device states.
 We therefore treat statements that hold in every execution as
 reproducible within this dataset, and all others as descriptive
-observations of particular executions. For Studies B and C each
+observations of particular executions. For Studies B, C and D each
 pre-specified test has a stated pass condition and is reported as
 passed, failed or inconclusive; failures are reported in full. A test
 counts as pre-specified when its statement and threshold were committed
 to the repository, then private and now archived publicly on Zenodo
 (Section~\ref{sec:data}), before the provider job that tested it was
 created. The dated record (Supplementary Table~S43, generated by
-\texttt{a15\_preregistration\_record.py}) lists, for each of Rep11--Rep21,
+\texttt{a15\_preregistration\_record.py}) lists, for each of Rep11--Rep24,
 the job ID and provider creation time, the commit that fixed the tests
-and its time (7.7 to 64.0 minutes before the job; 32 hours for the
+and its time (7.7 to 133 minutes before the job; 32 hours for the
 reduced Rep13 design), and checks that no test statement or threshold
 changed afterwards. Three amendments were committed before the jobs they
 apply to: the reduced condition set of Rep13, the new gap-filling tests
@@ -981,7 +1043,10 @@ of Rep16 and Rep18, and, after Rep15 lost Ramsey contrast on
 q\textsubscript{0}, a shorter Ramsey grid for Rep17, Rep19 and Rep21,
 which moved the echo-control delays of test P4 from 16 and 32~$\mu$s to
 8 and 16~$\mu$s with the pass condition ($|\phi|$ < 0.3 rad) unchanged.
-Of the 76 tests, 66 passed, 8 failed and 2 were inconclusive. Commit
+A fourth change, the resubmission of the mitigated Rep24 job in five
+parts after a Runtime memory failure, left circuits, options and tests
+unchanged. Of the 92 tests, 74 passed, 16 failed and 2 were
+inconclusive. Commit
 times are those recorded in the repository; job times are recorded by
 the provider.
 
@@ -1462,7 +1527,8 @@ appeared mainly in the Y sector. How the uncancelled rotation divides
 between the Z and Y sectors depends on its size and sign on each qubit,
 which differ between days; that it is present does not. Over all of
 Rep11--Rep21 there were 76 pre-specified tests: 66 passed, 8 failed and
-2 were inconclusive (Supplementary Sections~S14--S17, Tables~S35 and S37--S40).
+2 were inconclusive; the 16 tests of Study D are reported in
+Section~\ref{sec:rq5} (Supplementary Sections~S14--S17, Tables~S35 and S37--S40).
 
 \subsection{The energy: sector cancellation and frequency offsets}
 \label{sec:energy}
@@ -1714,12 +1780,160 @@ provider metrics stored inside its archived result file (field
 \texttt{a10\_archive\_provenance\_recovery.py}; Supplementary
 Table~S42). Study A, the discrete-basis run and the term-resolved
 diagnostic used at least 758 billed seconds, and Studies B and C
-(Rep11--Rep21) a further 1,532 s, 2,290 s in total. Two jobs have no billed record in any archived file
+(Rep11--Rep21) a further 1,532 s, and Study D (Rep22--Rep24) 616 s,
+2,906 s in total; the failed first submission of the mitigated Rep24
+job was not billed. Two jobs have no billed record in any archived file
 (a superseded 80-circuit submission and Rep05), and a five-circuit pilot
 is recorded only as an approximately 3-s event, so the overall total is a
 lower bound. RQ3 is answered for the primary replicated characterization:
 three independent replicates of the full eight-condition, ten-time
 comparison cost 147 billable seconds.
+
+\subsection{RQ5: how general is the compiled-window effect?}
+\label{sec:rq5}
+
+\subsubsection{Other robust sequences and compiler releases}
+Table~\ref{tab:audit} gives the result of the offline audit. Every
+executed window kept its ideal operation. What changed was the
+robustness. At optimization levels 1--3, with or without fractional
+gates, the compiler reduced every sequence that is robust to a common
+pulse-area error to first order (KDD to second order): the three UR
+sequences, all four twinned sequences, and the X$\bar{\text{X}}$ pair.
+XY4 and XY8 went the other way and became exactly self-inverting,
+because the resynthesized pulse list happens to pair each $+\pi$ pulse
+with a $-\pi$ pulse. The table was identical for Qiskit 1.4.3, 2.0.3,
+2.2.3 and 2.5.0, so the effect is not tied to one release. Level 0 kept
+the designed form with fractional gates; with standard gates it
+replaced each $\pi$ pulse by two $\sqrt{\text{X}}$ pulses and changed the
+order in both directions. When the same pulse lists were inserted after
+optimization with \texttt{PadDynamicalDecoupling}, every sequence
+executed with its designed order. Two consequences follow. The
+ranking of robust sequences on gate-level hardware is set by the
+compiler output rather than by the design, and the remedy is
+procedural: insert DD after optimization, or audit the executed window.
+It also explains why no twinned sequence beat XY4 on hardware. As
+executed, XY4 already cancels a common pulse-area error exactly, so a
+protected twin can at best match it, which is what
+Sections~\ref{sec:mechanism} and~\ref{sec:t6} measured.
+
+\begin{table}[!t]
+\centering
+\caption{Compiler audit (offline, \texttt{a18\_compiler\_dd\_audit.py}): order in $\epsilon$ of the residual of one executed window under a common pulse-area error. ``ex.'' = exactly self-inverting. Fractional = fake ibm\_fez with native RX($\theta$); standard = X/$\sqrt{\text{X}}$/RZ basis. Identical for Qiskit 1.4.3, 2.0.3, 2.2.3 and 2.5.0. The ideal window operator was kept in all 96 cases. Last column: inserted after optimization (\texttt{PadDynamicalDecoupling}, fractional target).}
+\label{tab:audit}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{\bfseries Fractional} & \multicolumn{2}{c}{\bfseries Standard} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+{\bfseries Sequence} & {\bfseries Design} & {\bfseries L0} & {\bfseries L1--3} & {\bfseries L0} & {\bfseries L1--3} & {\bfseries After opt.} \\
+\midrule
+CPMG & 1 & 1 & 1 & ex. & 1 & 1 \\
+X$\bar{\text{X}}$ & ex. & ex. & \textbf{1} & 1 & \textbf{1} & ex. \\
+XY4 & 2 & 2 & ex. & 2 & ex. & 2 \\
+XY8 & 3 & 3 & ex. & ex. & ex. & 3 \\
+KDD & 6 & 6 & \textbf{2} & 4 & \textbf{2} & 6 \\
+UR6 & 3 & 3 & \textbf{1} & ex. & \textbf{1} & 3 \\
+UR8 & ex. & ex. & \textbf{1} & ex. & \textbf{1} & ex. \\
+UR10 & 5 & 5 & \textbf{1} & ex. & \textbf{1} & 5 \\
+T4 & ex. & ex. & \textbf{1} & ex. & \textbf{1} & ex. \\
+T6 & ex. & ex. & \textbf{1} & 3 & \textbf{1} & ex. \\
+T8 & ex. & ex. & \textbf{1} & ex. & \textbf{1} & ex. \\
+T10 & ex. & ex. & \textbf{1} & 5 & \textbf{1} & ex. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Readout-corrected re-analysis}
+Five executions carry a full 16-state readout calibration (Rep11, Rep12,
+Rep13, Rep16, Rep18). Script \texttt{a21\_readout\_mitigated\_reanalysis.py}
+obtains the readout map of all Z-strings exactly from these
+calibrations, correlated readout and readout crosstalk included, and
+inverts it on the weight-1 and weight-2 strings that enter $M_z$,
+$C_{ij}$ and the energy (the neglected couplings to weight-3 and
+weight-4 strings were at most 0.008). Its uncorrected RMSE values
+reproduce the archived ones to $10^{-16}$. After correction, the $M_z$
+excess of compiled T4 and T8 over XY4 was +0.124 to +0.225 (uncorrected
++0.117 to +0.216), and protected T4 and T8 stayed within $-$0.009 to
++0.037 of XY4. Readout error therefore neither creates nor hides the
+effect.
+
+\subsubsection{Twelve-qubit chains (Rep22, Rep23)}
+Table~\ref{tab:width} lists the pre-specified tests and
+Fig.~\ref{fig:width} the results. On ibm\_marrakesh all six tests
+passed. Compiled T4 and T8 raised the chain-averaged $M_z$ RMSE to
+0.226 and 0.218, against 0.156 for XY4; with the twin restored they
+fell to 0.143 and 0.144. Compiled UR6 was 0.023 above protected UR6,
+so the effect reached a second sequence family on hardware, as the
+audit predicted. On ibm\_fez five of six tests failed. Compiled T4 and
+T8 were only 0.003 and 0.008 above XY4; protected T8 fell 0.039 below
+XY4, outside the two-sided band; UR6 compiled exceeded protected UR6 by
+0.007; and one of twelve twin pulse trains reached 0.100 rad against a
+limit of 0.1 rad. The pulse-area error itself was present on that chain:
+the same-sign trains rotated by more than 0.1 rad on all twelve qubits.
+An exploratory per-qubit analysis, not pre-specified, shows that the
+compiled windows still raised the single-qubit Z error over their
+protected versions on 9 of 12 (T4) and 10 of 12 (T8) qubits of the
+ibm\_fez chain, by +0.043 and +0.070 on average, against 11 of 12 and
++0.11 and +0.10 on ibm\_marrakesh (Fig.~\ref{fig:width}(b)). On ibm\_fez
+the per-qubit effect was smaller, and in the chain average it did not
+stand out against a Bare error that was already larger there (0.232
+against 0.169). Both chains contained qubits with
+T\textsubscript{2} of 12--20~$\mu$s, so the coherence data alone do not
+explain the difference. The two blocks of each job agreed to within
+0.010 in $M_z$, 0.007 in $C_{ij}$ and 3.5\% in energy, so the large
+energy differences between earlier four-qubit jobs arose between jobs,
+not within one.
+
+\begin{table}[!t]
+\centering
+\caption{Pre-specified tests of Study D (raw RMSE, mean of blocks A and B for Rep22/Rep23). Values are RMSE differences. W5: largest twin-train rotation at $K$ = 128 (rad).}
+\label{tab:width}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+{\bfseries Test} & {\bfseries Pass condition} & {\bfseries fez} & {\bfseries marr.} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Rep22, Rep23: $N$ = 12, fractional gates}} \\
+W1a & $M_z$: T4 comp.\ $-$ XY4 $\ge$ 0.05 & +0.003 F & +0.070 P \\
+W1b & $M_z$: T8 comp.\ $-$ XY4 $\ge$ 0.05 & +0.008 F & +0.063 P \\
+W2a & $|M_z$: T4 prot.\ $-$ XY4$|$ $\le$ 0.03 & $-$0.013 P & $-$0.013 P \\
+W2b & $|M_z$: T8 prot.\ $-$ XY4$|$ $\le$ 0.03 & $-$0.039 F & $-$0.011 P \\
+W3 & $M_z$: UR6 comp.\ $-$ UR6 prot.\ $\ge$ 0.02 & +0.007 F & +0.023 P \\
+W5 & trains: same-sign $>$ 0.1, twin $<$ 0.1 rad & 0.100 F & 0.087 P \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Rep24: $N$ = 4, standard gates, ibm\_fez}} \\
+M1 & raw: T4 comp.\ $-$ XY4 $\ge$ 0.05 & \multicolumn{2}{r}{$-$0.000 F} \\
+M2 & ZNE: T4 comp.\ $-$ XY4 $\ge$ 0.05 & \multicolumn{2}{r}{$-$0.040 F} \\
+M3 & ZNE: $|$T4 prot.\ $-$ XY4$|$ $\le$ 0.03 & \multicolumn{2}{r}{$-$0.007 P} \\
+M4 & ZNE: T8 comp.\ $-$ T8 prot.\ $\ge$ 0.05 & \multicolumn{2}{r}{+0.038 F} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{./media/figure_width.pdf}
+\caption{Hardware, twelve-qubit chains (Rep22, ibm\_fez, circles; Rep23, ibm\_marrakesh, triangles). (a) Chain-averaged $M_z$ trajectory RMSE per condition, both blocks shown; orange compiled, blue protected, gray reference conditions; lines mark XY4 on each device. (b) Exploratory per-qubit analysis: Z trajectory RMSE of the compiled window minus that of its protected version, one marker per qubit, bar = mean. Script \texttt{a23\_figure\_width.py}.}
+\label{fig:width}
+\end{figure*}
+
+\subsubsection{Standard gates and zero-noise extrapolation (Rep24)}
+With standard gates the compiler still collapsed T4 at $\delta$ = 0 into
+four identical X pulses and reduced T8 to first order (window audit of
+the prepared circuits), but no excess was measured. Unmitigated, compiled
+T4 and XY4 had the same $M_z$ RMSE (0.223), and all six conditions lay
+between 0.202 and 0.239. Zero-noise extrapolation changed little:
+compiled T4 fell to 0.183, below XY4 (0.223), and compiled T8 was 0.038
+above protected T8, short of the 0.05 threshold. Tests M1, M2 and M4
+failed and M3 passed. These data do not separate two explanations: a
+smaller pulse-area error of the calibrated X gate than of the fractional
+RX($\pi$), or an effect hidden by the larger two-qubit error of the CZ
+decomposition; pulse trains were not part of this run. In our data the
+measurable consequence of the rewrite is therefore tied to execution
+with fractional gates, the configuration in which DD is the main
+suppression method left (Section~\ref{sec:intro}).
 
 \section{Discussion}
 \label{sec:discussion}
@@ -1765,6 +1979,17 @@ analysis of Rep05 also showed that independent readout,
 lumped-T\textsubscript{1} and static calibration-error models are not
 sufficient (Supplementary Section~S8).
 
+Study D marks the reach of this account. The rewrite itself is
+general: it removes the designed robustness of the UR, KDD and twinned
+families alike, in every Qiskit release tested and with either gate
+set. The hardware consequence travelled to a twelve-qubit chain and to
+UR6 on ibm\_marrakesh, which answers the objection that the effect is a
+property of one family or of four qubits. It did not stand out in the
+chain average of the twelve-qubit ibm\_fez chain, and it was not seen
+with standard gates. We therefore state the hardware result as
+established for fractional-gate execution on the chains where it was
+measured, and the compiler result as general.
+
 XY4 has no stable energy effect: it raised the energy RMSE by about 10\%
 across the three primary jobs, lowered it by 4\% in the discrete-basis
 run and by 43\% in run 4, so a mechanism built on the three primary jobs
@@ -1801,6 +2026,11 @@ Lower energy RMSE of compiled T4(0)/T8 comes from the same coherent error & Meas
 Execution-dependent energy from a kHz-level frequency (detuning) offset & Measured (Rep15, Rep17, Rep19, Rep21 on two devices: slope 0.63--0.91 of model, XY4 5--7$\times$ less sensitive; zero-crossing test passed 2/2 on ibm\_marrakesh, inconclusive 2/2 on ibm\_fez because of q\textsubscript{0}) \\
 T6 Z-type errors intermediate, ordered by compiled residual & Measured order (2/2); size smaller than simulated \\
 Correlated readout error contributes to the partition & Excluded as a cause (Rep11, Rep12: $\le$1.1\% deviation from independent readout) \cite{b33} \\
+Default compilation (levels 1--3) removes the designed pulse-area robustness of UR, KDD and all twinned sequences; XY4/XY8 become self-inverting; insertion after optimization keeps the design & Supported (exact algebra of executed windows; 12 sequences, Qiskit 1.4--2.5) \\
+Results hold after correlated readout correction & Measured (5/5 executions with a full calibration) \\
+Compiled T4/T8 raise $M_z$ above XY4 at $N$ = 12; compiled UR6 above protected UR6 & Measured on ibm\_marrakesh (Rep23, 6/6 tests); not resolved in the chain average on ibm\_fez (Rep22, 1/6); per-qubit excess on 9--10 of 12 qubits there (exploratory) \\
+Excess with standard X gates, unmitigated or with ZNE & Not observed (Rep24, 1/4 tests passed); cause not separated \\
+Energy variation arises between jobs, not within one & Measured (Rep22, Rep23: blocks A/B agree to 3.5\%) \\
 Time-dependent crosstalk contributes & Hypothesis, not excluded \\
 \bottomrule
 \end{tabular}
@@ -1878,7 +2108,11 @@ executed sequence. The designed robustness of T\textsubscript{2n} can be
 removed silently by exact-$\pi$ simplification. Computing the window
 operator under a common pulse-area error, as in Algorithm~\ref{alg:audit},
 is cheap and should precede any hardware comparison of DD sequences.
-Where the twin structure must survive, it can be protected by replacing
+The simplest protection is to insert DD after optimization, as
+scheduling-stage passes such as \texttt{PadDynamicalDecoupling} do; in
+the audit this kept the designed order of all twelve sequences, and the
+protected windows of the hardware tests were built the same way.
+Where the twin structure must survive, it can also be protected by replacing
 the window operations after transpilation (tested on two devices), by
 transpiling at optimization level 0, which kept every designed sequence
 in the transpiler audit and protected T\textsubscript{4} and
@@ -1905,6 +2139,10 @@ execution.
 On the practical advantage of T\textsubscript{2n} over XY4: in these
 data no T\textsubscript{2n} member outperformed XY4 consistently on every
 observable, and XY4 as executed was itself pulse-area self-inverting.
+The audit shows that this is what the compiler does to XY4 and XY8 at
+every default optimization level, so the equality of protected
+T\textsubscript{2n} and compiled XY4 is the expected outcome, not a
+failure of the twinned design.
 The theoretical advantage of T\textsubscript{2n}, cancellation of a
 common pulse-area error to all orders, is relevant when (a) the
 pulse-area error is coherent and common to the pulses, (b) the compiler
@@ -1925,17 +2163,24 @@ that DD performance is a property of the circuit and the device together
 
 The benchmark has four qubits on one connected chain of ibm\_fez for the
 characterization, with mechanism tests on a second device and on one
-six-qubit chain per device, so it is a circuit-level validation and not a
-scaling study; no measured effect size is claimed to transfer to other
-chains, other backends, larger registers, other window lengths, or
-mitigated execution. The transpiler audit shows that the compiled
+six-qubit chain per device, and one twelve-qubit chain per device in
+Study D. It is a circuit-level validation, not a scaling study. At
+twelve qubits the chain-averaged effect was measured on ibm\_marrakesh
+but not resolved on ibm\_fez, for reasons we could not identify; the
+chains were chosen by calibrated gate and readout error, not by
+coherence time. Error mitigation was tested only with standard gates,
+where no excess appeared, so no statement is made about mitigated
+execution with fractional gates, which Runtime does not support for
+twirling-based methods. No measured effect size is claimed to transfer
+to other chains, other backends, larger registers or other window
+lengths. The transpiler audit shows that the compiled
 windows are the same on the other Heron and Eagle fake-backend targets,
 chains and register sizes audited; the hardware effect was tested only
 on ibm\_fez and ibm\_marrakesh, and the tests on
 ibm\_marrakesh reproduced the $M_z$ result but not the $C_{ij}$ result,
 whose device dependence is not a readout effect but is unexplained. Of
-the 76 pre-specified tests in Rep11--Rep21, 66 passed, 8 failed and 2
-were inconclusive. The eight executions of the eight-condition batch were
+the 92 pre-specified tests in Rep11--Rep24, 74 passed, 16 failed and 2
+were inconclusive; 8 of the 16 failures are in Study D. The eight executions of the eight-condition batch were
 taken between 20 and 29 September 2026 on one device; they show which
 effects reproduce within this dataset, but they are not a sample from
 which the distribution of device states can be estimated. The decisive
@@ -1990,6 +2235,9 @@ Fig.~\ref{fig:mech} & \texttt{a13}, \texttt{t2n\_detuning\_analysis\_v1} & Rep11
 Table~\ref{tab:cancel} & \texttt{a4}, \texttt{a16\_energy\_cancellation} & Rep05, Rep06, Rep09, Rep10 terms \\
 Table~\ref{tab:t6} & \texttt{a5\_t6\_rep09\_rep10} & Rep09, Rep10 results \\
 Fig.~\ref{fig:design} & \texttt{a12\_figure1\_study\_design} & none (schematic) \\
+Table~\ref{tab:audit} & \texttt{a18\_compiler\_dd\_audit} & none (offline transpilation) \\
+Table~\ref{tab:width}, Fig.~\ref{fig:width} & \texttt{a22}, \texttt{a23\_figure\_width} & Rep22--Rep24 results \\
+Readout-corrected values (Section~\ref{sec:rq5}) & \texttt{a21\_readout\_mitigated\_reanalysis} & Rep11--Rep13, Rep16, Rep18 \\
 Table~\ref{tab:evidence} & none (summary of the above) & n/a \\
 \bottomrule
 \end{tabular}
@@ -2000,9 +2248,10 @@ Table~\ref{tab:evidence} & none (summary of the above) & n/a \\
 
 Within the tested configuration (a four-qubit first-order
 Trotterized Ising circuit on qubits 0--3 of ibm\_fez, with mechanism
-tests on ibm\_marrakesh and on six-qubit chains, native fractional
-gates, no error mitigation and a fixed 800-ns window after every step)
-the following conclusions are supported.
+tests on ibm\_marrakesh and on six- and twelve-qubit chains, native
+fractional gates, no error mitigation except in one standard-gate run,
+and a fixed 800-ns window after every step) the following conclusions
+are supported.
 
 First, the effect of a DD sequence was observable-dependent, and for
 magnetization it was reproducible: in all eight executions of the
@@ -2069,25 +2318,36 @@ is to audit the executed DD sequence, to choose it for the observable of
 interest, and to compare it against an idle-window control in the same
 execution.
 
+Fifth, the compiler rewrite is not specific to twinned sequences. In
+every Qiskit release tested, default compilation removed the designed
+pulse-area robustness of the UR, KDD and twinned sequences written into
+a circuit, while XY4 and XY8 became self-inverting and insertion after
+optimization kept every design. On hardware the consequence reached a
+twelve-qubit chain and a second family (UR6) on ibm\_marrakesh and
+survived correlated readout correction, but it was not resolved in the
+chain average of a twelve-qubit ibm\_fez chain and did not appear with
+standard gates, with or without zero-noise extrapolation. Inserting DD
+after optimization is the safest default for any robust sequence on
+gate-level hardware.
+
 \section{Data and Code Availability}
 \label{sec:data}
 \begin{sloppypar}
 A fixed archive of the data and code is deposited at Zenodo
-\cite{b54} (\url{https://doi.org/10.5281/zenodo.24614904}, release
-\texttt{v1.1-tqe} of the repository
-\url{https://github.com/singhudaypratap/TwinQ}; all versions:
-\url{https://doi.org/10.5281/zenodo.24454818}); the archive is open and
+\cite{b54} (\url{https://doi.org/10.5281/zenodo.24454818}, release
+\texttt{v1.2-tqe} of the repository
+\url{https://github.com/singhudaypratap/TwinQ}); the archive is open and
 accessible during review. For every
 hardware execution it holds the generating script, the transpiled
 circuits exactly as submitted (QPY), the ideal references, the manifest
 (software versions, backend, chain, transpiler and Estimator options),
 the schedule check, the calibration snapshot where one was taken, the
 recorded expectation values with their Estimator standard errors (CSV,
-JSON) and the provider job metrics, and for Rep11--Rep21 the analysis
+JSON) and the provider job metrics, and for Rep11--Rep24 the analysis
 script with the pre-specified tests and their outcomes. Folder
 \texttt{twin} holds runs 1--3 and the classical layers, folder
 \texttt{twinq} the later executions, and folder \texttt{analysis} the
-analysis scripts \texttt{a1}--\texttt{a17}. The software environment is
+analysis scripts \texttt{a1}--\texttt{a23}. The software environment is
 Python 3.12.3, Qiskit 2.5.0, qiskit-ibm-runtime 0.49.0, mthree 3.0.0
 and qiskit-aer-gpu 0.17.2 for the hardware and simulation work, and
 Qiskit 2.5.0, NumPy, SciPy, pandas and Matplotlib for the analyses
@@ -2176,7 +2436,7 @@ U.P.S. conceived the study, designed and ran the hardware experiments, and perfo
 \bibitem{b51} J. J. Burnett, A. Bengtsson, M. Scigliuzzo, D. Niepce, M. Kudra, P. Delsing and J. Bylander, ``Decoherence benchmarking of superconducting qubits,'' \emph{npj Quantum Information} {\bfseries 5}, 54 (2019). doi:10.1038/s41534-019-0168-5.
 \bibitem{b19} B. Pokharel, N. Anand, B. Fortman and D. A. Lidar, ``Demonstration of fidelity improvement using dynamical decoupling with superconducting qubits,'' \emph{Physical Review Letters} {\bfseries 121}, 220502 (2018). doi:10.1103/PhysRevLett.121.220502.
 \bibitem{b21} A. M. Souza, ``Process tomography of robust dynamical decoupling with superconducting qubits,'' \emph{Quantum Information Processing} {\bfseries 20}, 237 (2021). doi:10.1007/s11128-021-03176-z.
-\bibitem{b54} U. P. Singh, B. Kumari, E. A. Siddiqui and R. Jain, ``Data and code for: Twinned dynamical decoupling in active Trotterized Ising circuits on IBM Heron processors,'' Zenodo, release v1.1-tqe (2026). doi:10.5281/zenodo.24614904.
+\bibitem{b54} U. P. Singh, B. Kumari, E. A. Siddiqui and R. Jain, ``Data and code for: Twinned dynamical decoupling in active Trotterized Ising circuits on IBM Heron processors,'' Zenodo, release v1.2-tqe (2026). doi:10.5281/zenodo.24454818.
 \end{thebibliography}
 
 
