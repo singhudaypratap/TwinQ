@@ -1,6 +1,7 @@
 # never commit credentials
-.env
 *.env
+*.pyc
+.DS_Store
+.env
 .twinq_ibm.env
 __pycache__/
-.DS_Store

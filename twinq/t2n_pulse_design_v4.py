@@ -50,7 +50,7 @@ regression case the guard must catch).
 The axis-class guard from the first pass (does the sequence use >=2 pulse
 axes mod pi?) is necessary but not sufficient — it does not catch "this
 sequence is a relabeling of a DIFFERENT condition already in the design."
-This revision adds that check.
+This version adds that check.
 
 --------------------------------------------------------------------------
 WHAT THIS FILE NOW DOES

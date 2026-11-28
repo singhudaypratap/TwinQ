@@ -2,8 +2,7 @@
 """
 hardware_t2n_protected_twin_v1.py
 
-Protected-twin test of the compiled-window hypothesis (revision R1, IEEE Access
-Access-2026-49798).
+Protected-twin test of the compiled-window hypothesis (T2n study).
 
 Hypothesis (manuscript Sections 4.6, 5.15, Table 20d): the Z-type excess of
 T4(delta=0) and T8 is caused by exact-pi transpiler rewrites that make their
@@ -21,7 +20,7 @@ One Runtime job (EstimatorV2, resilience 0, no twirling, no Runtime DD) holds:
   B. 22 pulse-train circuits that measure eps directly on q0-q3:
        RX(pi)^N and twin (pi, pi, -pi, -pi)^(N/4), N = 0, 16, ..., 160
   C. 16 readout-calibration circuits (all 2^4 basis states, 15 Z-strings each),
-     giving the full 16x16 assignment matrix (correlated readout, R3.5).
+     giving the full 16x16 assignment matrix (correlated readout).
 
 Protection method: each circuit is built and transpiled EXACTLY as in
 hardware_t2n_mechanism_diag_v3.py. For protected/designed variants, the RX/RZ

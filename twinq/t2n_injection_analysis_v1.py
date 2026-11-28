@@ -44,7 +44,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "revision" / "analysis"))
+sys.path.insert(0, str(HERE.parent / "analysis"))
 sys.path.insert(0, str(HERE))
 J, HX, HZ = 0.2, 1.0, 0.1
 BAND = 0.03

@@ -2,8 +2,7 @@
 """
 hardware_t2n_detuning_v1.py
 
-Detuning test of the execution dependence of the energy (revision R1, IEEE Access
-Access-2026-49798). Hypothesis: a kHz-level qubit-frequency (detuning) offset
+Detuning test of the execution dependence of the energy (T2n study). Hypothesis: a kHz-level qubit-frequency (detuning) offset
 during the idle windows, not visible in reported calibration, rotates <X> into <Y>
 and so shifts the X-sector (energy) error between executions; DD refocuses most of
 it, which is why Bare is the most execution-dependent condition.

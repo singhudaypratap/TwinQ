@@ -3,7 +3,7 @@
 hardware_t2n_injection_v1.py
 
 Controlled coherent-error injection, compiler setting and larger register
-(revision R1, IEEE Access Access-2026-49798). One EstimatorV2 job:
+(T2n study). One EstimatorV2 job:
 
 Part A, N = 4 chain (18 observables), trajectory steps 8, 16, 24, 32, 40:
    A1 bare                        A2 xy4 compiled (opt level 1)

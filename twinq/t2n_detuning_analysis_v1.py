@@ -30,7 +30,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "revision" / "analysis"))
+sys.path.insert(0, str(HERE.parent / "analysis"))
 J, HX, HZ = 0.2, 1.0, 0.1
 NN = [(0, 1), (1, 2), (2, 3)]
 PAIRS = [(0, 1), (1, 2), (2, 3), (0, 2), (1, 3), (0, 3)]
