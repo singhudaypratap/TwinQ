@@ -319,7 +319,7 @@ detuning weight of a window with gaps $g_0, \ldots, g_n$ is
 $\lvert\sum_j (-1)^j g_j\rvert/N_{dt}$: 0.18 for XY4 and
 T\textsubscript{4}, 0.12 for T6, 0.08 for T\textsubscript{8} and 1 for
 Bare. XY4, $U = R_{\pi/2} R_0 R_{\pi/2} R_0$, is not self-inverting for
-$\theta \neq \pi$ (numerical check in Supplementary Section~S22).
+$\theta \neq \pi$ (numerical check in Supplementary Section~S4).
 
 For RQ2 every decoupling rotation receives a programmed offset
 \begin{equation}
@@ -331,7 +331,7 @@ native RX instruction, not a calibrated amplitude change \cite{b18}.
 Both signs execute as pulses of magnitude
 (1$-\lvert\delta\rvert$)$\pi$, since RX($\theta$ + 2$\pi$) =
 $-$RX($\theta$), and the ideal T4 window is the identity for every
-$\delta$ (Supplementary Section~S22).
+$\delta$ (Supplementary Section~S4).
 
 \subsection{Executed sequences after compilation}
 \label{sec:executed}
@@ -416,7 +416,7 @@ chains and 6- and 8-qubit registers, level 1 gave window lists identical
 to Table~\ref{tab:executed} everywhere; level 0 kept the designed
 sequences, and at levels 2 and 3 the $\delta$ = +0.001 control also lost
 its signs (script \texttt{a7\_cross\_backend\_transpile\_audit.py};
-Supplementary Table~S27). The effect belongs to the transpiler setting,
+Supplementary Table~S26). The effect belongs to the transpiler setting,
 not to the device, chain or register size. The $\delta$ = $\pm$0.001 conditions differ from T4 at
 $\delta$ = 0 by 0.1\% in angle but keep the signed twin, which separates
 compilation from angle size.
@@ -506,8 +506,8 @@ physical waveform).
 \subsection{Experimental program}
 \label{sec:program}
 
-Supplementary Table~S48 lists all executions with dates, shots and
-billed time; Supplementary Fig.~S6 outlines the study design.
+Supplementary Table~S1 lists all executions with dates, shots and
+billed time; Supplementary Fig.~S1 outlines the study design.
 
 \emph{Study A: characterization (RQ1, RQ2, RQ4).} One batch has eight
 conditions at ten points (80 circuits): Bare, XY4, T\textsubscript{4}
@@ -522,7 +522,7 @@ $X_i$, $Y_i$, $Z_i$ and all six $Z_iZ_j$ (18 observables); Rep09 and
 Rep10 (29 September) added T6 (90 circuits). These are eight executions
 of one comparison. A discrete-basis (SX/RZ/CZ) development run and a
 12-circuit term-resolved diagnostic are analysed separately
-(Supplementary Sections~S4 and~S6).
+(Supplementary Sections~S5 and~S7).
 
 \emph{Study B: mechanism (P-A, P-B).} Rep11 and Rep12 (ibm\_fez, 5
 November 2026, about 30 minutes apart) ran Bare; XY4 compiled and with
@@ -579,7 +579,7 @@ not billed) and was resubmitted unchanged as five single-point jobs.
 
 For RQ3, each primary batch was billed at 49 s, so three replicates of
 the full comparison cost 147 s; all jobs with a billed record used
-2,906 s, a lower bound (Supplementary Section~S25).
+2,906 s, a lower bound (Supplementary Section~S20).
 
 \subsection{Compiled-window audit and protection}
 \label{sec:audit}
@@ -668,7 +668,7 @@ errors \cite{b34}; ``[95\% $t$]'' a $t$-interval over the three primary
 runs (two degrees of freedom, a descriptive aid); ``[95\% time]''
 resamples the ten points. Observables of one circuit share Z-basis
 shots, so intervals are never combined across them (Supplementary
-Section~S20), and no $p$-values are used. Statements that hold in every execution are
+Section~S1), and no $p$-values are used. Statements that hold in every execution are
 called reproducible within this dataset, the rest descriptive.
 
 For Studies B--D the predictions and pass conditions were committed to
@@ -676,7 +676,7 @@ the repository (then private, now archived, Section~\ref{sec:data})
 before each job was created, in the spirit of preregistration
 \cite{b38} but as a dated commit history rather than a registry entry.
 Each test is reported as passed, failed or inconclusive. The record
-(Supplementary Table~S43, from \texttt{a15\_preregistration\_record.py})
+(Supplementary Table~S2, from \texttt{a15\_preregistration\_record.py})
 gives job and commit times (7.7 to 133 minutes before the job; 32 hours
 for the reduced Rep13 design), confirms that no statement or threshold
 changed afterwards, and lists the amendments. The self-inverting band is the
@@ -693,8 +693,8 @@ Simulations used an NVIDIA Quadro RTX 8000 GPU with qiskit-aer-gpu
 the synthesized Lie--Trotter circuit (norm error below 2.3 $\times$
 10\textsuperscript{-14}); its energy RMSE against the exact evolution,
 0.0785, is about a third of the smallest hardware energy RMSE (0.24)
-(Supplementary Table~S1; a synthetic-noise stress model is in
-Supplementary Section~S1). To test whether the compiled windows suffice
+(Supplementary Table~S3; a synthetic-noise stress model is in
+Supplementary Section~S2). To test whether the compiled windows suffice
 to produce the hardware result, the archived $k$ = 40 circuits were
 simulated (\texttt{a3\_window\_error\_model\_sim.py}) with a common
 pulse-area error $\epsilon$ of the DD pulses, a quasi-static Gaussian
@@ -721,9 +721,9 @@ error and raised the $M_z$ and $C_{ij}$ errors in every run; XY4 did the
 opposite. Its energy interval barely excludes zero (+0.5 to +19.6\%) and
 its $C_{ij}$ interval ($-$11.5 to $-$1.5\%) is close to zero; the other
 four intervals are clear of zero even at two degrees of freedom
-(bar chart and per-run changes in Supplementary Figs.~S2 and~S3). MAE gives the same ranking (Supplementary Table~S3), and every pairwise
+(bar chart and per-run changes in Supplementary Figs.~S3 and~S4). MAE gives the same ranking (Supplementary Table~S5), and every pairwise
 shot-noise interval for T\textsubscript{4} and T\textsubscript{8}
-against Bare excludes zero (Supplementary Tables~S4--S7, S9).
+against Bare excludes zero (Supplementary Tables~S6--S9, S11).
 
 \begin{table*}[!t]
 \centering
@@ -758,7 +758,7 @@ retention 0.57 Bare, 0.78 T\textsubscript{4}, 0.80 T\textsubscript{8},
 0.52 XY4). For the Z-type observables it is the reverse: $M_z$
 retention falls from 0.51 (Bare) to 0.21 (T\textsubscript{4}) and 0.24
 (T\textsubscript{8}) while XY4 raises it to 0.60, and $C_{ij}$ retention
-falls from 0.36 to 0.16 for both (Supplementary Table~S8 and Fig.~S4).
+falls from 0.36 to 0.16 for both (Supplementary Table~S10 and Fig.~S5).
 Their $M_z$ and $C_{ij}$ RMSE is 85\% of the mixed-state floor. The
 sequences that help the energy most hurt the Z-type observables most.
 
@@ -766,7 +766,7 @@ sequences that help the energy most hurt the Z-type observables most.
 \label{sec:repro}
 
 Table~\ref{tab:cross} condenses all eight executions (values in
-Supplementary Table~S29; Rep05--Rep10 $M_z$ and $C_{ij}$ are
+Supplementary Table~S28; Rep05--Rep10 $M_z$ and $C_{ij}$ are
 reconstructed exactly from the measured terms). Three statements hold
 in every execution. (1) T\textsubscript{4} at $\delta$ = 0 and
 T\textsubscript{8} raise the $M_z$ RMSE (+28\% to +58\%) and the
@@ -775,7 +775,7 @@ T\textsubscript{4} lower the $M_z$ RMSE below Bare, in all 40
 condition--execution cases including $\delta$ = $\pm$0.001. (3) The
 $M_z$ and $C_{ij}$ RMSE of T\textsubscript{4}($\delta$ = 0) and
 T\textsubscript{8} exceed those of every condition of the other group
-(Supplementary Table~S30), whose $C_{ij}$ change is small ($-$12\% to
+(Supplementary Table~S29), whose $C_{ij}$ change is small ($-$12\% to
 +5\%). The partition follows the compiled-window property, as P-A
 predicts, not pulse count (4 or 8 in the first group, 4 in the second)
 or designed axes (T\textsubscript{8} is axis-diverse by design).
@@ -814,14 +814,14 @@ $-$28\%) but not its size, not the XY4 increase (XY4 now lowered it by
 benefit (+1.6\%) and a large T\textsubscript{8} increase (+88.9\%). The
 Bare energy RMSE ranged from 0.153 (Rep06) to 0.613 (Rep09), a factor of
 four, and changes against Bare inherit this, so energy rankings are
-descriptive (Supplementary Section~S5). Condition-specific $M_z$ residuals correlate between execution groups
-at 0.81 to 0.98 (Supplementary Section~S7).
+descriptive (Supplementary Section~S6). Condition-specific $M_z$ residuals correlate between execution groups
+at 0.81 to 0.98 (Supplementary Section~S8).
 
 For RQ2, the T\textsubscript{4} energy RMSE of runs 1--3 rose from
 0.2415 at $\delta$ = 0 to at least 1.14 times Bare at every nonzero
 $\delta$, with $\pm$0.1 and $\pm$0.2 alike, while the $M_z$ and $C_{ij}$
 errors fell from 0.315 and 0.302 to 0.15--0.17 and 0.21--0.22, close to
-XY4 (Supplementary Section~S22, Fig.~S5, Tables~S10--S13). The step is
+XY4 (Supplementary Section~S4, Fig.~S6, Tables~S12--S14). The step is
 the same at $\delta$ = $\pm$0.001 as at $\pm$0.2, so it separates the
 compiled exact-$\pi$ train from the signed fractional train and is not
 a graded response to angle size; $\pm\delta$ execute as equal
@@ -950,7 +950,7 @@ qubits compiled T\textsubscript{4} again showed an excess (+0.106) and
 protected T\textsubscript{4} did not ($-$0.006). The pulse trains
 reproduced the per-qubit errors of Rep11--Rep12 ($-$1.44\%, +0.91\%,
 $-$0.41\%, +0.03\%). An injected error of known size and sign behaves
-like the one the transpiler leaves, and the twin cancels both (Fig.~\ref{fig:mech}(b); Supplementary Table~S38).
+like the one the transpiler leaves, and the twin cancels both (Fig.~\ref{fig:mech}(b); Supplementary Table~S36).
 
 \begin{table}[!t]
 \centering
@@ -1012,7 +1012,7 @@ exceptions are the Rep20 cases, where the rotation appeared mainly in
 the Y sector. How it divides between Z and Y depends on its per-qubit
 size and sign, which vary between days; its presence does not. Of 76
 pre-specified tests in Rep11--Rep21, 66 passed, 8 failed and 2 were
-inconclusive (Supplementary Sections~S14--S17, Tables~S35 and S37--S40).
+inconclusive (Supplementary Sections~S14--S17, Tables~S33, S35, S36, S39 and~S40).
 
 \subsection{The energy: sector cancellation and frequency offsets}
 \label{sec:energy}
@@ -1030,7 +1030,7 @@ T\textsubscript{4}($\delta$ = 0) (0.199 / 0.197) rose to the XY4 level
 to 0.289 (XY4 0.294) (Fig.~\ref{fig:protect}(c); not a pre-specified
 test). The lower energy RMSE of the exact-$\pi$ conditions is produced
 by the same coherent error that degrades the Z-type observables
-(Supplementary Section~S23, Tables~S31 and~S44).
+(Supplementary Section~S16, Tables~S37 and~S38).
 
 The execution dependence sits in the X sector. The mean Bare X-sector error is +0.19 and
 +0.10 in Rep05/Rep06 but $-$0.49 and $-$0.40 in Rep09/Rep10, with
@@ -1065,7 +1065,7 @@ readout are not excluded.
 \subsection{RQ4: T6, a non-degenerate family member}
 \label{sec:t6}
 
-In Rep09 and Rep10 (Supplementary Section~S24, Table~S45) the T6
+In Rep09 and Rep10 (Supplementary Section~S18, Table~S41) the T6
 energy RMSE (0.601, 0.525) was within 0.012--0.017 of Bare and above
 that of XY4, T4($\delta$=0) and T8. Its Z RMSE (0.207, 0.205) lay
 between XY4 (0.170, 0.186) and the exact-$\pi$ pair (0.35--0.36), so the
@@ -1212,15 +1212,15 @@ method left (Section~\ref{sec:intro}).
 
 The Z-type partition holds at aggregate, cross-execution and term level
 (18-term RMSE vectors of Rep05 and Rep06 correlate at 0.959--0.990;
-54/56 focused bias signs agree; Supplementary Section~S8), and it is not
+54/56 focused bias signs agree; Supplementary Section~S9), and it is not
 a pulse-count effect: the matched four-pulse set of XY4,
 T\textsubscript{4}($\delta$ = 0) and fractional T\textsubscript{4}
 differs only in executed signs (and magnitude), while
 T\textsubscript{4}($\delta$ = 0) and T\textsubscript{8} differ twofold
 in pulse count yet have Z-type errors within 0.001 in runs 1--3
-(Supplementary Section~S10).
+(Supplementary Section~S11).
 
-Supplementary Tables~S41 and~S46 grade
+Supplementary Table~S42 grades
 every main statement. The mechanism is established for $M_z$ (and for
 $C_{ij}$ on ibm\_fez). Of the hypotheses examined, only compilation
 explains at once the near-identical Z-type errors of
@@ -1231,7 +1231,7 @@ excess on hardware. A calibration difference between exact-$\pi$ and
 fractional RX may contribute. Detuning, ZZ coupling (the problem
 syncopated DD addresses \cite{b12}), incoherent decoherence and
 calibration-based readout or T\textsubscript{1} models do not produce
-the partition (Supplementary Section~S8).
+the partition (Supplementary Section~S9).
 
 XY4 has no stable energy effect (about +10\% in runs
 1--3, $-$4\% in the discrete-basis run, $-$43\% in run 4), so a
@@ -1341,7 +1341,7 @@ calibrated amplitude error; windows act on all qubits at once; drift
 within a job cannot be fully excluded; and T6 has two replicates from
 one day. Mitigation was tested only with standard gates, since
 fractional gates cannot currently be combined with several mitigation
-methods \cite{b18}. Supplementary Section~S18 gives an extended list.
+methods \cite{b18}. Supplementary Section~S19 gives an extended list.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -1389,12 +1389,12 @@ expectation values with Estimator standard errors and provider job
 metrics, and for Rep11--Rep24 the analysis script with the pre-specified
 tests and outcomes (folders \texttt{twin}, \texttt{twinq},
 \texttt{analysis}; environment in \texttt{requirements.txt}).
-Supplementary Table~S47 names the offline script that regenerates each
+Supplementary Table~S44 names the offline script that regenerates each
 main-text table and figure without IBM Quantum access; \texttt{a14}
 reproduces all 21 entries of Table~\ref{tab:rq1}. The test record
-(Supplementary Table~S43) is produced by \texttt{a15} from the git
+(Supplementary Table~S2) is produced by \texttt{a15} from the git
 history. Items not in the archive and all job identifiers are listed in
-Supplementary Section~S19.
+Supplementary Section~S20.
 \end{sloppypar}
 
 
