@@ -170,8 +170,8 @@ of the Rep05 circuits uses script \texttt{a11\_detuning\_energy\_sim.py}.
 \subsection{Study D: generality (RQ5)}
 Offline, script \texttt{a18\_compiler\_dd\_audit.py} wrote one window of
 each of twelve sequences into a circuit as phase-shifted $\pi$ pulses
-$R_\varphi(\pi)$: CPMG [22], [23], X$\bar{\text{X}}$, XY4, XY8
-[26], KDD [7], UR6, UR8 and UR10 [27] (phases
+$R_\varphi(\pi)$: CPMG [23], [24], X$\bar{\text{X}}$, XY4, XY8
+[27], KDD [7], UR6, UR8 and UR10 [28] (phases
 $\varphi_k = (k-1)(k-2)\Phi/2$ with $\varphi_2 = 0$), and T4, T6, T8 and
 T10. Each window was transpiled for the fake ibm\_fez target with and
 without native fractional RX, at optimization levels 0--3, under
@@ -182,7 +182,7 @@ the residual is the slope of $\log\lVert U(\epsilon)-U(0)\rVert$ against
 $\log\epsilon$ between $\epsilon = 10^{-3}$ and $10^{-2}$, and ``exact''
 means no residual at round-off. The same pulse lists were also inserted
 after optimization with Qiskit's scheduling-stage
-\texttt{PadDynamicalDecoupling} pass [39].
+\texttt{PadDynamicalDecoupling} pass [40].
 
 On hardware, Rep22 (ibm\_fez) and Rep23 (ibm\_marrakesh) ran the same
 model on a twelve-qubit chain, chosen at preparation as the connected
@@ -236,7 +236,7 @@ labelled ``simulation''.
 \subsubsection{Uncertainty}
 Run-to-run variability is the sample SD over the three complete runs
 and includes calibration drift. Shot-noise intervals are 95\% intervals
-from a parametric bootstrap [41]: each measured expectation value is
+from a parametric bootstrap [42]: each measured expectation value is
 redrawn from a normal distribution with its Estimator standard error,
 the trajectory RMSE or MAE is recomputed, and the interval is centred
 on the observed value. For a difference against Bare the draws of the
@@ -286,7 +286,7 @@ descriptive observations of particular executions.
 For every job of Studies B, C and D the predictions and pass conditions
 were fixed in the analysis or driver script and committed to the
 repository before the job was submitted (main-text Section~IV-F). This
-follows the logic of preregistration [42], but the record is a dated
+follows the logic of preregistration [43], but the record is a dated
 commit history, not an entry in a public registry. The scripts are
 \texttt{hardware\_t2n\_protected\_twin\_v1.py},
 \texttt{hardware\_t2n\_injection\_v1.py} and
@@ -807,7 +807,7 @@ $\delta$ is a fractional single-qubit rotation-angle perturbation
 attached to a natively represented RX instruction. It is not a
 user-controlled microwave-amplitude perturbation; the correspondence
 between the two is set by IBM's calibration of the fractional gate
-[21], and the Trotter rotations themselves are not perturbed.
+[22], and the Trotter rotations themselves are not perturbed.
 
 Three consequences govern how RQ2 can be interpreted. (a) Because
 RX($\theta$ + 2$\pi$) = $-$RX($\theta$) up to a global phase, the
@@ -833,7 +833,7 @@ calibrated pulse-amplitude sweep.
 
 \subsubsection{Detuning weight and numerical check of the sequence algebra}
 With free evolution between the pulses, the decoupling of a static
-detuning is governed by the toggling-frame picture [28]: for
+detuning is governed by the toggling-frame picture [29]: for
 $\theta = \pi$ each pulse reverses the sign of a Z error, so the
 first-order detuning weight over a window with gaps $g_0, \ldots, g_n$
 is $\lvert\sum_j (-1)^j g_j\rvert/N_{dt}$, which gives 0.18 for XY4 and
@@ -1847,7 +1847,7 @@ pulse count.
 (mean RX error 7.5 $\times$ 10\textsuperscript{-4} per pulse on
 q\textsubscript{0}--q\textsubscript{3} in the Rep05 snapshot; IBM notes
 that the error values reported for fractional gates are taken from the
-corresponding standard gates [21], so they are indicative) is 0.12 for
+corresponding standard gates [22], so they are indicative) is 0.12 for
 every four-pulse sequence, 0.18 for T6 and 0.24 for T\textsubscript{8};
 incoherent gate error of this size would affect all four-pulse
 conditions equally and cannot produce the difference between
@@ -2044,7 +2044,7 @@ error of the chain (2.1 $\times$ 10\textsuperscript{-4} to 2.0 $\times$
 10\textsuperscript{-3}), so such a miscalibration would not be visible in
 the reported calibration data, because average-fidelity
 (randomized-benchmarking) error rates understate coherent errors, which
-add up coherently when a gate is repeated [43], [44].
+add up coherently when a gate is repeated [44], [45].
 
 (iii) A quasi-static detuning alone, or a static ZZ coupling alone, does
 not produce the partition: the detuning is refocused almost equally by
@@ -2195,7 +2195,7 @@ T6, \textbf{protected} & 0.062 / 0.061 & 0.172 / 0.172 & 0.175 / 0.178 & 0.243 /
 \end{table*}
 \begin{table*}[!t]
 \centering
-\caption{Hardware, Rep11 / Rep12: rotation per pulse from the RX($\pi$)$^N$ trains (slope of the Bloch-vector angle in the Y--Z plane, $N \le$ 160) and from the twin trains, with the implied pulse-area error $\epsilon$ and the calibrated RX error (Rep11 snapshot; reported values for fractional gates are taken from the standard gates [21] and are indicative only).}
+\caption{Hardware, Rep11 / Rep12: rotation per pulse from the RX($\pi$)$^N$ trains (slope of the Bloch-vector angle in the Y--Z plane, $N \le$ 160) and from the twin trains, with the implied pulse-area error $\epsilon$ and the calibrated RX error (Rep11 snapshot; reported values for fractional gates are taken from the standard gates [22] and are indicative only).}
 \label{stab:eps}
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\textwidth - 10\tabcolsep) * \real{0.10}}
@@ -2216,7 +2216,7 @@ q\textsubscript{3} & +0.0005 / +0.0036 & +0.02\% / +0.12\% & $-$0.0000 / $-$0.00
 \end{table*}
 
 The pulse trains measure the error directly (Table~\ref{stab:eps}), by
-the same principle as error-amplifying gate repetitions [44]. The
+the same principle as error-amplifying gate repetitions [45]. The
 same-sign trains rotate the Bloch vector in the Y--Z plane, completing a
 full turn by $N$ = 160 on q\textsubscript{0}, while the twin trains stay
 flat on every qubit in both executions (rotation $<$ 3 $\times$
@@ -2530,10 +2530,10 @@ executions because the X-sector error, the one sector that needs a
 basis change before readout, changes sign. The reported calibration does
 not explain it (run 4 and Rep05, Section~\ref{ssec:diag}). This is
 consistent with known fluctuations of superconducting-qubit relaxation
-times [47], [48] and transition frequencies [49] on time scales of
+times [48], [49] and transition frequencies [50] on time scales of
 minutes to hours, which a once-per-calibration report cannot capture;
 frequency shifts of this kind act as detuning (frame) errors, which
-standard DD sequences are expected to cancel [32]. These reports show
+standard DD sequences are expected to cancel [33]. These reports show
 that such drift occurs; they do not measure it for the runs here.
 
 A simulation of the archived Rep05 circuits with a static detuning
@@ -2806,10 +2806,10 @@ close to Bare rather than an improvement between T4 and T8. This is
 consistent with reports that DD on real superconducting hardware is not
 monotonic in pulse count: Pokharel et al. found that the DD benefit on
 superconducting qubits depended on the sequence and the pulse spacing
-[50], Niu and Todri-Sanial found that DD benefited only some algorithm
-classes on IBM hardware [31], and Souza attributed the limited benefit
+[51], Niu and Todri-Sanial found that DD benefited only some algorithm
+classes on IBM hardware [32], and Souza attributed the limited benefit
 of decoupling on a Rigetti device directly to pulse imperfection rather
-than to the sequence\textquotesingle s ideal cancellation order [51].
+than to the sequence\textquotesingle s ideal cancellation order [52].
 
 
 Every additional pulse in a T2n block is itself an imperfect physical
@@ -2861,7 +2861,7 @@ The $C_{ij}$ reversal on ibm\_marrakesh is not a readout effect & Measured (Rep1
 The compiler rewrite is not specific to ibm\_fez, the chain or the register size & Supported (transpiler audit, Table~\ref{stab:audit}: 8 device targets, 3 chains, $N$ = 4, 6, 8) & n/a \\
 Protection removes the $M_z$ excess on a second device & Measured (Rep13, ibm\_marrakesh, 1 execution) & More devices and executions \\
 Compiled T4(0)/T8 raise $C_{ij}$ RMSE above Bare & Measured on ibm\_fez (10/10); not reproduced on ibm\_marrakesh (Rep13) & Chain- and device-dependence of the ZZ sector \\
-Correlated readout error contributes to the partition & Excluded as a cause (Rep11, Rep12: $\le$1.1\% deviation from independent readout) [45] & n/a \\
+Correlated readout error contributes to the partition & Excluded as a cause (Rep11, Rep12: $\le$1.1\% deviation from independent readout) [46] & n/a \\
 Results hold after correlated readout correction & Measured (5/5 executions with a full calibration) & -- \\
 Default compilation (levels 1--3) removes the designed pulse-area robustness of UR, KDD and all twinned sequences; XY4/XY8 become self-inverting; insertion after optimization keeps the design & Supported (exact algebra of executed windows; 12 sequences, Qiskit 1.4--2.5) & -- \\
 Compiled T4/T8 raise $M_z$ above XY4 at $N$ = 12; compiled UR6 above protected UR6 & Measured on ibm\_marrakesh (Rep23, 6/6 tests); not resolved in the chain average on ibm\_fez (Rep22, 1/6); per-qubit excess on 9--10 of 12 qubits there (exploratory) & -- \\
@@ -2979,7 +2979,7 @@ corrected. Rep05 and Rep06 provide cross-job term-resolved replication,
 but each remains a single execution and neither identifies a
 microscopic mechanism, and their readout analysis assumes independent
 single-qubit assignment errors. Fractional gates are documented by IBM
-as an experimental feature [21], and Runtime DD, twirling and
+as an experimental feature [22], and Runtime DD, twirling and
 resilience-based mitigation were disabled by design except in Rep24
 (Section~\ref{ssec:program}), so the other conclusions concern the
 unmitigated configuration only. The

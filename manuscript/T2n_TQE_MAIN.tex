@@ -111,7 +111,8 @@ all orders, and detuning errors are suppressed to high order. Nedev and
 Vitanov's single-qubit transmon experiments (ibm\_torino and IQM Garnet)
 showed wider population plateaus under pulse-area and detuning errors
 than CPMG, UDD \cite{b46}, KDD and XY4, and longer fitted coherence times
-than CPMG, XY4 and UR10, all on a single idle qubit. We use their
+than CPMG, XY4 and UR10 on a single idle qubit; a later preprint used
+them in the idle gaps of Grover circuits \cite{b60}. We use their
 notation.
 
 Whether this survives inside an algorithm is open. DD did not reduce the
@@ -193,7 +194,10 @@ errors and charge-parity shifts, which standard single-qubit DD cancels,
 and needed staggered sequences against ZZ crosstalk \cite{b50}.
 
 The twinned construction \cite{b16} gives an analytic route to
-pulse-area robustness, but has been tested only on single idle qubits.
+pulse-area robustness. Beyond single idle qubits \cite{b16}, it has
+filled the idle gaps of Grover circuits, inserted by Qiskit's
+scheduling-stage DD pass and scored by success probability only
+\cite{b60}.
 Its IBM runs used fractional RX($\theta$) with virtual RZ, as here, and
 do not describe the transpiler settings, so whether exact-$\pi$
 rewrites played a role at $\theta = \pi$ cannot be judged. T4 ($n$ = 2)
@@ -219,12 +223,12 @@ counterdiabatic Ising dynamics on up to 156 Heron qubits, where DD did
 not reduce the noise significantly \cite{b4}, to Eagle-scale Ising
 dynamics with twirling and zero-noise extrapolation \cite{b31};
 product-formula error is well characterized \cite{b32}. We are not
-aware of a hardware study of T\textsubscript{2n} beyond a single idle
-qubit or on several observables of one circuit, of the rewrite that
+aware of a hardware study of T\textsubscript{2n} in Trotterized
+dynamics or on several observables of one circuit, of the rewrite that
 removes its self-inversion, of causal tests of such a compiler effect
 with pass conditions fixed in advance, or of a check across sequence
 families and compiler releases (targeted literature search, last
-updated November 2026).
+updated 10 December 2026).
 
 \section{Theory}
 \label{sec:theory}
@@ -1440,7 +1444,7 @@ U.P.S. conceived the study, designed and ran the hardware experiments, and perfo
 \bibitem{b5} L. Viola, E. Knill and S. Lloyd, ``Dynamical decoupling of open quantum systems,'' \emph{Physical Review Letters} {\bfseries 82}, 2417--2421 (1999). doi:10.1103/PhysRevLett.82.2417.
 \bibitem{b6} D. A. Lidar, ``Review of decoherence-free subspaces, noiseless subsystems, and dynamical decoupling,'' in \emph{Quantum Information and Computation for Chemistry}, \emph{Advances in Chemical Physics}, vol. 154, pp. 295--354 (Wiley, 2014). doi:10.1002/9781118742631.ch11.
 \bibitem{b7} A. M. Souza, G. A. \'{A}lvarez and D. Suter, ``Robust dynamical decoupling for quantum computing and quantum memory,'' \emph{Physical Review Letters} {\bfseries 106}, 240501 (2011). doi:10.1103/PhysRevLett.106.240501.
-\bibitem{b9} IBM Quantum, ``Error mitigation and suppression techniques,'' IBM Quantum Documentation (accessed September 2026). https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques
+\bibitem{b9} IBM Quantum, ``Overview of noise management techniques,'' IBM Quantum Documentation (accessed December 2026). https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques
 \bibitem{b8} N. Ezzell, B. Pokharel, L. Tewala, G. Quiroz and D. A. Lidar, ``Dynamical decoupling for superconducting qubits: A performance survey,'' \emph{Physical Review Applied} {\bfseries 20}, 064027 (2023). doi:10.1103/PhysRevApplied.20.064027.
 \bibitem{b10} C. Tong, H. Zhang and B. Pokharel, ``Empirical learning of dynamical decoupling on quantum processors,'' \emph{PRX Quantum} {\bfseries 6}, 030319 (2025). doi:10.1103/h7pq-s159.
 \bibitem{b11} P. Z. Zhao, T. Chen, S. Liu and J. Gong, ``Higher-order protection of quantum gates: Hamiltonian engineering coordinated with dynamical decoupling,'' \emph{Physical Review A} {\bfseries 111}, 022621 (2025). doi:10.1103/PhysRevA.111.022621.
@@ -1451,9 +1455,10 @@ U.P.S. conceived the study, designed and ran the hardware experiments, and perfo
 \bibitem{b48} P. S. Mundada \emph{et al.}, ``Experimental benchmarking of an automated deterministic error-suppression workflow for quantum algorithms,'' \emph{Physical Review Applied} {\bfseries 20}, 024034 (2023). doi:10.1103/PhysRevApplied.20.024034.
 \bibitem{b16} N. P. Nedev and N. V. Vitanov, ``Twinned dynamical decoupling,'' \emph{Physical Review Letters} {\bfseries 137}, 170803 (2026). doi:10.1103/m4dt-9rkf.
 \bibitem{b46} G. S. Uhrig, ``Keeping a quantum bit alive by optimized $\pi$-pulse sequences,'' \emph{Physical Review Letters} {\bfseries 98}, 100504 (2007). doi:10.1103/PhysRevLett.98.100504.
+\bibitem{b60} T. G. Tenev, N. P. Nedev and N. V. Vitanov, ``Improvement of performance of Grover's algorithm on three generations of Heron family IBM QPUs without and with topological dynamical decoupling,'' arXiv:2604.23228 (2026).
 \bibitem{b45} A. Vezvaee, V. Tripathi, D. Kowsari, E. Levenson-Falk and D. A. Lidar, ``Virtual-Z gates and symmetric gate compilation,'' \emph{PRX Quantum} {\bfseries 6}, 020348 (2025). doi:10.1103/PRXQuantum.6.020348.
-\bibitem{b53} IBM Quantum, ``Migrate from Qiskit Pulse to fractional gates,'' IBM Quantum Documentation (accessed November 2026). https://quantum.cloud.ibm.com/docs/en/guides/pulse-migration
-\bibitem{b18} IBM Quantum, ``Fractional gates,'' IBM Quantum Documentation (accessed September 2026). https://quantum.cloud.ibm.com/docs/en/guides/fractional-gates
+\bibitem{b53} IBM Quantum, ``Migrate from Qiskit Pulse to fractional gates,'' IBM Quantum Documentation (accessed December 2026). https://quantum.cloud.ibm.com/docs/en/guides/pulse-migration
+\bibitem{b18} IBM Quantum, ``Fractional gates,'' IBM Quantum Documentation (accessed December 2026). https://quantum.cloud.ibm.com/docs/en/guides/fractional-gates
 \bibitem{b22} H. Y. Carr and E. M. Purcell, ``Effects of diffusion on free precession in nuclear magnetic resonance experiments,'' \emph{Physical Review} {\bfseries 94}, 630--638 (1954). doi:10.1103/PhysRev.94.630.
 \bibitem{b23} S. Meiboom and D. Gill, ``Modified spin-echo method for measuring nuclear relaxation times,'' \emph{Review of Scientific Instruments} {\bfseries 29}, 688--691 (1958). doi:10.1063/1.1716296.
 \bibitem{b40} A. M. Souza, G. A. \'{A}lvarez and D. Suter, ``Robust dynamical decoupling,'' \emph{Philosophical Transactions of the Royal Society A} {\bfseries 370}, 4748--4769 (2012). doi:10.1098/rsta.2011.0355.
